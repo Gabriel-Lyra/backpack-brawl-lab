@@ -1,0 +1,905 @@
+SHOP Nymphedora dragonleaf hunting-knife light-bow corny-corn eagle-eye-amulet simple-quiver snake-oil sniper-scope dragonleaf-acorn truefire-bracers rock water-potion ginseng-root lucky-clover nightshade stinkbug tusk wooden-buckler wooden-stick banana broom brown-rat iron-bar leather-cloak medium-bag sash traveler-s-hat watermelon wooden-club wooden-sword fisherman-s-hook carp fly-agaric longing-begonia night-dahlia stamina-sack tender-sausage whetstone wild-rose apple armor-pack cauldron coconut dagger poison-apple succulent torch golden-egg leather-boots mild-cheese skull-cap leather-armor weathered-skull leather-belt bolstering-bag fanny-pack lava-rock dusty-book frost-emblem bronze-bar werewolf-paw amethyst-pendant golden-tail pitahaya berserker-helmet cave-bat death-essence donut holy-essence life-essence magic-essence speed-essence woodsman-s-axe fishing-harpoon throwing-hatchet critical-sack seeds serpent-s-tongue axe-of-abraxas bite-trap burning-water gloves-of-power pet-collar bloodletter creepy-doll spice treasure-chest discordant-harp tidal-staff ethereal-cloak wing-clipper platemail rune-of-r-lyeh ancient-vessel celestial-teapot emerald-scarab cleansing-crown mars-flytrap man-o-lorian-helmet soulstealer polyphemus-bane frost-cleaver
+FREE Nymphedora dragonleaf
+START Nymphedora medium-bag ranger-s-satchel dragonleaf light-bow
+UNIQ Nymphedora blazegaze dreadleaf fiery-quiver final-blow infinity-sight poison-arrows ranger-s-satchel reptile-stalker shadow-cloak
+SHOP Chana starbloom frozen-stick searing-wand spell-scroll wicked-stick frost-tome icicle-shard mana-strudel blazing-rod phoenix-feather critical-focus frostflame-orb marshmallow fire-sprite frozen-sprite rock water-potion ginseng-root lucky-clover nightshade stinkbug tusk wooden-buckler wooden-stick banana broom brown-rat iron-bar leather-cloak medium-bag sash traveler-s-hat watermelon wooden-club wooden-sword fisherman-s-hook carp fly-agaric longing-begonia night-dahlia stamina-sack tender-sausage whetstone wild-rose apple armor-pack cauldron coconut dagger poison-apple succulent torch golden-egg leather-boots mild-cheese skull-cap leather-armor weathered-skull leather-belt bolstering-bag fanny-pack lava-rock dusty-book frost-emblem bronze-bar werewolf-paw amethyst-pendant golden-tail pitahaya berserker-helmet cave-bat death-essence donut holy-essence life-essence magic-essence speed-essence woodsman-s-axe fishing-harpoon throwing-hatchet critical-sack seeds serpent-s-tongue axe-of-abraxas bite-trap burning-water gloves-of-power pet-collar bloodletter creepy-doll spice treasure-chest discordant-harp tidal-staff ethereal-cloak wing-clipper platemail rune-of-r-lyeh ancient-vessel celestial-teapot emerald-scarab cleansing-crown mars-flytrap man-o-lorian-helmet soulstealer polyphemus-bane frost-cleaver
+FREE Chana starbloom
+START Chana medium-bag wizard-s-pouch searing-wand starbloom
+UNIQ Chana fire-vortex iceburn-scepter kelvin-s-tome mana-stew sigil-of-eternal-frost wand-of-backdraft wildfire-essence wizard-hat wizard-s-pouch
+SHOP Mycella spore spoiled-sausage fleshcap fungus-sprite mindcap rotcap rotten-apple spore-print-scroll cultured-skull spore-essence rock water-potion ginseng-root lucky-clover nightshade stinkbug tusk wooden-buckler wooden-stick banana broom brown-rat iron-bar leather-cloak medium-bag sash traveler-s-hat watermelon wooden-club wooden-sword fisherman-s-hook carp fly-agaric longing-begonia night-dahlia stamina-sack tender-sausage whetstone wild-rose apple armor-pack cauldron coconut dagger poison-apple succulent torch golden-egg leather-boots mild-cheese skull-cap leather-armor weathered-skull leather-belt bolstering-bag fanny-pack lava-rock dusty-book frost-emblem bronze-bar werewolf-paw amethyst-pendant golden-tail pitahaya berserker-helmet cave-bat death-essence donut holy-essence life-essence magic-essence speed-essence woodsman-s-axe fishing-harpoon throwing-hatchet critical-sack seeds serpent-s-tongue axe-of-abraxas bite-trap burning-water gloves-of-power pet-collar bloodletter creepy-doll spice treasure-chest discordant-harp tidal-staff ethereal-cloak wing-clipper platemail rune-of-r-lyeh ancient-vessel celestial-teapot emerald-scarab cleansing-crown mars-flytrap man-o-lorian-helmet soulstealer polyphemus-bane frost-cleaver
+FREE Mycella spore fleshcap mindcap rotcap
+START Mycella medium-bag sporeweaver-s-sac wooden-stick spore
+UNIQ Mycella axolotl-familiar fleshfeeder-slug fungalmancer-focus inkblood-croaker mindcap-crown spellcap-colony sporestalker sporeweaver-s-sac veiled-sporecap-cape
+SHOP Pepper bag-of-flour potato paring-knife wooden-spoon grapes butter chef-s-hat dragonbreath-chili rock water-potion ginseng-root lucky-clover nightshade stinkbug tusk wooden-buckler wooden-stick banana broom brown-rat iron-bar leather-cloak medium-bag sash traveler-s-hat watermelon wooden-club wooden-sword fisherman-s-hook carp fly-agaric longing-begonia night-dahlia stamina-sack tender-sausage whetstone wild-rose apple armor-pack cauldron coconut dagger poison-apple succulent torch golden-egg leather-boots mild-cheese skull-cap leather-armor weathered-skull leather-belt bolstering-bag fanny-pack lava-rock dusty-book frost-emblem bronze-bar werewolf-paw amethyst-pendant golden-tail pitahaya berserker-helmet cave-bat death-essence donut holy-essence life-essence magic-essence speed-essence woodsman-s-axe fishing-harpoon throwing-hatchet critical-sack seeds serpent-s-tongue axe-of-abraxas bite-trap burning-water gloves-of-power pet-collar bloodletter creepy-doll spice treasure-chest discordant-harp tidal-staff ethereal-cloak wing-clipper platemail rune-of-r-lyeh ancient-vessel celestial-teapot emerald-scarab cleansing-crown mars-flytrap man-o-lorian-helmet soulstealer polyphemus-bane frost-cleaver
+FREE Pepper 
+START Pepper cutting-board-bag medium-bag paring-knife potato bag-of-flour
+UNIQ Pepper cat-whisker-whisk cheese-wheel-of-fortune cutting-board-bag grandpaw-s-cookbook grape-juice-cask kitten-s-oven-mittens nice-spice-rack rolling-pin-nunchucks the-tenderizer
+SHOP Ronan cactus training-blade fanged-axe armor-kit jagged-blade hooked-blade tournament-lance knight-s-aegis knight-s-sigil steadfast-boots defender-s-shield rock water-potion ginseng-root lucky-clover nightshade stinkbug tusk wooden-buckler wooden-stick banana broom brown-rat iron-bar leather-cloak medium-bag sash traveler-s-hat watermelon wooden-club wooden-sword fisherman-s-hook carp fly-agaric longing-begonia night-dahlia stamina-sack tender-sausage whetstone wild-rose apple armor-pack cauldron coconut dagger poison-apple succulent torch golden-egg leather-boots mild-cheese skull-cap leather-armor weathered-skull leather-belt bolstering-bag fanny-pack lava-rock dusty-book frost-emblem bronze-bar werewolf-paw amethyst-pendant golden-tail pitahaya berserker-helmet cave-bat death-essence donut holy-essence life-essence magic-essence speed-essence woodsman-s-axe fishing-harpoon throwing-hatchet critical-sack seeds serpent-s-tongue axe-of-abraxas bite-trap burning-water gloves-of-power pet-collar bloodletter creepy-doll spice treasure-chest discordant-harp tidal-staff ethereal-cloak wing-clipper platemail rune-of-r-lyeh ancient-vessel celestial-teapot emerald-scarab cleansing-crown mars-flytrap man-o-lorian-helmet soulstealer polyphemus-bane frost-cleaver
+FREE Ronan cactus
+START Ronan medium-bag warrior-backpack training-blade cactus
+UNIQ Ronan hungering-ward ironwill-banner knight-s-blessing piercing-lance shield-spikes warrior-backpack weapons-rack winged-thorns young-squire
+SHOP Morrow length-of-rope broken-oar dull-oyster-shucker flotsam seafoam-pipe faulty-compass bosun-s-monocular blasted-gull writhing-tentacle rock water-potion ginseng-root lucky-clover nightshade stinkbug tusk wooden-buckler wooden-stick banana broom brown-rat iron-bar leather-cloak medium-bag sash traveler-s-hat watermelon wooden-club wooden-sword fisherman-s-hook carp fly-agaric longing-begonia night-dahlia stamina-sack tender-sausage whetstone wild-rose apple armor-pack cauldron coconut dagger poison-apple succulent torch golden-egg leather-boots mild-cheese skull-cap leather-armor weathered-skull leather-belt bolstering-bag fanny-pack lava-rock dusty-book frost-emblem bronze-bar werewolf-paw amethyst-pendant golden-tail pitahaya berserker-helmet cave-bat death-essence donut holy-essence life-essence magic-essence speed-essence woodsman-s-axe fishing-harpoon throwing-hatchet critical-sack seeds serpent-s-tongue axe-of-abraxas bite-trap burning-water gloves-of-power pet-collar bloodletter creepy-doll spice treasure-chest discordant-harp tidal-staff ethereal-cloak wing-clipper platemail rune-of-r-lyeh ancient-vessel celestial-teapot emerald-scarab cleansing-crown mars-flytrap man-o-lorian-helmet soulstealer polyphemus-bane frost-cleaver
+FREE Morrow length-of-rope guppy
+START Morrow briny-fish-basket medium-bag cast-net coldfin-cod broken-oar
+UNIQ Morrow arcane-starcharter briny-fish-basket chum-bucket flamescale-seadrake impossible-bottle leaky-prototype six-spoke-ship-s-wheel tiny-kraken-tooth worn-out-lifebuoy
+RELIC amberheart-amulet arcane-astrolabe arcane-crystal arctic-core blood-moon-berry counterfeit-coin cursed-idol dormant-dragon-egg eternal-heart exhaustion-stone fire-lord-s-brand five-leaf-cave-clover fortress-ring frostbite-ring gambler-s-dice gladiator-s-emblem grandpaw-s-pepper-mill hag-s-hatred healing-seed infernal-ashes karmic-essence mega-strike-jewel merman-s-delight pebbles-the-golem-lord pet-trainer-s-whistle phylactery-truffle plaguebringer-s-pendant power-stone rat-king-s-crown siphoning-chalice sniper-s-monocle spinegrowth-signet spirit-biscuit templar-s-signet-ring temporal-stone velocity-ring venomous-pincer
+FISH Shallow carp guppy tidal-clam coldfin-cod willowfin sundancer pinktail river-rat electric-seasnake
+FISH Deep odd-cod lucky-tuna nebula-jelly sawfin-shark vampire-worm tidepiercer deepsea-candiru green-snapper struggling-marlin unfortunate-tuna octorius
+FISH Abyssal rune-of-r-lyeh glasshead dragon-s-tail-jelly night-angler firestarter doomsday-oarfish leviathan deathtouch-jelly writhing-tentacle whispering-conch
+LEAF rock rock
+LEAF water-potion water-potion
+LEAF ginseng-root ginseng-root
+LEAF lucky-clover lucky-clover
+LEAF nightshade nightshade
+LEAF stinkbug stinkbug
+LEAF tusk tusk
+LEAF wooden-buckler wooden-buckler
+LEAF wooden-stick wooden-stick
+LEAF banana banana
+LEAF broom broom
+LEAF brown-rat brown-rat
+LEAF iron-bar iron-bar
+LEAF leather-cloak leather-cloak
+LEAF medium-bag medium-bag
+LEAF sash sash
+LEAF traveler-s-hat traveler-s-hat
+LEAF watermelon watermelon
+LEAF wooden-club wooden-club
+LEAF wooden-sword wooden-sword
+LEAF fisherman-s-hook fisherman-s-hook
+LEAF carp carp
+LEAF fly-agaric fly-agaric
+LEAF longing-begonia longing-begonia
+LEAF night-dahlia night-dahlia
+LEAF stamina-sack stamina-sack
+LEAF tender-sausage tender-sausage
+LEAF whetstone whetstone
+LEAF wild-rose wild-rose
+LEAF apple apple
+LEAF armor-pack armor-pack
+LEAF cauldron cauldron
+LEAF coconut coconut
+LEAF dagger dagger
+LEAF poison-apple poison-apple
+LEAF succulent succulent
+LEAF torch torch
+LEAF golden-egg golden-egg
+LEAF leather-boots leather-boots
+LEAF mild-cheese mild-cheese
+LEAF skull-cap skull-cap
+LEAF leather-armor leather-armor
+LEAF weathered-skull weathered-skull
+CRAFT leather-belt sash sash
+LEAF leather-belt sash sash
+LEAF bolstering-bag bolstering-bag
+LEAF fanny-pack fanny-pack
+LEAF lava-rock lava-rock
+LEAF dusty-book dusty-book
+LEAF frost-emblem frost-emblem
+LEAF bronze-bar bronze-bar
+LEAF werewolf-paw werewolf-paw
+LEAF amethyst-pendant amethyst-pendant
+LEAF golden-tail golden-tail
+LEAF pitahaya pitahaya
+LEAF berserker-helmet berserker-helmet
+LEAF cave-bat cave-bat
+LEAF death-essence death-essence
+LEAF donut donut
+LEAF holy-essence holy-essence
+LEAF life-essence life-essence
+LEAF magic-essence magic-essence
+LEAF speed-essence speed-essence
+LEAF woodsman-s-axe woodsman-s-axe
+LEAF fishing-harpoon fishing-harpoon
+LEAF throwing-hatchet throwing-hatchet
+LEAF critical-sack critical-sack
+LEAF seeds seeds
+LEAF serpent-s-tongue serpent-s-tongue
+LEAF axe-of-abraxas axe-of-abraxas
+LEAF bite-trap bite-trap
+LEAF burning-water burning-water
+LEAF gloves-of-power gloves-of-power
+LEAF pet-collar pet-collar
+LEAF bloodletter bloodletter
+LEAF creepy-doll creepy-doll
+LEAF spice spice
+LEAF treasure-chest treasure-chest
+LEAF discordant-harp discordant-harp
+LEAF tidal-staff tidal-staff
+LEAF ethereal-cloak ethereal-cloak
+LEAF wing-clipper wing-clipper
+CRAFT platemail chainmail skull-cap
+LEAF platemail leather-armor iron-bar skull-cap
+LEAF rune-of-r-lyeh rune-of-r-lyeh
+LEAF ancient-vessel ancient-vessel
+LEAF celestial-teapot celestial-teapot
+LEAF emerald-scarab emerald-scarab
+LEAF cleansing-crown cleansing-crown
+LEAF mars-flytrap mars-flytrap
+LEAF man-o-lorian-helmet man-o-lorian-helmet
+LEAF soulstealer soulstealer
+LEAF polyphemus-bane polyphemus-bane
+LEAF frost-cleaver frost-cleaver
+LEAF small-present small-present
+LEAF tiny-present tiny-present
+LEAF big-present big-present
+LEAF long-present long-present
+LEAF banana-shaped-present banana-shaped-present
+LEAF fancy-long-present fancy-long-present
+LEAF fancy-tiny-present fancy-tiny-present
+LEAF fancy-small-present fancy-small-present
+LEAF axe-shaped-present axe-shaped-present
+LEAF fancy-big-present fancy-big-present
+LEAF oddly-shaped-present oddly-shaped-present
+LEAF hammer-shaped-present hammer-shaped-present
+LEAF very-big-present very-big-present
+LEAF weirdly-shaped-present weirdly-shaped-present
+LEAF extra-long-present extra-long-present
+LEAF guppy guppy
+LEAF tidal-clam tidal-clam
+LEAF coldfin-cod coldfin-cod
+CRAFT health-potion water-potion ginseng-root
+LEAF health-potion water-potion ginseng-root
+CRAFT poison-potion water-potion nightshade
+LEAF poison-potion water-potion nightshade
+LEAF willowfin willowfin
+CRAFT carrot ginseng-root lucky-clover
+LEAF carrot ginseng-root lucky-clover
+CRAFT endurance-potion water-potion banana
+LEAF endurance-potion water-potion banana
+CRAFT predator-teeth tusk tusk
+LEAF predator-teeth tusk tusk
+CRAFT sturdy-targe wooden-buckler wooden-buckler
+LEAF sturdy-targe wooden-buckler wooden-buckler
+LEAF sundancer sundancer
+CRAFT willow-wand wooden-stick wooden-stick
+LEAF willow-wand wooden-stick wooden-stick
+LEAF odd-cod odd-cod
+CRAFT boulder rock rock rock
+LEAF boulder rock rock rock
+CRAFT fishing-rod fisherman-s-hook wooden-stick
+LEAF fishing-rod fisherman-s-hook wooden-stick
+CRAFT hooded-cowl leather-cloak traveler-s-hat
+LEAF hooded-cowl leather-cloak traveler-s-hat
+CRAFT iron-sword wooden-sword wooden-sword
+LEAF iron-sword wooden-sword wooden-sword
+CRAFT large-water-potion water-potion water-potion water-potion
+LEAF large-water-potion water-potion water-potion water-potion
+CRAFT mallet wooden-club wooden-club
+LEAF mallet wooden-club wooden-club
+CRAFT muck-rat brown-rat brown-rat
+LEAF muck-rat brown-rat brown-rat
+CRAFT shovel broom broom
+LEAF shovel broom broom
+CRAFT spiked-shield wooden-buckler tusk
+LEAF spiked-shield wooden-buckler tusk
+CRAFT steel-bar iron-bar iron-bar
+LEAF steel-bar iron-bar iron-bar
+CRAFT mana-potion water-potion night-dahlia
+LEAF mana-potion water-potion night-dahlia
+CRAFT antivenom water-potion poison-apple
+LEAF antivenom water-potion poison-apple
+CRAFT bloodthorn wild-rose ginseng-root
+LEAF bloodthorn wild-rose ginseng-root
+LEAF pinktail pinktail
+CRAFT cursed-clover lucky-clover poison-apple
+LEAF cursed-clover lucky-clover poison-apple
+CRAFT firebug stinkbug torch
+LEAF firebug stinkbug torch
+CRAFT foul-brew cauldron stinkbug stinkbug stinkbug frost-emblem
+LEAF foul-brew cauldron stinkbug stinkbug frost-emblem stinkbug
+CRAFT lucky-tuna carp carp
+LEAF lucky-tuna carp carp
+CRAFT strong-health-potion health-potion longing-begonia
+LEAF strong-health-potion water-potion ginseng-root longing-begonia
+CRAFT golden-clover lucky-clover golden-egg
+LEAF golden-clover lucky-clover golden-egg
+CRAFT hag-s-hat traveler-s-hat succulent
+LEAF hag-s-hat traveler-s-hat succulent
+CRAFT heater-shield sturdy-targe leather-cloak
+LEAF heater-shield wooden-buckler wooden-buckler leather-cloak
+CRAFT mystery-stew cauldron brown-rat coconut coconut carp
+LEAF mystery-stew cauldron brown-rat coconut carp coconut
+CRAFT poison-dagger dagger poison-potion
+LEAF poison-dagger dagger water-potion nightshade
+LEAF reefspike reefspike
+LEAF river-rat river-rat
+CRAFT rod-of-memories willow-wand longing-begonia
+LEAF rod-of-memories wooden-stick wooden-stick longing-begonia
+CRAFT spicy-sausage tender-sausage torch
+LEAF spicy-sausage tender-sausage torch
+CRAFT stunbreaker-shield wooden-buckler skull-cap
+LEAF stunbreaker-shield wooden-buckler skull-cap
+LEAF electric-seasnake electric-seasnake
+CRAFT hooked-dagger dagger fisherman-s-hook
+LEAF hooked-dagger dagger fisherman-s-hook
+LEAF nebula-jelly nebula-jelly
+LEAF sawfin-shark sawfin-shark
+CRAFT spiked-sickle fisherman-s-hook predator-teeth
+LEAF spiked-sickle fisherman-s-hook tusk tusk
+CRAFT tenacity-potion endurance-potion apple
+LEAF tenacity-potion water-potion banana apple
+LEAF vampire-worm vampire-worm
+CRAFT chainmail leather-armor iron-bar
+LEAF chainmail leather-armor iron-bar
+CRAFT fine-sword iron-sword whetstone
+LEAF fine-sword wooden-sword wooden-sword whetstone
+CRAFT plague-rat muck-rat poison-potion
+LEAF plague-rat brown-rat brown-rat water-potion nightshade
+CRAFT potion-of-botulinum poison-potion weathered-skull
+LEAF potion-of-botulinum water-potion nightshade weathered-skull
+CRAFT rat-romancer muck-rat wild-rose
+LEAF rat-romancer brown-rat brown-rat wild-rose
+CRAFT ratomelon muck-rat watermelon
+LEAF ratomelon brown-rat brown-rat watermelon
+CRAFT succulent-cheese mild-cheese succulent
+LEAF succulent-cheese mild-cheese succulent
+CRAFT wizard-robe hooded-cowl night-dahlia
+LEAF wizard-robe leather-cloak traveler-s-hat night-dahlia
+CRAFT mystic-rat muck-rat willow-wand
+LEAF mystic-rat brown-rat brown-rat wooden-stick wooden-stick
+CRAFT red-widow life-essence nightshade
+LEAF red-widow life-essence nightshade
+CRAFT beautiful-bouquet wild-rose nightshade longing-begonia night-dahlia
+LEAF beautiful-bouquet wild-rose nightshade longing-begonia night-dahlia
+CRAFT adamantite-bar steel-bar steel-bar
+LEAF adamantite-bar iron-bar iron-bar iron-bar iron-bar
+CRAFT brainsquasher mallet mallet
+LEAF brainsquasher wooden-club wooden-club wooden-club wooden-club
+CRAFT double-ender iron-sword iron-sword
+LEAF double-ender wooden-sword wooden-sword wooden-sword wooden-sword
+CRAFT ratbone muck-rat weathered-skull
+LEAF ratbone brown-rat brown-rat weathered-skull
+CRAFT stone-golem boulder boulder
+LEAF stone-golem rock rock rock rock rock rock
+CRAFT blood-siphon-potion health-potion bloodthorn
+LEAF blood-siphon-potion water-potion ginseng-root wild-rose ginseng-root
+CRAFT lava-dagger dagger lava-rock
+LEAF lava-dagger dagger lava-rock
+CRAFT magic-dagger dagger mana-potion
+LEAF magic-dagger dagger water-potion night-dahlia
+CRAFT strong-antivenom antivenom health-potion
+LEAF strong-antivenom water-potion poison-apple water-potion ginseng-root
+LEAF tidepiercer tidepiercer
+CRAFT frost-dagger dagger frost-emblem
+LEAF frost-dagger dagger frost-emblem
+LEAF glasshead glasshead
+CRAFT boomslang broom death-essence
+LEAF boomslang broom death-essence
+LEAF deepsea-candiru deepsea-candiru
+CRAFT green-snapper watermelon life-essence
+LEAF green-snapper watermelon life-essence
+LEAF struggling-marlin struggling-marlin
+CRAFT tainted-soulstone fly-agaric magic-essence
+LEAF tainted-soulstone fly-agaric magic-essence
+CRAFT unfortunate-tuna lucky-tuna odd-cod
+LEAF unfortunate-tuna carp carp odd-cod
+CRAFT wrath-potion tenacity-potion tender-sausage
+LEAF wrath-potion water-potion banana apple tender-sausage
+LEAF dragon-s-tail-jelly dragon-s-tail-jelly
+CRAFT fur-boots leather-boots golden-tail
+LEAF fur-boots leather-boots golden-tail
+CRAFT gold-bar bronze-bar bronze-bar
+LEAF gold-bar bronze-bar bronze-bar
+CRAFT lava-boulder lava-rock lava-rock lava-rock
+LEAF lava-boulder lava-rock lava-rock lava-rock
+LEAF octorius octorius
+CRAFT royal-seax dagger life-essence
+LEAF royal-seax dagger life-essence
+CRAFT golden-skull weathered-skull golden-clover
+LEAF golden-skull weathered-skull lucky-clover golden-egg
+CRAFT holy-libram dusty-book holy-essence
+LEAF holy-libram dusty-book holy-essence
+LEAF night-angler night-angler
+CRAFT reinforced-shield heater-shield steel-bar
+LEAF reinforced-shield wooden-buckler wooden-buckler leather-cloak iron-bar iron-bar
+CRAFT blue-chilly-cheese succulent-cheese frost-emblem
+LEAF blue-chilly-cheese mild-cheese succulent frost-emblem
+CRAFT heavenly-skull weathered-skull holy-essence
+LEAF heavenly-skull weathered-skull holy-essence
+CRAFT unholy-skull weathered-skull death-essence
+LEAF unholy-skull weathered-skull death-essence
+CRAFT aristorat rat-romancer bronze-bar
+LEAF aristorat brown-rat brown-rat wild-rose bronze-bar
+CRAFT staff-of-wisdom rod-of-memories magic-essence
+LEAF staff-of-wisdom wooden-stick wooden-stick longing-begonia magic-essence
+CRAFT lucky-ratomelon ratomelon golden-clover
+LEAF lucky-ratomelon brown-rat brown-rat watermelon lucky-clover golden-egg
+CRAFT magic-belt leather-belt magic-essence
+LEAF magic-belt sash sash magic-essence
+CRAFT vampire-bat cave-bat life-essence
+LEAF vampire-bat cave-bat life-essence
+CRAFT sorcerat mystic-rat magic-essence
+LEAF sorcerat brown-rat brown-rat wooden-stick wooden-stick magic-essence
+CRAFT rat-lich mystic-rat ratbone
+LEAF rat-lich brown-rat brown-rat wooden-stick wooden-stick brown-rat brown-rat weathered-skull
+CRAFT firestarter burning-water sundancer
+LEAF firestarter burning-water sundancer
+CRAFT book-of-everlasting-flame dusty-book burning-water
+LEAF book-of-everlasting-flame dusty-book burning-water
+LEAF doomsday-oarfish doomsday-oarfish
+CRAFT blooddrinker bloodletter bloodthorn
+LEAF blooddrinker bloodletter wild-rose ginseng-root
+CRAFT amethyst-blade fine-sword amethyst-pendant
+LEAF amethyst-blade wooden-sword wooden-sword whetstone amethyst-pendant
+CRAFT hag-s-cauldron foul-brew creepy-doll stinkbug frost-emblem
+LEAF hag-s-cauldron cauldron stinkbug creepy-doll stinkbug frost-emblem stinkbug frost-emblem stinkbug
+CRAFT frost-barrier reinforced-shield frost-emblem
+LEAF frost-barrier wooden-buckler wooden-buckler leather-cloak iron-bar iron-bar frost-emblem
+CRAFT lava-golem boulder lava-boulder
+LEAF lava-golem rock rock rock lava-rock lava-rock lava-rock
+LEAF leviathan leviathan
+CRAFT mimic bite-trap treasure-chest
+LEAF mimic bite-trap treasure-chest
+CRAFT soul-cleaver woodsman-s-axe tainted-soulstone
+LEAF soul-cleaver woodsman-s-axe fly-agaric magic-essence
+CRAFT fang-the-rattleslang plague-rat boomslang
+LEAF fang-the-rattleslang brown-rat brown-rat water-potion nightshade broom death-essence
+CRAFT flaming-sword fine-sword speed-essence whetstone
+LEAF flaming-sword wooden-sword wooden-sword whetstone speed-essence whetstone
+CRAFT neptune-s-wrath fishing-harpoon tidal-staff
+LEAF neptune-s-wrath fishing-harpoon tidal-staff
+CRAFT corruptor-s-wisdom staff-of-wisdom cursed-clover
+LEAF corruptor-s-wisdom wooden-stick wooden-stick longing-begonia magic-essence lucky-clover poison-apple
+CRAFT searing-shears wing-clipper lava-dagger
+LEAF searing-shears wing-clipper dagger lava-rock
+CRAFT deathtouch-jelly nebula-jelly unholy-skull
+LEAF deathtouch-jelly nebula-jelly weathered-skull death-essence
+CRAFT vampire-s-scepter staff-of-wisdom amethyst-pendant
+LEAF vampire-s-scepter wooden-stick wooden-stick longing-begonia magic-essence amethyst-pendant
+CRAFT unholy-sword fine-sword unholy-skull
+LEAF unholy-sword wooden-sword wooden-sword whetstone weathered-skull death-essence
+CRAFT infernal-tide staff-of-wisdom burning-water
+LEAF infernal-tide wooden-stick wooden-stick longing-begonia magic-essence burning-water
+CRAFT count-ratula vampire-bat rat-romancer
+LEAF count-ratula cave-bat life-essence brown-rat brown-rat wild-rose
+CRAFT gothic-shield reinforced-shield gold-bar
+LEAF gothic-shield wooden-buckler wooden-buckler leather-cloak iron-bar iron-bar bronze-bar bronze-bar
+CRAFT ratuman-the-white sorcerat hag-s-hat
+LEAF ratuman-the-white brown-rat brown-rat wooden-stick wooden-stick magic-essence traveler-s-hat succulent
+CRAFT moldemort blue-chilly-cheese unholy-skull
+LEAF moldemort mild-cheese succulent frost-emblem weathered-skull death-essence
+CRAFT ratnaros sorcerat lava-boulder
+LEAF ratnaros brown-rat brown-rat wooden-stick wooden-stick magic-essence lava-rock lava-rock lava-rock
+CRAFT ratymandias lucky-ratomelon aristorat
+LEAF ratymandias brown-rat brown-rat watermelon lucky-clover golden-egg brown-rat brown-rat wild-rose bronze-bar
+CRAFT deathhowl rat-lich tainted-soulstone
+LEAF deathhowl brown-rat brown-rat wooden-stick wooden-stick brown-rat brown-rat weathered-skull fly-agaric magic-essence
+CRAFT infinity-essence magic-essence life-essence holy-essence death-essence speed-essence
+LEAF infinity-essence magic-essence life-essence holy-essence death-essence speed-essence
+LEAF amberheart-amulet amberheart-amulet
+LEAF arcane-astrolabe arcane-astrolabe
+LEAF arcane-crystal arcane-crystal
+LEAF arctic-core arctic-core
+LEAF blood-moon-berry blood-moon-berry
+LEAF counterfeit-coin counterfeit-coin
+LEAF cursed-idol cursed-idol
+LEAF dormant-dragon-egg dormant-dragon-egg
+LEAF eternal-heart eternal-heart
+LEAF exhaustion-stone exhaustion-stone
+LEAF fire-lord-s-brand fire-lord-s-brand
+LEAF five-leaf-cave-clover five-leaf-cave-clover
+LEAF fortress-ring fortress-ring
+LEAF frostbite-ring frostbite-ring
+LEAF gambler-s-dice gambler-s-dice
+LEAF gladiator-s-emblem gladiator-s-emblem
+LEAF grandpaw-s-pepper-mill grandpaw-s-pepper-mill
+LEAF hag-s-hatred hag-s-hatred
+LEAF healing-seed healing-seed
+LEAF infernal-ashes infernal-ashes
+LEAF karmic-essence karmic-essence
+LEAF mega-strike-jewel mega-strike-jewel
+LEAF merman-s-delight merman-s-delight
+LEAF pebbles-the-golem-lord pebbles-the-golem-lord
+LEAF pet-trainer-s-whistle pet-trainer-s-whistle
+LEAF phylactery-truffle phylactery-truffle
+LEAF plaguebringer-s-pendant plaguebringer-s-pendant
+LEAF power-stone power-stone
+LEAF rat-king-s-crown rat-king-s-crown
+LEAF siphoning-chalice siphoning-chalice
+LEAF sniper-s-monocle sniper-s-monocle
+LEAF spinegrowth-signet spinegrowth-signet
+LEAF spirit-biscuit spirit-biscuit
+LEAF templar-s-signet-ring templar-s-signet-ring
+LEAF temporal-stone temporal-stone
+LEAF velocity-ring velocity-ring
+LEAF venomous-pincer venomous-pincer
+LEAF bottomless-stocking bottomless-stocking
+LEAF enhanced-endurance enhanced-endurance
+LEAF expiry-discount expiry-discount
+LEAF flash-freeze flash-freeze
+LEAF folded-steel folded-steel
+LEAF gambler-s-fortitude gambler-s-fortitude
+LEAF keen-edges keen-edges
+LEAF kill-command kill-command
+LEAF mealtime-metabolism mealtime-metabolism
+LEAF naughty-or-nice naughty-or-nice
+LEAF ribbon-ripper ribbon-ripper
+LEAF rich-flavour rich-flavour
+LEAF rimelock rimelock
+LEAF silent-knight silent-knight
+LEAF snowballer snowballer
+LEAF sticky-fingers sticky-fingers
+LEAF thoughtful-thrifts thoughtful-thrifts
+LEAF transmutation transmutation
+LEAF upcycling upcycling
+LEAF wrap-it-up wrap-it-up
+LEAF starbloom starbloom
+LEAF frozen-stick frozen-stick
+LEAF searing-wand searing-wand
+LEAF spell-scroll spell-scroll
+CRAFT wicked-stick wooden-stick starbloom
+LEAF wicked-stick wooden-stick starbloom
+LEAF frost-tome frost-tome
+LEAF icicle-shard icicle-shard
+LEAF mana-strudel mana-strudel
+CRAFT mana-crystal rock starbloom starbloom
+LEAF mana-crystal rock starbloom starbloom
+LEAF blazing-rod blazing-rod
+LEAF phoenix-feather phoenix-feather
+CRAFT chillbane frozen-stick frost-tome
+LEAF chillbane frozen-stick frost-tome
+LEAF critical-focus critical-focus
+LEAF frostflame-orb frostflame-orb
+CRAFT hungry-wand searing-wand wicked-stick
+LEAF hungry-wand searing-wand wooden-stick starbloom
+CRAFT mana-shield wooden-buckler mana-crystal
+LEAF mana-shield wooden-buckler rock starbloom starbloom
+LEAF marshmallow marshmallow
+CRAFT belt-of-firethrowing leather-belt starbloom starbloom
+LEAF belt-of-firethrowing sash sash starbloom starbloom
+CRAFT frost-scroll spell-scroll frost-emblem
+LEAF frost-scroll spell-scroll frost-emblem
+CRAFT starlight-potion mana-potion starbloom starbloom
+LEAF starlight-potion water-potion night-dahlia starbloom starbloom
+CRAFT phoenix-scroll spell-scroll phoenix-feather
+LEAF phoenix-scroll spell-scroll phoenix-feather
+CRAFT arcane-scroll spell-scroll magic-essence
+LEAF arcane-scroll spell-scroll magic-essence
+LEAF fire-sprite fire-sprite
+CRAFT frostbite-wand chillbane icicle-shard
+LEAF frostbite-wand frozen-stick frost-tome icicle-shard
+CRAFT cinderstaff blazing-rod hungry-wand
+LEAF cinderstaff blazing-rod searing-wand wooden-stick starbloom
+CRAFT elemental-barrier mana-shield frostflame-orb
+LEAF elemental-barrier wooden-buckler rock starbloom starbloom frostflame-orb
+CRAFT flame-cloak wizard-robe phoenix-feather
+LEAF flame-cloak leather-cloak traveler-s-hat night-dahlia phoenix-feather
+LEAF frozen-sprite frozen-sprite
+CRAFT cryoblaze-staff frostbite-wand critical-focus
+LEAF cryoblaze-staff frozen-stick frost-tome icicle-shard critical-focus
+CRAFT cosmos-ward elemental-barrier starlight-potion
+LEAF cosmos-ward wooden-buckler rock starbloom starbloom frostflame-orb water-potion night-dahlia starbloom starbloom
+CRAFT conflagration-staff cinderstaff phoenix-scroll
+LEAF conflagration-staff blazing-rod searing-wand wooden-stick starbloom spell-scroll phoenix-feather
+CRAFT wild-magic-scroll arcane-scroll phoenix-scroll frost-scroll
+LEAF wild-magic-scroll spell-scroll magic-essence spell-scroll phoenix-feather spell-scroll frost-emblem
+LEAF fire-vortex 
+LEAF iceburn-scepter 
+LEAF kelvin-s-tome 
+LEAF mana-stew 
+LEAF sigil-of-eternal-frost 
+LEAF wand-of-backdraft 
+LEAF wildfire-essence 
+LEAF wizard-hat 
+LEAF wizard-s-pouch 
+LEAF spore spore
+LEAF spoiled-sausage spoiled-sausage
+CRAFT fleshcap spore
+LEAF fleshcap fleshcap
+LEAF fungus-sprite fungus-sprite
+CRAFT mindcap spore
+LEAF mindcap mindcap
+CRAFT rotcap spore
+LEAF rotcap rotcap
+LEAF rotten-apple rotten-apple
+LEAF spore-print-scroll spore-print-scroll
+LEAF cultured-skull cultured-skull
+CRAFT walkermelon watermelon fleshcap mindcap fleshcap
+LEAF walkermelon watermelon fleshcap mindcap fleshcap
+CRAFT fleshcap-cluster fleshcap rotten-apple mindcap
+LEAF fleshcap-cluster fleshcap rotten-apple mindcap
+CRAFT rod-of-reclamation willow-wand rotcap
+LEAF rod-of-reclamation wooden-stick wooden-stick rotcap
+LEAF spore-essence spore-essence
+CRAFT toadstool-targe sturdy-targe rotcap
+LEAF toadstool-targe wooden-buckler wooden-buckler rotcap
+CRAFT mindcap-cluster mindcap cultured-skull
+LEAF mindcap-cluster mindcap cultured-skull
+CRAFT mushrat muck-rat mindcap
+LEAF mushrat brown-rat brown-rat mindcap
+CRAFT moldy-fungarium dusty-book spore-print-scroll
+LEAF moldy-fungarium dusty-book spore-print-scroll
+CRAFT armed-walkermelon walkermelon spoiled-sausage mindcap
+LEAF armed-walkermelon watermelon fleshcap spoiled-sausage mindcap fleshcap mindcap
+CRAFT fleshcap-colony fleshcap-cluster spoiled-sausage fleshcap
+LEAF fleshcap-colony fleshcap rotten-apple spoiled-sausage mindcap fleshcap
+CRAFT sporeweaver-s-hat hag-s-hat rotcap
+LEAF sporeweaver-s-hat traveler-s-hat succulent rotcap
+CRAFT rotcap-cluster toadstool-targe spore-print-scroll
+LEAF rotcap-cluster wooden-buckler wooden-buckler rotcap spore-print-scroll
+CRAFT staff-of-infestation rod-of-reclamation fungus-sprite
+LEAF staff-of-infestation wooden-stick wooden-stick rotcap fungus-sprite
+CRAFT apple-fritter-critter fleshcap-cluster donut fleshcap
+LEAF apple-fritter-critter fleshcap rotten-apple donut mindcap fleshcap
+CRAFT sporebat cave-bat spore-essence
+LEAF sporebat cave-bat spore-essence
+CRAFT mindcap-colony mindcap-cluster spore-essence
+LEAF mindcap-colony mindcap cultured-skull spore-essence
+CRAFT hivemind-snapper green-snapper mindcap-cluster
+LEAF hivemind-snapper watermelon life-essence mindcap cultured-skull
+CRAFT inkblood-infestor staff-of-infestation fleshcap-colony mindcap
+LEAF inkblood-infestor wooden-stick wooden-stick rotcap fungus-sprite fleshcap rotten-apple spoiled-sausage mindcap fleshcap mindcap
+CRAFT rotcap-colony rotcap-cluster sporeweaver-s-hat
+LEAF rotcap-colony wooden-buckler wooden-buckler rotcap spore-print-scroll traveler-s-hat succulent rotcap
+CRAFT sentient-walkermelon armed-walkermelon mindcap-colony rotcap
+LEAF sentient-walkermelon watermelon fleshcap spoiled-sausage mindcap cultured-skull spore-essence mindcap fleshcap mindcap rotcap
+LEAF axolotl-familiar 
+LEAF fleshfeeder-slug 
+LEAF fungalmancer-focus 
+LEAF inkblood-croaker 
+LEAF mindcap-crown 
+LEAF spellcap-colony 
+LEAF sporestalker 
+LEAF sporeweaver-s-sac 
+LEAF veiled-sporecap-cape 
+LEAF dragonleaf dragonleaf
+LEAF hunting-knife hunting-knife
+LEAF light-bow light-bow
+CRAFT wilderness-potion water-potion dragonleaf
+LEAF wilderness-potion water-potion dragonleaf
+LEAF corny-corn corny-corn
+CRAFT eagle-eye-amulet whetstone dragonleaf
+LEAF eagle-eye-amulet whetstone dragonleaf
+LEAF simple-quiver simple-quiver
+CRAFT ivory-knife hunting-knife tusk
+LEAF ivory-knife hunting-knife tusk
+LEAF snake-oil snake-oil
+CRAFT hunter-s-bow light-bow light-bow
+LEAF hunter-s-bow light-bow light-bow
+LEAF sniper-scope sniper-scope
+LEAF dragonleaf-acorn dragonleaf-acorn
+CRAFT dragonflower succulent dragonleaf dragonleaf
+LEAF dragonflower succulent dragonleaf dragonleaf
+CRAFT elven-blade ivory-knife wilderness-potion
+LEAF elven-blade hunting-knife tusk water-potion dragonleaf
+LEAF truefire-bracers truefire-bracers
+CRAFT arrow-sheath simple-quiver snake-oil
+LEAF arrow-sheath simple-quiver snake-oil
+CRAFT silverbark-bow hunter-s-bow eagle-eye-amulet
+LEAF silverbark-bow light-bow light-bow whetstone dragonleaf
+CRAFT shadow-armor leather-armor snake-oil
+LEAF shadow-armor leather-armor snake-oil
+CRAFT viperskin-strap leather-belt snake-oil
+LEAF viperskin-strap sash sash snake-oil
+CRAFT dragonleaf-sapling dragonleaf-acorn wilderness-potion
+LEAF dragonleaf-sapling dragonleaf-acorn water-potion dragonleaf
+CRAFT leafbound-striders leather-boots dragonleaf-acorn
+LEAF leafbound-striders leather-boots dragonleaf-acorn
+CRAFT quiver-of-speed arrow-sheath sniper-scope
+LEAF quiver-of-speed simple-quiver snake-oil sniper-scope
+CRAFT stalker-s-shiv elven-blade dragonflower
+LEAF stalker-s-shiv hunting-knife tusk water-potion dragonleaf succulent dragonleaf dragonleaf
+CRAFT evergreen-arc silverbark-bow dragonleaf-sapling
+LEAF evergreen-arc light-bow light-bow whetstone dragonleaf dragonleaf-acorn water-potion dragonleaf
+CRAFT frost-quiver quiver-of-speed frost-emblem
+LEAF frost-quiver simple-quiver snake-oil sniper-scope frost-emblem
+CRAFT dragonfang stalker-s-shiv truefire-bracers
+LEAF dragonfang hunting-knife tusk water-potion dragonleaf succulent dragonleaf dragonleaf truefire-bracers
+CRAFT deathshot silverbark-bow quiver-of-speed
+LEAF deathshot light-bow light-bow whetstone dragonleaf simple-quiver snake-oil sniper-scope
+CRAFT predator-scales platemail shadow-armor
+LEAF predator-scales leather-armor iron-bar skull-cap leather-armor snake-oil
+LEAF blazegaze 
+LEAF dreadleaf 
+LEAF fiery-quiver 
+LEAF final-blow 
+LEAF infinity-sight 
+LEAF poison-arrows 
+LEAF ranger-s-satchel 
+LEAF reptile-stalker 
+LEAF shadow-cloak 
+LEAF bag-of-flour bag-of-flour
+LEAF potato potato
+LEAF paring-knife paring-knife
+LEAF wooden-spoon wooden-spoon
+LEAF grapes grapes
+LEAF butter butter
+LEAF chef-s-hat chef-s-hat
+CRAFT loaf-of-bread bag-of-flour bag-of-flour water-potion
+LEAF loaf-of-bread bag-of-flour bag-of-flour water-potion
+CRAFT chef-s-knife paring-knife paring-knife
+LEAF chef-s-knife paring-knife paring-knife
+CRAFT soup-ladle wooden-spoon wooden-club
+LEAF soup-ladle wooden-spoon wooden-club
+CRAFT grapeshot-slinger wooden-stick grapes
+LEAF grapeshot-slinger wooden-stick grapes
+CRAFT blind-bake-pie bag-of-flour butter butter spicy-sausage
+LEAF blind-bake-pie bag-of-flour butter butter tender-sausage torch
+CRAFT croquette potato butter
+LEAF croquette potato butter
+LEAF dragonbreath-chili dragonbreath-chili
+CRAFT fermented-grape-juice grapes grapes
+LEAF fermented-grape-juice grapes grapes
+CRAFT campfire-skillet soup-ladle iron-bar
+LEAF campfire-skillet wooden-spoon wooden-club iron-bar
+CRAFT croissant loaf-of-bread butter
+LEAF croissant bag-of-flour bag-of-flour water-potion butter
+CRAFT golden-omelette golden-egg butter
+LEAF golden-omelette golden-egg butter
+CRAFT cheese-board-buckler wooden-buckler mild-cheese grapes
+LEAF cheese-board-buckler wooden-buckler mild-cheese grapes
+CRAFT fuzzy-sous-chef brown-rat chef-s-hat wooden-spoon
+LEAF fuzzy-sous-chef brown-rat chef-s-hat wooden-spoon
+CRAFT grilled-cheese loaf-of-bread mild-cheese
+LEAF grilled-cheese bag-of-flour bag-of-flour water-potion mild-cheese
+CRAFT kiritsuke-knife chef-s-knife fisherman-s-hook
+LEAF kiritsuke-knife paring-knife paring-knife fisherman-s-hook
+CRAFT line-cook-s-apron chef-s-hat leather-armor
+LEAF line-cook-s-apron chef-s-hat leather-armor
+CRAFT aged-grape-juice fermented-grape-juice
+LEAF aged-grape-juice grapes grapes
+CRAFT koneko-steel-knife kiritsuke-knife whetstone
+LEAF koneko-steel-knife paring-knife paring-knife fisherman-s-hook whetstone
+CRAFT croissant-crossbow grapeshot-slinger croissant
+LEAF croissant-crossbow wooden-stick grapes bag-of-flour bag-of-flour water-potion butter
+CRAFT funky-fundue grilled-cheese succulent-cheese
+LEAF funky-fundue bag-of-flour bag-of-flour water-potion mild-cheese mild-cheese succulent
+CRAFT perpetual-stew mystery-stew butter spice butter butter spicy-sausage loaf-of-bread
+LEAF perpetual-stew cauldron brown-rat butter spice butter tender-sausage torch butter bag-of-flour bag-of-flour water-potion
+CRAFT charcuterie-shield cheese-board-buckler loaf-of-bread spicy-sausage butter spicy-sausage
+LEAF charcuterie-shield wooden-buckler mild-cheese grapes bag-of-flour bag-of-flour water-potion tender-sausage torch butter tender-sausage torch
+CRAFT head-chef-s-skewer koneko-steel-knife campfire-skillet butter butter spicy-sausage
+LEAF head-chef-s-skewer paring-knife paring-knife fisherman-s-hook whetstone wooden-spoon wooden-club iron-bar butter tender-sausage torch butter
+CRAFT full-plate-splatterguard line-cook-s-apron platemail
+LEAF full-plate-splatterguard chef-s-hat leather-armor leather-armor iron-bar skull-cap
+LEAF cat-whisker-whisk 
+LEAF cheese-wheel-of-fortune 
+LEAF cutting-board-bag 
+LEAF grandpaw-s-cookbook 
+LEAF grape-juice-cask 
+LEAF kitten-s-oven-mittens 
+LEAF nice-spice-rack 
+LEAF rolling-pin-nunchucks 
+LEAF the-tenderizer 
+LEAF cactus cactus
+LEAF training-blade training-blade
+LEAF fanged-axe fanged-axe
+CRAFT prickly-potion water-potion cactus
+LEAF prickly-potion water-potion cactus
+LEAF armor-kit armor-kit
+CRAFT jagged-blade wooden-sword cactus
+LEAF jagged-blade wooden-sword cactus
+CRAFT cactrio cactus cactus cactus
+LEAF cactrio cactus cactus cactus
+LEAF hooked-blade hooked-blade
+LEAF tournament-lance tournament-lance
+LEAF knight-s-aegis knight-s-aegis
+LEAF knight-s-sigil knight-s-sigil
+LEAF steadfast-boots steadfast-boots
+CRAFT knight-s-razor jagged-blade training-blade
+LEAF knight-s-razor wooden-sword cactus training-blade
+CRAFT bolstered-helmet skull-cap armor-kit
+LEAF bolstered-helmet skull-cap armor-kit
+CRAFT fanged-blade jagged-blade fanged-axe
+LEAF fanged-blade wooden-sword cactus fanged-axe
+LEAF defender-s-shield defender-s-shield
+CRAFT thornwall spiked-shield cactrio
+LEAF thornwall wooden-buckler tusk cactus cactus cactus
+CRAFT vanguard-belt leather-belt armor-kit
+LEAF vanguard-belt sash sash armor-kit
+CRAFT champion-s-ripper hooked-blade knight-s-razor
+LEAF champion-s-ripper hooked-blade wooden-sword cactus training-blade
+CRAFT errant-lance tournament-lance fanged-blade
+LEAF errant-lance tournament-lance wooden-sword cactus fanged-axe
+CRAFT twinmaw fanged-blade fanged-blade
+LEAF twinmaw wooden-sword cactus fanged-axe wooden-sword cactus fanged-axe
+CRAFT unbreakable-wall knight-s-aegis defender-s-shield
+LEAF unbreakable-wall knight-s-aegis defender-s-shield
+CRAFT excalibur champion-s-ripper knight-s-sigil
+LEAF excalibur hooked-blade wooden-sword cactus training-blade knight-s-sigil
+CRAFT rhongomiant errant-lance spiked-sickle
+LEAF rhongomiant tournament-lance wooden-sword cactus fanged-axe fisherman-s-hook tusk tusk
+CRAFT spinegrowth-breastplate platemail thornwall
+LEAF spinegrowth-breastplate leather-armor iron-bar skull-cap wooden-buckler tusk cactus cactus cactus
+LEAF hungering-ward 
+LEAF ironwill-banner 
+LEAF knight-s-blessing 
+LEAF piercing-lance 
+LEAF shield-spikes 
+LEAF warrior-backpack 
+LEAF weapons-rack 
+LEAF winged-thorns 
+LEAF young-squire 
+LEAF iron-bolt iron-bolt
+LEAF hand-crossbow hand-crossbow
+LEAF jade-stone jade-stone
+CRAFT autotrigger whetstone iron-bolt
+LEAF autotrigger whetstone iron-bolt
+LEAF gleaming-kunai gleaming-kunai
+LEAF scroll-of-replenishment scroll-of-replenishment
+LEAF bolt-quiver bolt-quiver
+LEAF midori-toxin midori-toxin
+LEAF oil oil
+LEAF plague-ichor 
+LEAF radiance-satchel 
+LEAF shadow-satchel 
+LEAF astral-gloves 
+LEAF flashbang 
+LEAF kitsune-spirit-mask 
+LEAF noxious-lantern 
+LEAF nutmeg 
+LEAF scroll-of-binding 
+LEAF serpent-deathbolt 
+LEAF timeless-hourglass 
+CRAFT genin-nutmeg nutmeg gleaming-kunai
+LEAF genin-nutmeg nutmeg gleaming-kunai
+CRAFT shinobi-nutmeg genin-nutmeg scroll-of-blood
+LEAF shinobi-nutmeg nutmeg gleaming-kunai scroll-of-replenishment dagger fisherman-s-hook
+CRAFT razor-bolt iron-bolt iron-bolt
+LEAF razor-bolt iron-bolt iron-bolt
+CRAFT refined-jade jade-stone
+LEAF refined-jade jade-stone
+CRAFT ironwood-boltcaster hand-crossbow hand-crossbow
+LEAF ironwood-boltcaster hand-crossbow hand-crossbow
+CRAFT toxic-bolt razor-bolt nightshade
+LEAF toxic-bolt iron-bolt iron-bolt nightshade
+CRAFT moonlit-blade gleaming-kunai whetstone
+LEAF moonlit-blade gleaming-kunai whetstone
+CRAFT jade-dagger dagger refined-jade
+LEAF jade-dagger dagger jade-stone
+CRAFT titanwood-repeater ironwood-boltcaster autotrigger
+LEAF titanwood-repeater hand-crossbow hand-crossbow whetstone iron-bolt
+CRAFT flame-bolt razor-bolt oil
+LEAF flame-bolt iron-bolt iron-bolt oil
+CRAFT midori-smokebomb midori-toxin autotrigger
+LEAF midori-smokebomb midori-toxin whetstone iron-bolt
+CRAFT midori-bolt toxic-bolt midori-toxin
+LEAF midori-bolt iron-bolt iron-bolt nightshade midori-toxin
+CRAFT midori-quiver bolt-quiver midori-toxin
+LEAF midori-quiver bolt-quiver midori-toxin
+CRAFT scroll-of-blood scroll-of-replenishment hooked-dagger
+LEAF scroll-of-blood scroll-of-replenishment dagger fisherman-s-hook
+CRAFT zephyr-s-edge moonlit-blade refined-jade refined-jade
+LEAF zephyr-s-edge gleaming-kunai whetstone jade-stone jade-stone
+CRAFT soulpiercer razor-bolt unholy-skull
+LEAF soulpiercer iron-bolt iron-bolt weathered-skull death-essence
+CRAFT scroll-of-sharp-edges scroll-of-blood axe-of-abraxas
+LEAF scroll-of-sharp-edges scroll-of-replenishment dagger fisherman-s-hook axe-of-abraxas
+CRAFT arcane-bolt-blaster titanwood-repeater refined-jade oil
+LEAF arcane-bolt-blaster hand-crossbow hand-crossbow whetstone iron-bolt jade-stone oil
+CRAFT astral-reaver zephyr-s-edge tainted-soulstone
+LEAF astral-reaver gleaming-kunai whetstone jade-stone jade-stone fly-agaric magic-essence
+LEAF fury-fungus fury-fungus
+LEAF lost-symbol lost-symbol
+LEAF rusty-sword rusty-sword
+LEAF sledgehammer sledgehammer
+LEAF meat-cleaver meat-cleaver
+LEAF bonesaw bonesaw
+LEAF fury-edge fury-edge
+LEAF tomahawk tomahawk
+LEAF warhammer warhammer
+LEAF forest-spirit forest-spirit
+CRAFT skullsmasher mallet sledgehammer
+LEAF skullsmasher wooden-club wooden-club sledgehammer
+LEAF snow-pear snow-pear
+LEAF dark-omen dark-omen
+LEAF shaman-s-talisman shaman-s-talisman
+LEAF pet-rock 
+LEAF ancient-grog 
+LEAF berserker-sack 
+LEAF bloodrage-axe 
+LEAF corrupted-shroom 
+LEAF lost-runeword 
+LEAF stoneheart-brew 
+LEAF stonehide-mask 
+LEAF war-drum 
+CRAFT berserker-potion water-potion fury-fungus
+LEAF berserker-potion water-potion fury-fungus
+CRAFT bonecrusher sledgehammer warhammer
+LEAF bonecrusher sledgehammer warhammer
+CRAFT wolfstrike bonesaw rusty-sword
+LEAF wolfstrike bonesaw rusty-sword
+CRAFT ironhowl meat-cleaver tomahawk
+LEAF ironhowl meat-cleaver tomahawk
+CRAFT giant-s-belt leather-belt lost-symbol fury-fungus
+LEAF giant-s-belt sash sash lost-symbol fury-fungus
+CRAFT ancestral-spirit forest-spirit lost-symbol
+LEAF ancestral-spirit forest-spirit lost-symbol
+CRAFT deathbringer skullsmasher bonecrusher
+LEAF deathbringer wooden-club wooden-club sledgehammer sledgehammer warhammer
+CRAFT warbringer ironhowl fury-edge
+LEAF warbringer meat-cleaver tomahawk fury-edge
+CRAFT doombringer wolfstrike dark-omen
+LEAF doombringer bonesaw rusty-sword dark-omen
+CRAFT bear-visage shaman-s-talisman berserker-helmet
+LEAF bear-visage shaman-s-talisman berserker-helmet
+CRAFT ragnarok deathbringer warbringer
+LEAF ragnarok wooden-club wooden-club sledgehammer sledgehammer warhammer meat-cleaver tomahawk fury-edge
+CRAFT cataclysm deathbringer doombringer
+LEAF cataclysm wooden-club wooden-club sledgehammer sledgehammer warhammer bonesaw rusty-sword dark-omen
+CRAFT world-s-end warbringer doombringer
+LEAF world-s-end meat-cleaver tomahawk fury-edge bonesaw rusty-sword dark-omen
+LEAF length-of-rope length-of-rope
+LEAF broken-oar broken-oar
+LEAF dull-oyster-shucker dull-oyster-shucker
+LEAF flotsam flotsam
+LEAF seafoam-pipe seafoam-pipe
+LEAF faulty-compass faulty-compass
+LEAF bosun-s-monocular bosun-s-monocular
+LEAF blasted-gull blasted-gull
+LEAF writhing-tentacle writhing-tentacle
+LEAF arcane-starcharter 
+LEAF briny-fish-basket 
+LEAF chum-bucket 
+LEAF flamescale-seadrake 
+LEAF impossible-bottle 
+LEAF leaky-prototype 
+LEAF six-spoke-ship-s-wheel 
+LEAF tiny-kraken-tooth 
+LEAF worn-out-lifebuoy 
+LEAF perfectly-normal-crab perfectly-normal-crab
+LEAF jetsam jetsam
+LEAF three-eyed-crab three-eyed-crab
+CRAFT reef-knot length-of-rope length-of-rope
+LEAF reef-knot length-of-rope length-of-rope
+LEAF regular-old-lobster regular-old-lobster
+CRAFT cast-net sash length-of-rope
+LEAF cast-net sash length-of-rope
+CRAFT shoddy-handline length-of-rope dull-oyster-shucker
+LEAF shoddy-handline length-of-rope dull-oyster-shucker
+CRAFT crab-trap flotsam flotsam
+LEAF crab-trap flotsam flotsam
+CRAFT makeshift-oar broken-oar wooden-club
+LEAF makeshift-oar broken-oar wooden-club
+CRAFT slithering-lobster regular-old-lobster three-eyed-crab
+LEAF slithering-lobster regular-old-lobster three-eyed-crab
+CRAFT drift-net crab-trap length-of-rope
+LEAF drift-net flotsam flotsam length-of-rope
+CRAFT sturdy-fly-gaff shoddy-handline flotsam
+LEAF sturdy-fly-gaff length-of-rope dull-oyster-shucker flotsam
+CRAFT cast-iron-anchor makeshift-oar iron-bar reef-knot
+LEAF cast-iron-anchor broken-oar wooden-club iron-bar length-of-rope length-of-rope
+CRAFT lobster-pot crab-trap flotsam
+LEAF lobster-pot flotsam flotsam flotsam
+CRAFT nor-easter-hat traveler-s-hat seafoam-pipe
+LEAF nor-easter-hat traveler-s-hat seafoam-pipe
+LEAF whispering-conch whispering-conch
+CRAFT seafarer-s-telescope bosun-s-monocular seafoam-pipe
+LEAF seafarer-s-telescope bosun-s-monocular seafoam-pipe
+CRAFT feathered-first-mate blasted-gull seafoam-pipe
+LEAF feathered-first-mate blasted-gull seafoam-pipe
+CRAFT bottom-trawl lobster-pot faulty-compass
+LEAF bottom-trawl flotsam flotsam flotsam faulty-compass
+CRAFT captain-s-cap nor-easter-hat faulty-compass
+LEAF captain-s-cap traveler-s-hat seafoam-pipe faulty-compass
+CRAFT oilskin-slicker leather-armor nor-easter-hat
+LEAF oilskin-slicker leather-armor traveler-s-hat seafoam-pipe
+CRAFT admiralty-anchor cast-iron-anchor sturdy-fly-gaff reef-knot
+LEAF admiralty-anchor broken-oar wooden-club iron-bar length-of-rope dull-oyster-shucker flotsam length-of-rope length-of-rope length-of-rope length-of-rope
+CRAFT abyssal-embrace oilskin-slicker writhing-tentacle
+LEAF abyssal-embrace leather-armor traveler-s-hat seafoam-pipe writhing-tentacle
+CRAFT squirming-bicorne captain-s-cap writhing-tentacle
+LEAF squirming-bicorne traveler-s-hat seafoam-pipe faulty-compass writhing-tentacle
+CRAFT everdrift-anchor admiralty-anchor writhing-tentacle reef-knot
+LEAF everdrift-anchor broken-oar wooden-club iron-bar length-of-rope dull-oyster-shucker flotsam writhing-tentacle length-of-rope length-of-rope length-of-rope length-of-rope length-of-rope length-of-rope
+CRAFT the-voidcaller whispering-conch writhing-tentacle writhing-tentacle writhing-tentacle
+LEAF the-voidcaller whispering-conch writhing-tentacle writhing-tentacle writhing-tentacle
+ROUND 1 50 12 90 10 0 0 0
+ROUND 2 70 9 84 15 1 0 0
+ROUND 3 90 9 78 20 2 0 0
+ROUND 4 110 9 73 23 3 1 0
+ROUND 5 140 10 64 30 4 2 0
+ROUND 6 170 10 57 34 5 3 1
+ROUND 7 200 11 51 38 6 4 1
+ROUND 8 230 11 44 42 7 5 2
+ROUND 9 260 12 39 45 8 6 2
+ROUND 10 290 12 33 48 9 7 3
+ROUND 11 320 13 33 46 10 8 3
+ROUND 12 350 13 33 43 11 9 4
+ROUND 13 380 14 32 42 12 10 4
+ROUND 14 420 14 31 40 13 11 5
+ROUND 15 460 15 31 38 14 12 5
+ROUND 16 500 15 29 36 16 13 6
+ROUND 17 540 15 27 34 18 14 7
+ROUND 18 580 15 27 30 20 15 8

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Backpack Brawl sandbox</title>
+<meta name="claude:search" content="A battle simulator and build lab for the mobile auto-battler Backpack Brawl 8.1.2. Load or edit two boards on the 6 by 9 grid, run a thousand fights, see win rate, damage sources and a health timeline, and let it rearrange a board. Also lists tested plans for Morrow, Chana and Nymphedora. Bright yellow and ink blue game look.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121936);--ink:light-dark(#17204a,#f3f5ff);--sun:#ffc933;--onsun:#17204a;--red:light-dark(#d92f45,#ff6b7c);--blue:light-dark(#2856d8,#8fb0ff);--soft:light-dark(#eef1fb,#1d2750);--line:light-dark(#c9d0ea,#3a4680);--bag:light-dark(#d9a45b,#7a5527);--hole:light-dark(#dfe4f5,#0c1230)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Lilita One",Nunito,sans-serif;font-weight:400;line-height:1.05;margin:0}h2{font-size:28px}h3{font-size:18px;margin:0}p{margin:0;max-width:68ch}
+.w{max-width:1240px;margin:auto;padding-inline:max(16px,3vw)}
+button,select,input{font:inherit;font-weight:600;color:inherit;min-height:44px;border-radius:10px;border:2px solid var(--line);background:var(--bg);padding:6px 12px}
+button{cursor:pointer}button:disabled{opacity:.45;cursor:default}:focus-visible{outline:3px solid var(--blue);outline-offset:2px}.go{background:var(--red);border-color:var(--red);color:light-dark(#fff,#17204a);font-weight:800}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>header{background:var(--sun);color:var(--onsun);padding-block:20px 16px}header h1{font-size:clamp(32px,6vw,48px)}header p{margin-top:6px}
+#score{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;margin-top:14px;font-weight:800}#score b{font:400 clamp(30px,7vw,46px)/1 "Lilita One",sans-serif}
+#bar{height:22px;border-radius:11px;background:#d92f45;overflow:hidden}#bar i{display:block;height:100%;width:50%;background:#2856d8;transition:width .3s}</style>
+<header><div class="w"><h1>Backpack Brawl sandbox</h1><p>Game version 8.1.2. Both boards fight 1,000 times by the published rules.</p>
+<div id="score"><span><b id="wa">–</b></span><div><div id="bar"><i id="bi"></i></div><div id="len" style="font-weight:600;margin-top:4px" aria-live="polite">Loading the fight engine…</div></div><span><b id="wb">–</b></span></div></div></header>
+<style>#ctl{padding-block:14px;border-bottom:2px solid var(--line)}#ctl label{display:flex;align-items:center;gap:6px;font-weight:600}
+#boards{display:grid;grid-template-columns:1fr 1fr;gap:24px;padding-block:18px}@media(max-width:760px){#boards{grid-template-columns:1fr}}
+.side select{width:100%}.side svg{width:100%;display:block;margin-top:10px;touch-action:none;user-select:none}.side text{font:800 .34px Nunito,sans-serif;fill:#fff;pointer-events:none;text-anchor:middle;dominant-baseline:central}
+.info{min-height:78px;margin-top:8px;font-size:15px}.tools{margin-top:8px}.tag{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px}
+.note{font-size:14px}.find{position:relative;flex:1 1 150px}.find input{width:100%}.hits{position:absolute;z-index:5;inset-inline:0;top:46px;background:var(--bg);border:2px solid var(--line);border-radius:10px;max-height:264px;overflow:auto}.hits button{display:block;width:100%;border:0;text-align:start;border-radius:0}</style>
+<main><div class="w" id="ctl"><div class="row"><button class="go" id="run">Fight 1,000 times</button><label>Round <select id="rd"></select></label><label>Item levels <select id="lv"><option value="0">Level 1</option><option value="1">Max level</option></select></label><button id="swap">Swap sides</button></div></div>
+<div class="w" id="boards"></div>
+<style>#res{background:var(--soft);padding-block:26px}#res .two{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:14px}@media(max-width:760px){#res .two{grid-template-columns:1fr}}
+.d{display:grid;grid-template-columns:minmax(0,9.5em) 1fr 3em;gap:8px;align-items:center;font-size:15px;margin-top:6px}.d i{display:block;height:16px;border-radius:4px;background:var(--c)}.d span:last-child{text-align:end;font-weight:800}#tl{width:100%;height:210px;display:block;margin-top:10px}#tl text{font:600 13px Nunito,sans-serif;fill:var(--ink)}</style>
+<section id="res"><div class="w"><h2>Where the damage comes from</h2><div class="two" id="dmg"></div><div class="row" style="margin-top:26px;justify-content:space-between"><h2>One fight, second by second</h2><button id="again">Show another fight</button></div><svg id="tl" role="img" aria-label="Health of both sides over one fight"></svg><p id="fx" class="note" style="margin-top:6px"></p></div></section>
+<style>#plans{padding-block:32px}.pl{border-top:2px solid var(--line);padding-block:16px;display:grid;grid-template-columns:minmax(0,220px) 1fr;gap:8px 24px}@media(max-width:760px){.pl{grid-template-columns:1fr}}.pl b.n{font:400 40px/1 "Lilita One",sans-serif;color:var(--red)}.st{margin-top:8px}.st button{min-height:44px;margin-top:4px}</style>
+<section id="plans"><div class="w"><h2>Plans that held up over whole runs</h2><p style="margin-top:8px">A bot shopped, crafted, arranged and fought its way through complete runs with each plan. Opponents are boards other bots had at the same round. Compare plans with each other, not with your own ladder results.</p><div class="row" style="margin-top:12px" id="hb"></div><div id="pl" style="margin-top:12px"></div></div></section>
+<style>#trust{background:var(--sun);color:var(--onsun);padding-block:30px}#trust li{margin-top:6px;max-width:72ch}#trust ul{padding-left:20px;margin:10px 0 0}</style>
+<section id="trust"><div class="w"><h2>What to trust</h2><ul id="tr"></ul></div></section></main>
+<script src="engine.js"></script><script src="app.js"></script></body></html>

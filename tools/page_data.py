@@ -1,0 +1,56 @@
+"""Collect items, boards, plans and the honesty notes for the page."""
+import json,re,base64,os,sys
+D=json.load(open('data/items.json')); L=[l for l in open('data/items.txt').read().split('\n')]
+have=set(); i=1
+for l in L[1:]:
+    p=l.split(' ')
+    if len(p)>=17 and p[0] in D: have.add(p[0])
+H=['Nymphedora','Chana','Mycella','Pepper','Ronan','Morrow','Sage','Harkon'];R=['Common','Rare','Epic','Legendary','Mythic','Unique','Relic','Special']
+items=[]
+for k in sorted(have,key=lambda k:D[k]['name']):
+    d=D[k]; e=re.sub(r'\[(?:Type )?([A-Za-z ]+)\]',r'\1',d['eff']); s=', '.join(f'{a} {b}' for a,b in d['stats'].items() if a!='Uses')
+    items.append(dict(k=k,n=d['name'],p=H.index(d['pool'])+1 if d['pool'] in H else 0,r=R.index(d['rar']),g=d['gold'] or 0,c=d['cells'],s=d['stars'],e=e,st=s,bag=1 if 'Bag' in d['tyraw'].split(' · ') else 0))
+N={re.sub(r'[^a-z0-9]','',k):k for k in have}
+def real():
+    o=[];cur=None
+    nice={'nym_15wins':'Nymphedora, "15 wins"','nym_19':'Nymphedora, Evergreen Arc','nym_attz':'Nymphedora, Infinity Sight (8.0.1)','nym_lowlevel':'Nymphedora, low level','chana_firelord':"Chana, Fire Lord 15+",'chana_s7':'Chana, season 7','chana_basic':'Chana, basic','morrow_wicked':'Morrow, August','pepper_1644':'Pepper, rank 1644','ronan_ohhnose':'Ronan, 7.1.1'}
+    for l in open('data/boards.txt'):
+        if l[0]=='@': cur=l.split()
+        elif l[0]!='#' and l.strip():
+            t=str(H.index(cur[2])+1)
+            for x in l.split():
+                k,p=x.split('@');k=N.get(re.sub(r'[^a-z0-9]','',k)); p=[int(z) for z in p.split(',')]+[0]
+                if not k: continue
+                if cur[-1]=='transposed': p[0],p[1]=p[1],p[0]
+                t+=f' {k}@{p[0]},{p[1]},{p[2]}'
+            o.append(dict(g='Real player boards',n=nice[cur[0][1:]],t=t,rd=15))
+    return o
+boards=[];plans=[]
+for h in(6,2,1):
+    f=f'data/plans_{h}.txt'
+    if not os.path.exists(f): continue
+    P=[l.rstrip('\n').split('|') for l in open(f)]
+    sh=json.load(open('data/show.json'))[str(h)]; mine=[next(p for p in P if p[0]==x) for x in sh]
+    names=json.load(open('data/names.json'))[str(h)]
+    LL=[]
+    for i,p in enumerate(mine[:3]):
+        nm=names[i]; LL.append(dict(name=nm,wins=float(p[1]),r=[float(x) for x in p[3:6]],b=p[6:9]))
+        for k,rd in enumerate((4,9,15)): boards.append(dict(g=f'{H[h-1]} plans',n=f'{nm}, round {rd}',t=p[8 if k==2 else 6+k],rd=rd))
+    plans.append(dict(h=h,L=LL,note=json.load(open('data/notes.json')).get(str(h),'') if os.path.exists('data/notes.json') else ''))
+foes=[]
+for rd in(4,9,15):
+    f=f'data/field_{rd}.txt'
+    if os.path.exists(f):
+        seen=set()
+        for l in open(f):
+            h=int(l.split()[0])
+            if h in seen or h in(0,): continue
+            seen.add(h); foes.append(dict(g=f'Round {rd} opponents',n=f'{H[h-1]}, round {rd}',t=l.strip(),rd=rd,foe=1))
+B=[b for b in boards if b['rd']==15][:1]+real()[5:6]
+rest=[b for b in boards+real()+foes if b not in B]
+trust=json.load(open('data/trust.json')) if os.path.exists('data/trust.json') else []
+os.makedirs('page',exist_ok=True)
+json.dump(dict(items=items,boards=B+rest,plans=plans,trust=trust),open('page/data.json','w'),ensure_ascii=False,separators=(',',':'))
+for a,b in(('data/items.txt','page/items1.txt'),('data/items_max.txt','page/items2.txt')): open(b,'w').write(re.sub(r'\b(\d+)\.0\b',r'\1',open(a).read()))
+open('page/engine.js','w').write('self.BB_WASM="'+base64.b64encode(open('data/bb.wasm','rb').read()).decode()+'";\n')
+print(len(items),'items',len(B+rest),'boards',[ (f,os.path.getsize('page/'+f)//1024) for f in os.listdir('page')])

@@ -1,0 +1,128 @@
+{
+ "Nymphedora": {
+  "shop": [
+   "dragonleaf",
+   "hunting-knife",
+   "light-bow",
+   "corny-corn",
+   "eagle-eye-amulet",
+   "simple-quiver",
+   "snake-oil",
+   "sniper-scope",
+   "dragonleaf-acorn",
+   "truefire-bracers"
+  ],
+  "start": [
+   "medium-bag",
+   "ranger-s-satchel",
+   "dragonleaf",
+   "light-bow"
+  ]
+ },
+ "Chana": {
+  "shop": [
+   "starbloom",
+   "frozen-stick",
+   "searing-wand",
+   "spell-scroll",
+   "wicked-stick",
+   "frost-tome",
+   "icicle-shard",
+   "mana-strudel",
+   "blazing-rod",
+   "phoenix-feather",
+   "critical-focus",
+   "frostflame-orb",
+   "marshmallow",
+   "fire-sprite",
+   "frozen-sprite"
+  ],
+  "start": [
+   "medium-bag",
+   "wizard-s-pouch",
+   "searing-wand",
+   "starbloom",
+   "frozen-stick"
+  ]
+ },
+ "Mycella": {
+  "shop": [
+   "spore",
+   "spoiled-sausage",
+   "fleshcap",
+   "fungus-sprite",
+   "mindcap",
+   "rotcap",
+   "rotten-apple",
+   "spore-print-scroll",
+   "cultured-skull",
+   "spore-essence"
+  ],
+  "start": [
+   "medium-bag",
+   "sporeweaver-s-sac",
+   "wooden-stick",
+   "spore"
+  ]
+ },
+ "Pepper": {
+  "shop": [
+   "bag-of-flour",
+   "potato",
+   "paring-knife",
+   "wooden-spoon",
+   "grapes",
+   "butter",
+   "chef-s-hat",
+   "dragonbreath-chili"
+  ],
+  "start": [
+   "cutting-board-bag",
+   "medium-bag",
+   "paring-knife",
+   "potato",
+   "bag-of-flour"
+  ]
+ },
+ "Ronan": {
+  "shop": [
+   "cactus",
+   "training-blade",
+   "fanged-axe",
+   "armor-kit",
+   "jagged-blade",
+   "hooked-blade",
+   "tournament-lance",
+   "knight-s-aegis",
+   "knight-s-sigil",
+   "steadfast-boots",
+   "defender-s-shield"
+  ],
+  "start": [
+   "medium-bag",
+   "warrior-backpack",
+   "training-blade",
+   "cactus"
+  ]
+ },
+ "Morrow": {
+  "shop": [
+   "length-of-rope",
+   "broken-oar",
+   "dull-oyster-shucker",
+   "flotsam",
+   "seafoam-pipe",
+   "faulty-compass",
+   "bosun-s-monocular",
+   "blasted-gull",
+   "writhing-tentacle"
+  ],
+  "start": [
+   "briny-fish-basket",
+   "medium-bag",
+   "cast-net",
+   "coldfin-cod",
+   "broken-oar"
+  ]
+ }
+}

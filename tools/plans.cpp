@@ -1,0 +1,28 @@
+// Modules 3+4 together: find strong boards per stage, then keep the plans that win whole simulated runs.
+#include "../src/league.hpp"
+#include <chrono>
+#include <set>
+vector<Item> IT;vector<array<Shape,4>>SH;Par PR;
+int main(int c,char**v){int hero=atoi(v[1]),restarts=atoi(v[2]),iters=atoi(v[3]),runs=atoi(v[4]);bool mx=getenv("MAXL");PR.maxLvl=mx;loadItems(mx?"data/items_max.txt":"data/items.txt");mkShapes();Econ E;E.load("data/econ.txt");for(size_t a=0;a<IT.size();a++)for(size_t b=0;b<IT.size();b++)useful(a,b);
+ League L(E,"data/",mx?"max_":"");auto t0=chrono::steady_clock::now();auto el=[&]{return chrono::duration<double>(chrono::steady_clock::now()-t0).count();};int R[3]={4,9,15};vector<Build>cand[3];L.makeGhosts(900);
+ for(int k=0;k<2;k++){Rng sg(k+77);vector<Board>O=L.sparring(R[k],4,sg),T=L.sparring(R[k],8,sg);float hp=E.R[R[k]-1].hp;vector<Build>res(restarts);
+  // force variety: each restart may be told which unique (round 9+) it has to build around
+  vector<int>uq;for(int u:E.uniq[hero])if(!IT[u].bag)uq.push_back(u);
+  par(restarts,[&](int j,Fight&f){Itemizer I(E,hero,budgetFor(E,R[k]));Rng g(j*977+k*31+hero);if(k&&j%3!=2){int keep=uq[(j/3*2+j%3)%uq.size()];vector<int>p;for(int i:I.pool)if(IT[i].rar!=5||i==keep)p.push_back(i);I.pool=p;}Build st;if(j%6==5||j%6==2){vector<Build>e;for(auto&q:L.field[k])if(q.hero==hero&&I.within(q))e.push_back(q);if(!e.empty())st=e[g.i(e.size())];}Build b=I.search(f,O,hp,g,iters,st);Board x;compileBoard(b,x);fightAll(f,x,T,hp,40,5551212,&b.score);res[j]=b;});
+  sort(res.begin(),res.end(),[](auto&a,auto&b){return a.score>b.score;});set<string>seen;for(auto&b:res){string key;for(auto&p:b.v)if(IT[p.it].rar==5||(k==0&&IT[p.it].atk&&IT[p.it].gold>=6))key+=IT[p.it].k+" ";if(seen.count(key)&&cand[k].size()>=2)continue;seen.insert(key);cand[k].push_back(b);if(cand[k].size()>=(k==0?4:6))break;}
+  for(auto&b:cand[k]){printf("%s R%d win %.0f%% cost %dg luck %.1f:",HERO[hero],R[k],100*b.score,E.cost(b),E.luck(b,R[k]));for(auto&p:b.v)printf(" %s",IT[p.it].k.c_str());puts("");}printf("  (%.0fs)\n",el());fflush(stdout);}
+ // whole runs
+ vector<Named>ply;for(auto&r:loadBoards("data/boards.txt"))if(r.b.hero==hero)ply.push_back(r);
+ struct Ev{Plan p;float wins=0,won=0,w3[3]={};};auto eval=[&](vector<Ev>&P,int n,int seed,bool early){par(P.size(),[&](int i,Fight&f){float w=0,won=0,s[3]={},m[3]={};for(int r=0;r<n;r++){Rng g(seed+r*7919);auto o=L.play(f,P[i].p,g);w+=o.wins;won+=o.wins>=15;for(size_t q=0;q<o.w.size();q++){s[stageOf(q+1)]+=o.w[q];m[stageOf(q+1)]++;}}P[i].wins=w/n;P[i].won=won/n;for(int k=0;k<3;k++)P[i].w3[k]=m[k]?s[k]/m[k]:0;});sort(P.begin(),P.end(),[&](auto&a,auto&b){return early?a.w3[0]*4+a.w3[1]*5>b.w3[0]*4+b.w3[1]*5:a.wins>b.wins;});};
+ auto spec=[&](const Build&b,int rar){for(auto&p:b.v)if(IT[p.it].rar==rar)return p.it;return -1;};
+ L.makeGhosts(900,4242);
+ // step A: which openings (rounds 1-9) win the most rounds?
+ vector<Ev>A;for(auto&a:cand[0])for(auto&b:cand[1]){Ev e;e.p={"",hero,{a,b,b}};A.push_back(e);}eval(A,runs/3,1,true);vector<Ev>open;set<int>us;for(auto&e:A){int u=spec(e.p.b[1],5);if(us.count(u))continue;us.insert(u);open.push_back(e);if(open.size()==3)break;}
+ for(auto&e:open){printf("OPENING win rate r1-4 %.0f r5-9 %.0f:",100*e.w3[0],100*e.w3[1]);for(auto&p:e.p.b[1].v)printf(" %s",IT[p.it].k.c_str());puts("");}
+ // step B: end-game boards that keep the opening's unique and relic; some searches start from player boards trimmed to budget
+ vector<Ev>P;float hp=E.R[14].hp;for(size_t z=0;z<open.size();z++){int u=spec(open[z].p.b[1],5),rl=spec(open[z].p.b[1],6);Rng sg(z+500);vector<Board>O=L.sparring(15,4,sg);vector<Build>res(10);par(10,[&](int j,Fight&f){Itemizer I(E,hero,budgetFor(E,15));vector<int>p;for(int i:I.pool)if((IT[i].rar!=5||i==u||u<0)&&(IT[i].rar!=6||i==rl||rl<0))p.push_back(i);I.pool=p;Rng g(z*1009+j*37+hero);Build st;if(j%2){if(j%4==1&&!ply.empty())st=ply[(j/4+z)%ply.size()].b;else st=open[z].p.b[1];for(size_t i=0;i<st.v.size();)if((IT[st.v[i].it].rar==5&&u>=0&&st.v[i].it!=u)||(IT[st.v[i].it].rar==6&&rl>=0&&st.v[i].it!=rl))st.v.erase(st.v.begin()+i);else i++;while(!I.within(st)&&st.v.size()>1)st.v.erase(st.v.begin()+g.i(st.v.size()));if(!I.within(st))st={};}res[j]=I.search(f,O,hp,g,iters,st);Board x;compileBoard(res[j],x);vector<Board>R;for(auto&r:loadBoards("data/boards.txt"))if(r.b.hero!=hero){Board y;compileBoard(r.b,y);R.push_back(y);}float w;fightAll(f,x,R,hp,40,99,&w);res[j].score=.5f*w+.5f*min(1.f,res[j].score/1.5f);});
+  sort(res.begin(),res.end(),[](auto&a,auto&b){return a.score>b.score;});for(int j=0;j<4;j++){Ev e;e.p={"open"+to_string(z+1)+"-end"+to_string(j+1),hero,{open[z].p.b[0],open[z].p.b[1],res[j]}};P.push_back(e);}printf("  end-game for opening %zu (%.0fs)\n",z+1,el());fflush(stdout);}
+ eval(P,runs,900000,false);
+ vector<Ev>H;for(auto&r:ply){Ev e;e.p={"player:"+r.name,hero,{open[0].p.b[0],open[0].p.b[1],r.b}};H.push_back(e);}eval(H,runs,900000,false);
+ for(auto*q:{&P,&H})for(auto&e:*q){Board x;compileBoard(e.p.b[2],x);vector<Board>R;for(auto&r:loadBoards("data/boards.txt"))if(r.b.hero!=hero){Board y;compileBoard(r.b,y);R.push_back(y);}Fight f;float w;fightAll(f,x,R,hp,100,5,&w);printf("END %-22s %.0f%% vs real boards, %dg:",e.p.name.c_str(),100*w,E.cost(e.p.b[2]));for(auto&p:e.p.b[2].v)printf(" %s",IT[p.it].k.c_str());puts("");}
+ string fn=string("data/plans_")+(mx?"max_":"")+to_string(hero)+".txt";ofstream o(fn);for(auto*q:{&P,&H})for(auto&e:*q){printf("RUNS %-28s avg wins %.2f  15-win runs %.0f%%  win rate r1-4 %.0f r5-9 %.0f r10+ %.0f\n",e.p.name.c_str(),e.wins,100*e.won,100*e.w3[0],100*e.w3[1],100*e.w3[2]);o<<e.p.name<<"|"<<e.wins<<"|"<<e.won<<"|"<<e.w3[0]<<"|"<<e.w3[1]<<"|"<<e.w3[2];for(int k=0;k<3;k++)o<<"|"<<ser(e.p.b[k]);o<<"\n";}printf("total %.0fs\n",el());}
