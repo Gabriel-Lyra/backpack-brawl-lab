@@ -1,5 +1,6 @@
 CXX=g++ -std=c++17 -O3 -march=native -ffast-math -pthread
 T=engine place items run league
+PORT?=8123
 data:
 	python3 tools/export.py; python3 tools/export.py max; python3 tools/econ.py
 test:
@@ -12,4 +13,8 @@ plans:
 	$(CXX) tools/plans.cpp -o /tmp/bb_plans && for h in 6 2 1; do /tmp/bb_plans $$h 18 6000 240; done
 web:
 	python3 -m ziglang c++ -target wasm32-wasi -O3 -std=c++17 -fno-exceptions -mexec-model=reactor -Wl,--strip-all src/wasm.cpp -o data/bb.wasm
-.PHONY: data test exam fields plans web
+	python3 tools/page_data.py
+serve:
+	@echo "Sandbox: http://localhost:$(PORT)  (Ctrl+C to stop)"
+	@python3 -m http.server $(PORT) --bind 127.0.0.1 -d page
+.PHONY: data test exam fields plans web serve

@@ -9,7 +9,13 @@ Four modules, one C++ engine, each with its own tests.
 | 3. Itemization optimizer | `src/items.hpp`, `src/econ.hpp` | `tests/test_items.cpp` |
 | 4. Economy and progression | `src/run.hpp`, `src/league.hpp` | `tests/test_run.cpp`, `tests/test_league.cpp` |
 
-`make test` builds and runs everything. `make fields` evolves opponents (about 30 minutes on 2 cores). `make plans` searches plans for Morrow (6), Chana (2) and Nymphedora (1). `make web` builds the browser engine (needs `pip install ziglang`).
+`make test` builds and runs everything. `make fields` evolves opponents (about 30 minutes on 2 cores). `make plans` searches plans for Morrow (6), Chana (2) and Nymphedora (1). 
+
+## Sandbox page
+
+`make serve` serves the page at http://localhost:8123 (`make serve PORT=9000` for another port). It needs only Python: the built page is in the repo. Opening `index.html` directly does not work, because the page loads its data over HTTP.
+
+After changing the engine or the item data, run `make web` and reload. It compiles the engine to WebAssembly (needs `pip install ziglang`) and rebuilds everything in `page/` that is generated: `engine.js`, `data.json`, `items1.txt`, `items2.txt`.
 
 Boards are text: `<hero id> item@row,col,degrees ...`, rotation clockwise. Hero ids: 1 Nymphedora, 2 Chana, 3 Mycella, 4 Pepper, 5 Ronan, 6 Morrow, 7 Sage, 8 Harkon.
 
