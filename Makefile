@@ -11,6 +11,8 @@ fields:
 	$(CXX) tools/evolve.cpp -o /tmp/bb_evolve && /tmp/bb_evolve 4 3 6 2500 && /tmp/bb_evolve 9 4 6 3000 && /tmp/bb_evolve 15 4 6 3500
 plans:
 	$(CXX) tools/plans.cpp -o /tmp/bb_plans && for h in 6 2 1; do /tmp/bb_plans $$h 18 6000 240; done
+fill:
+	$(CXX) tools/fill.cpp -o /tmp/bb_fill && /tmp/bb_fill $(or $(F),examples/storage.txt) $(or $(S),300) $(or $(HP),983)
 rescore:
 	$(CXX) tools/rescore.cpp -o /tmp/bb_rescore && /tmp/bb_rescore 400
 web:
@@ -19,4 +21,4 @@ web:
 serve:
 	@echo "Sandbox: http://localhost:$(PORT)  (Ctrl+C to stop)"
 	@python3 -m http.server $(PORT) --bind 127.0.0.1 -d page
-.PHONY: data test exam fields plans rescore web serve
+.PHONY: fill data test exam fields plans rescore web serve

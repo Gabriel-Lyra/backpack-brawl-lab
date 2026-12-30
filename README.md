@@ -25,6 +25,8 @@ Boards are text: `<hero id> item@row,col,degrees ...`, rotation clockwise. Optio
 
 Three fights are in there: Crow (Morrow) against OldenGloss96 (Pepper), G.A.D (Nymphedora) and maks1828 (Nymphedora, round 11, decided by 38 health). 97 of 108 checks pass; the other 11 are printed as `GAP` and listed in the test. Fatigue was sized on these fights, and the level of Legendary and rarer cards was fitted to the first two, so a match on those proves less.
 
+`make fill F=examples/storage.txt S=300 HP=983` picks which items from a storage list to use and where, with every bag slot filled. The file holds a line of bags and a line of items; an optional third line is a layout to polish, and `MUST=admiralty-anchor` forces an item in.
+
 `make exam` compares the placement search with ten human layouts. It currently matches or beats all ten (within its margin).
 
 Plans in `data/plans_*.txt` are the winners of a final (`tools/final.cpp`) between the first search, a new search under the current rules (`make fields plans`), and real players' boards, scored on fresh opponents.
