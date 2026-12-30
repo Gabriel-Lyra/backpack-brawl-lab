@@ -82,7 +82,7 @@ struct Fight{
  float removeRand(int w,int lo,int hi,float n){Side&S=s[w];float tot=0;int k=(int)(n+g.u());if(k>=150){for(int r=lo;r<=hi;r++){tot+=S.r[r];S.r[r]=0;}return tot;}for(int z=0;z<k;z++){int c[8],m=0;for(int r=lo;r<=hi;r++)if(S.r[r]>=1)c[m++]=r;if(!m)break;lastR=c[g.i(m)];S.r[lastR]-=1;tot++;}return tot;}
  int lastR;
  void lose(int w,int res,float a){Side&S=s[w];if(res==BUFF){removeRand(w,MANA,THORN,a);return;}if(res==MHP){S.r[MHP]=max(1.f,S.r[MHP]-a);S.r[HP]=min(S.r[HP],S.r[MHP]);return;}float k=min(S.r[res],a);if(k<=0)return;S.r[res]-=k;if(res==ARMOR){bump(w,ARMOR,2,-1,k);bump(1-w,ARMOR,3,-1,k);}if(res==MANA)bump(w,MANA,2,-1,k);}
- float hurt(int w,float d,bool ign,int src){Side&S=s[w];if(d<=0)return 0;d*=1+S.r[INSAN]/100;if(T<S.invT){st[w].blocked+=d;return 0;}float dr=S.dr+(T<S.drT?S.drV:0);if(dr>80)dr=80;d*=1-dr/100;float full=d;if(!ign&&S.r[ARMOR]>0){float k=min(d,S.r[ARMOR]);S.r[ARMOR]-=k;d-=k;bump(w,ARMOR,2,-1,k);bump(1-w,ARMOR,3,src,k);}S.r[HP]-=d;if(src>=0)s[1-w].dealt[src]+=full;if(S.r[HP]<=0){over=true;}else{hpTrig(w);}return full;}
+ float hurt(int w,float d,bool ign,int src,bool dot=false){Side&S=s[w];if(d<=0)return 0;d*=1+S.r[INSAN]/100;if(T<S.invT){st[w].blocked+=d;return 0;}float dr=S.dr+(T<S.drT?S.drV:0);if(dr>80)dr=80;if(!dot){st[w].blocked+=d*dr/100;d*=1-dr/100;}float full=d;if(!ign&&S.r[ARMOR]>0){float k=min(d,S.r[ARMOR]);S.r[ARMOR]-=k;d-=k;bump(w,ARMOR,2,-1,k);bump(1-w,ARMOR,3,src,k);}S.r[HP]-=d;if(src>=0)s[1-w].dealt[src]+=full;if(S.r[HP]<=0){over=true;}else{hpTrig(w);}return full;}
  void hpTrig(int w){Side&S=s[w];float f=100*S.r[HP]/S.r[MHP];if(S.b->hero==8&&f<20&&S.dbAcc==0){S.dbAcc=1;int n=0;for(int i=0;i<S.b->n;i++)n+=S.b->c[i].inside>0;S.invT=max(S.invT,T)+.3f*n;}if(!(S.any>>THPBELOW&1))return;for(int i=0;i<S.b->n;i++){if(!(IT[S.b->c[i].it].trm>>THPBELOW&1))continue;RT&x=S.x[i];int b=0;for(auto&t:IT[S.b->c[i].it].tr){if(t.t==THPBELOW){if(f<t.p[0]&&!(x.hpm>>b&1)){x.hpm|=1<<b;run(w,i,t.a);}b++;}}}}
  void consume(int w,int i){Side&S=s[w];RT&x=S.x[i];if(x.uses<=0||depth>5)return;x.uses--;x.disT=max(x.disT,T);x.cdSkip=T+0.4f;depth++;const Item&it=IT[S.b->c[i].it];for(auto&t:it.tr)if(t.t==TCONSUME||t.t==TOPPHEAL)run(w,i,t.a);for(auto&z:S.inv[i]){for(auto&t:IT[S.b->c[z.first].it].tr)if(t.t==TSTARCONS&&match((int)t.p[0],it.tm))run(w,z.first,t.a);}depth--;}
  void starMod(int w,int i,int stat,float v,int tgt,int mask,float dur){Side&S=s[w];auto ap=[&](int j){RT&x=S.x[j];float*f=stat==0?&x.dB:stat==1?&x.ccB:stat==2?&x.cdB:stat==3?&x.acB:stat==4?&x.asB:stat==6?&x.blB:&x.stB;*f+=v;if(dur>0)q.push_back({T+dur,w,j,2,stat,v,nullptr,0});};
@@ -152,7 +152,7 @@ struct Fight{
  void kat(int w,int j){if(over||depth>5||!isKat(w,j))return;RT&x=s[w].x[j];if(T<x.disT)return;if(++x.kc>=x.kn){x.kc=0;x.kn=max(1,x.kn-1);attack(w,j,true);}}
  size_t orSkipAt;int orSkipN;int ordB=0;
  void run1(int w,int i,const Act&a){float v=U(a.lo,a.hi);if(a.sk)v*=scl(w,i,a);if(a.op==2)gain(w,a.res,v,i);else if(a.op==3)inflict(w,a.res,v,i);else if(a.op==6){if(a.res==DEBUFF)removeRand(w,POISON,INSAN,v);else s[w].r[a.res]=max(0.f,s[w].r[a.res]-v);}else if(a.op==4)lose(1-w,a.res,v);}
- void dot(int w,int res,int src=-1){Side&S=s[w];float k=S.r[res];if(k<=0)return;hurt(w,k,res==BLEED,src>=0?src:-1);dotD[1-w][res-POISON]+=k;if(res==BURN){if(!S.noDecay)S.r[BURN]=max(0.f,S.r[BURN]-1);if(S.any>>TBURNACT&1)for(int i=0;i<S.b->n;i++)for(auto&t:IT[S.b->c[i].it].tr)if(t.t==TBURNACT)run(w,i,t.a);}}
+ void dot(int w,int res,int src=-1){Side&S=s[w];float k=S.r[res];if(k<=0)return;hurt(w,k,res==BLEED,src>=0?src:-1,true);dotD[1-w][res-POISON]+=k;if(res==BURN){if(!S.noDecay)S.r[BURN]=max(0.f,S.r[BURN]-1);if(S.any>>TBURNACT&1)for(int i=0;i<S.b->n;i++)for(auto&t:IT[S.b->c[i].it].tr)if(t.t==TBURNACT)run(w,i,t.a);}}
  float dotD[2][8];vector<float>*trace=nullptr;
  void rec(){if(!trace)return;trace->push_back(T);for(int w=0;w<2;w++){Side&S=s[w];trace->push_back(max(0.f,S.r[HP]));trace->push_back(S.r[MHP]);for(int r:{ARMOR,MANA,EMP,HASTE,LUCK,REGEN,THORN,POISON,BLEED,BURN,SLOW,BLIND,CURSE,INSAN})trace->push_back(roundf(S.r[r]));}}
  void regen(int w){Side&S=s[w];if(S.r[REGEN]<=0)return;heal(w,S.r[REGEN],-1);if(depth<4&&(S.any>>TREGENACT&1))for(int i=0;i<S.b->n;i++)for(auto&t:IT[S.b->c[i].it].tr)if(t.t==TREGENACT)run(w,i,t.a);}
@@ -171,7 +171,7 @@ struct Fight{
    if(crit)d*=1+max(0.f,(PR.critBase+it.cdm+bcd+x.cdB+passive(w,i,2)+O.r[BLEED]))*(1-O.cdr/100)/100;
    // block
    float sv=curBlock;curBlock=0;int hb0=hitBy;hitBy=i;
-   for(int j=0;j<O.b->n&&!over;j++)if(IT[O.b->c[j].it].trm&(1<<TWHENHIT|1<<TWHENCRIT|1<<TCONSUME))for(auto&t:IT[O.b->c[j].it].tr){if(t.t==TWHENHIT&&((int)t.p[0]&(kind|(1<<30))))run(1-w,j,t.a);else if(crit&&t.t==TWHENCRIT)run(1-w,j,t.a);else if(t.t==TCONSUME&&crit&&IT[O.b->c[j].it].k.rfind("prickly-potion",0)==0)consume(1-w,j);}
+   for(int j=0;j<O.b->n&&!over;j++)if(IT[O.b->c[j].it].trm&(1<<TWHENHIT|1<<TWHENCRIT|1<<TCONSUME))for(auto&t:IT[O.b->c[j].it].tr){if(t.t==TWHENHIT&&((int)t.p[0]&(kind|(1<<30))))run(1-w,j,t.a);else if(crit&&t.t==TWHENCRIT)run(1-w,j,t.a);else if(t.t==TCONSUME&&crit&&t.p[0]==7)consume(1-w,j);}
    hitBy=hb0;st[1-w].blocked+=curBlock;d=max(0.f,d-curBlock);curBlock=sv;
    if((kind&3)&&(O.any>>28&1))for(int j=0;j<O.b->n&&!over;j++)kat(1-w,j);
    if(over){curBlock=sv;depth--;return true;}
@@ -210,7 +210,7 @@ struct Fight{
     bool stunned=T<S.stunT;float hs=S.r[HASTE],sl=S.r[SLOW];
     for(int i=0;i<S.b->n&&!over;i++){const Item&it=IT[S.b->c[i].it];RT&x=S.x[i];
      if(it.trm&(1<<TAFTER|1<<TCONSUME))for(auto&t:it.tr){if(t.t==TAFTER&&fabsf(T-t.p[0])<.05f)run(w,i,t.a);
-       if(t.t==TCONSUME&&x.uses>0&&T>=x.cdSkip){int c=t.p[0];float f=100*S.r[HP]/S.r[MHP];bool go=false;if(c==1)go=f<t.p[1];else if(c==2)go=100*S.r[STAM]/S.b->stamMax<t.p[1];else if(c==4){int r=(int)t.p[3];go=f<t.p[1]||(r>=100?O.r[r-100]:S.r[r])>=t.p[2];}if(go)consume(w,i);}}
+       if(t.t==TCONSUME&&x.uses>0&&T>=x.cdSkip){int c=t.p[0];float f=100*S.r[HP]/S.r[MHP];bool go=false;if(c==1||c==7)go=f<t.p[1];else if(c==2)go=100*S.r[STAM]/S.b->stamMax<t.p[1];else if(c==4){int r=(int)t.p[3];go=f<t.p[1]||(r>=100?O.r[r-100]:S.r[r])>=t.p[2];}if(go)consume(w,i);}}
      if(it.cd<=0||T<x.disT)continue;if(stunned&&!(it.tm&4))continue;if(it.uses&&it.atk&&x.uses<=0)continue;
      if((it.tm&128)&&!it.atk){bool ev=false;for(auto&t:it.tr)ev|=t.t==TEVERY;if(!ev||x.uses<=0)continue;}
      float sp=hs+S.b->c[i].sp+x.asB-(it.imm||S.b->c[i].warm?0:sl);bool dyn=it.atk||it.pool==6;if((dyn||(it.tm&16))&&(x.pas>>4&1))sp+=passive(w,i,4);

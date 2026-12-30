@@ -211,6 +211,7 @@ def header(l,d):
     if lo in('on hit',): return (2,)
     if lo=='on critical hit': return (3,)
     if lo in('on attack','after attack'): return (4,)
+    if lo.startswith('when critically hit') and 'health below' in lo: return (11,7,50.)   # prickly potion: one use, either cause
     if lo.startswith('when critically hit') : return (6,typemask(s))
     if lo.startswith('when hit'): return (5,typemask(s))
     if re.match(r'(?i)on (this or )?\[star\].* critical hit',s): return (8,typemask(s),1 if 'this or' in lo else 0)
