@@ -3,8 +3,8 @@
 #include <chrono>
 #include <set>
 vector<Item> IT;vector<array<Shape,4>>SH;Par PR;
-int main(int c,char**v){int hero=atoi(v[1]),restarts=atoi(v[2]),iters=atoi(v[3]),runs=atoi(v[4]);bool mx=getenv("MAXL");PR.maxLvl=mx;loadItems(mx?"data/items_max.txt":"data/items.txt");mkShapes();Econ E;E.load("data/econ.txt");for(size_t a=0;a<IT.size();a++)for(size_t b=0;b<IT.size();b++)useful(a,b);
- League L(E,"data/",mx?"max_":"");auto t0=chrono::steady_clock::now();auto el=[&]{return chrono::duration<double>(chrono::steady_clock::now()-t0).count();};int R[3]={4,9,15};vector<Build>cand[3];L.makeGhosts(900);
+int main(int c,char**v){int hero=atoi(v[1]),restarts=atoi(v[2]),iters=atoi(v[3]),runs=atoi(v[4]);string lv=getenv("LVL")?getenv("LVL"):"";bool mx=!lv.empty();PR.lvl=lv=="max"?1:lv=="mid"?.5f:0;loadItems((mx?"data/items_"+lv+".txt":string("data/items.txt")).c_str());mkShapes();Econ E;E.load("data/econ.txt");for(size_t a=0;a<IT.size();a++)for(size_t b=0;b<IT.size();b++)useful(a,b);
+ League L(E,"data/",mx?lv+"_":string());auto t0=chrono::steady_clock::now();auto el=[&]{return chrono::duration<double>(chrono::steady_clock::now()-t0).count();};int R[3]={4,9,15};vector<Build>cand[3];L.makeGhosts(900);
  for(int k=0;k<2;k++){Rng sg(k+77);vector<Board>O=L.sparring(R[k],4,sg),T=L.sparring(R[k],8,sg);float hp=E.R[R[k]-1].hp;vector<Build>res(restarts);
   // force variety: each restart may be told which unique (round 9+) it has to build around
   vector<int>uq;for(int u:E.uniq[hero])if(!IT[u].bag)uq.push_back(u);
@@ -25,4 +25,4 @@ int main(int c,char**v){int hero=atoi(v[1]),restarts=atoi(v[2]),iters=atoi(v[3])
  eval(P,runs,900000,false);
  vector<Ev>H;for(auto&r:ply){Ev e;e.p={"player:"+r.name,hero,{open[0].p.b[0],open[0].p.b[1],r.b}};H.push_back(e);}eval(H,runs,900000,false);
  for(auto*q:{&P,&H})for(auto&e:*q){Board x;compileBoard(e.p.b[2],x);vector<Board>R;for(auto&r:loadBoards("data/boards.txt"))if(r.b.hero!=hero){Board y;compileBoard(r.b,y);R.push_back(y);}Fight f;float w;fightAll(f,x,R,hp,100,5,&w);printf("END %-22s %.0f%% vs real boards, %dg:",e.p.name.c_str(),100*w,E.cost(e.p.b[2]));for(auto&p:e.p.b[2].v)printf(" %s",IT[p.it].k.c_str());puts("");}
- string fn=string("data/plans_")+(mx?"max_":"")+to_string(hero)+".txt";ofstream o(fn);for(auto*q:{&P,&H})for(auto&e:*q){printf("RUNS %-28s avg wins %.2f  15-win runs %.0f%%  win rate r1-4 %.0f r5-9 %.0f r10+ %.0f\n",e.p.name.c_str(),e.wins,100*e.won,100*e.w3[0],100*e.w3[1],100*e.w3[2]);o<<e.p.name<<"|"<<e.wins<<"|"<<e.won<<"|"<<e.w3[0]<<"|"<<e.w3[1]<<"|"<<e.w3[2];for(int k=0;k<3;k++)o<<"|"<<ser(e.p.b[k]);o<<"\n";}printf("total %.0fs\n",el());}
+ string fn=string("data/plans_")+(mx?lv+"_":string())+to_string(hero)+".txt";ofstream o(fn);for(auto*q:{&P,&H})for(auto&e:*q){printf("RUNS %-28s avg wins %.2f  15-win runs %.0f%%  win rate r1-4 %.0f r5-9 %.0f r10+ %.0f\n",e.p.name.c_str(),e.wins,100*e.won,100*e.w3[0],100*e.w3[1],100*e.w3[2]);o<<e.p.name<<"|"<<e.wins<<"|"<<e.won<<"|"<<e.w3[0]<<"|"<<e.w3[1]<<"|"<<e.w3[2];for(int k=0;k<3;k++)o<<"|"<<ser(e.p.b[k]);o<<"\n";}printf("total %.0fs\n",el());}

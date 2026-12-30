@@ -47,10 +47,23 @@ for rd in(4,9,15):
             if h in seen or h in(0,): continue
             seen.add(h); foes.append(dict(g=f'Round {rd} opponents',n=f'{H[h-1]}, round {rd}',t=l.strip(),rd=rd,foe=1))
 B=[b for b in boards if b['rd']==15][:1]+real()[5:6]
+late=[dict(g='Late game, about 330 gold',n=f'{H[int(l.split()[0])-1]}, late',t=l.strip(),rd=30) for l in open('data/late.txt') if l[0]!='#']
+def fights():
+    o=[];cur=None
+    for l in open('data/fights.txt'):
+        if l[0]=='@': cur=l.split()
+        elif l[0]!='#' and l.strip():
+            t=str(H.index(cur[2])+1)
+            for x in l.split():
+                if '@' not in x: t+=' '+x; continue
+                a,p=x.split('@'); k,*ab=a.split('+'); t+=' '+'+'.join([N[re.sub(r'[^a-z0-9]','',k)]]+ab)+'@'+p+(',0' if p.count(',')==1 else '')
+            o.append(dict(g='Real fight from screenshots',n={'crow':'Crow, Morrow (lost)','olden':'OldenGloss96, Pepper (won)'}[cur[0][1:]],t=t+' level:mid',rd=30))
+    return o
+B=late[:2]; boards+=late[2:]+fights()
 rest=[b for b in boards+real()+foes if b not in B]
 trust=json.load(open('data/trust.json')) if os.path.exists('data/trust.json') else []
 os.makedirs('page',exist_ok=True)
 json.dump(dict(items=items,boards=B+rest,plans=plans,trust=trust),open('page/data.json','w'),ensure_ascii=False,separators=(',',':'))
-for a,b in(('data/items.txt','page/items1.txt'),('data/items_max.txt','page/items2.txt')): open(b,'w').write(re.sub(r'\b(\d+)\.0\b',r'\1',open(a).read()))
+for a,b in(('data/items.txt','page/items1.txt'),('data/items_mid.txt','page/itemsm.txt'),('data/items_max.txt','page/items2.txt')): open(b,'w').write(re.sub(r'\b(\d+)\.0\b',r'\1',open(a).read()))
 open('page/engine.js','w').write('self.BB_WASM="'+base64.b64encode(open('data/bb.wasm','rb').read()).decode()+'";\n')
 print(len(items),'items',len(B+rest),'boards',[ (f,os.path.getsize('page/'+f)//1024) for f in os.listdir('page')])

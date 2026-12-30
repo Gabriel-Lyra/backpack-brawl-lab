@@ -1,5 +1,5 @@
 // Rules tests for the battle sandbox. Each names the game rule it protects.
-#include "../src/board.hpp"
+#include "../src/league.hpp"
 #include <map>
 #include <sstream>
 vector<Item> IT;vector<array<Shape,4>>SH;Par PR;
@@ -67,13 +67,31 @@ int main(){
   Board x=C(b);f.go(x,E,1e5,7);ck("Power Stone buffs the weapon that hit",f.s[0].x[1].dB>0,1,0);ck("  but not its idle neighbour",f.s[0].x[2].dB,0,0);}
  // --- a failed "X% chance to use mana to:" roll must skip everything behind it
  {int bad2=0;for(auto&it:IT)for(auto&t:it.tr)for(size_t i=0;i+1<t.a.size();i++)if(t.a[i].op==0&&t.a[i+1].op==1&&i+t.a[i].a<i+1+t.a[i+1].a){bad2++;printf("  free effect on failed roll: %s\n",it.k.c_str());}ck("no item keeps its effect after a failed chance roll",bad2,0,0);}
+ // --- stamina: when several weapons wait, the one waiting longest goes first
+ {Item w=sw;w.st=2;w.cd=2;w.k="wa";int a1=add(w);w.k="wb";int a2=add(w);w.k="wc";int a3=add(w);mkShapes();Board x=one({a1,a2,a3});double h[3]={};for(int i=0;i<200;i++){f.go(x,E,1e5,i+1);for(int k=0;k<3;k++)h[k]+=f.s[0].x[k].hits;}double lo=min(h[0],min(h[1],h[2])),hi=max(h[0],max(h[1],h[2]));ck("three equal weapons short on stamina hit equally often",lo/hi,1,.12);}
+ // --- fatigue, from a real fight: 3 and 8 damage after three ticks at 908 and 1682 max health
+ {auto fat=[&](float hp){f.go(E,E,hp,1);float d=0;for(int k=0;k<3;k++)d+=fatigueHit(hp,k);return d;};ck("fatigue after 3 ticks at 908 max health",fat(908),3,1.5);ck("fatigue after 3 ticks at 1682 max health",fat(1682),8,1.5);}
+ // --- boons
+ {auto B2=[&](const char*k,float v){Build b=B(1,{M},{{S,0,0,0}});b.boons.push_back({k,v});return C(b);};Board fs=B2("folded-steel",246);f.go(fs,E,50,1);ck("Folded Steel grants its armor at Dawn",f.s[0].gained[ARMOR],246,0);
+  Board en=B2("enhanced-endurance",.25f);f.go(en,E,1e5,1);ck("Enhanced Endurance raises stamina recovery",f.s[0].srec,1.25,.001);
+  Board ke=B2("keen-edges",20);f.go(ke,E,1e5,1);ck("Keen Edges adds crit damage at 10, 20 and 30s",f.s[0].x[0].cdB,60,0);}
+ {Build b=parseBuild("6 medium-bag@0,0,0 dagger@0,0,0 boon:folded-steel=30");ck("boons are read from the board text",b.boons.size(),1,0);ck("  and written back",ser(b).find("boon:folded-steel=30")!=string::npos,1,0);}
+ // --- Poison Apple slows the pet that hits; Fur Boots protect their neighbours from chill
+ {Item pt=sw;pt.tm=4;pt.st=0;pt.k="pet";int PT=add(pt);mkShapes();auto hits=[&](int atk,vector<int>def){double h=0;Board a=one({atk}),d=one(def);for(int i=0;i<150;i++){f.go(a,d,300,i+1);h+=f.s[0].x[0].hits/f.T;}return h/150;};int pa=id("poison-apple");ck("Poison Apple slows an attacking pet",hits(PT,{pa})<.85*hits(PT,{}),1,0);ck("  but not a sword",hits(S,{pa})/hits(S,{}),1,.02);}
+ {int fb=id("fur-boots");const Shape&q=SH[fb][0];Build b;b.hero=1;for(int y=0;y<6;y+=2)for(int x=0;x<8;x+=2)b.bags.push_back({med,x,y,0});b.v={{fb,3,2,0}};for(auto&z:q.s){Build t=b;t.v.push_back({S,3+z.second,2+z.first,0});if(whyIllegal(t).empty()){b=t;break;}}Board near=C(b);b.v[1].x=0;b.v[1].y=5;Board far=C(b);Board chill=one({slo});double n=0,r=0;for(int i=0;i<100;i++){f.go(near,chill,1e5,i+1);n+=f.s[0].x[1].hits;f.go(far,chill,1e5,i+1);r+=f.s[0].x[1].hits;}ck("Fur Boots: the item beside them ignores chill",n/r>1.6,1,0);}
+ // --- what an item absorbed is part of the board text
+ {Board x=C(parseBuild("4 medium-bag@0,0,0 medium-bag@0,2,0 head-chef-s-skewer+coconut+coconut+coconut@0,0,0"));float a=0,b2=0;for(int i=0;i<300;i++){f.go(x,E,1e5,i+1);a+=f.s[0].gained[ARMOR];b2+=f.s[0].infl[BURN];}ck("a Skewer that absorbed coconuts gives armor",a>0,1,0);ck("  and no longer the default sausages' burn (only random debuffs)",b2/300<1,1,0);
+  ck("absorbed food survives a round trip",ser(parseBuild("4 medium-bag@0,0,0 medium-bag@0,2,0 head-chef-s-skewer+coconut+spice@0,0,0")).find("skewer+coconut+spice@")!=string::npos,1,0);}
  // --- item levels (separate data file: every item at max level)
  {int d1=id("dagger"),a1=ap;float lo=IT[d1].lo,ac=IT[d1].acc,cc0=IT[d1].cc;(void)a1;int cnt1=0;for(auto&t:IT[d1].tr)cnt1+=t.a.size();
-  loadItems("data/items_max.txt");mkShapes();PR.maxLvl=true;int d2=id("dagger");ck("max level Dagger: +2 damage",IT[d2].lo-lo,2,0);ck("  +10% accuracy",IT[d2].acc-ac,10,0);ck("  +15% crit chance",IT[d2].cc-cc0,15,0);int cnt2=0;for(auto&t:IT[d2].tr)cnt2+=t.a.size();ck("  and gains its level ability",cnt2>cnt1,1,0);
+  loadItems("data/items_max.txt");mkShapes();PR.lvl=1;int d2=id("dagger");ck("max level Dagger: +2 damage",IT[d2].lo-lo,2,0);ck("  +10% accuracy",IT[d2].acc-ac,10,0);ck("  +15% crit chance",IT[d2].cc-cc0,15,0);int cnt2=0;for(auto&t:IT[d2].tr)cnt2+=t.a.size();ck("  and gains its level ability",cnt2>cnt1,1,0);
   auto acts=[&](const char*k,int op){int n=0;for(auto&t:IT[id(k)].tr)for(auto&a:t.a)n+=a.op==op;return n;};
   ck("max level Cosmos Ward has a second block (24)",acts("cosmos-ward",11),2,0);
   {bool in=false;for(auto&t:IT[id("cosmos-ward")].tr)for(size_t i=0;i<t.a.size();i++)if(t.a[i].op==0)in|=i+t.a[i].a+1>=t.a.size();ck("  and it stays behind the same block chance",in,1,0);}
   ck("max level Marshmallow activates twice",acts("marshmallow",2)%2,0,0);
   Board q=C(B(1,{{id("armor-pack"),0,0,0}},{}));ck("max level Armor Pack: 6 + 20 armor",q.dArmor,26,0);
-  Board m=C(B(1,{{id("medium-bag"),0,0,0}},{}));f.go(m,m,460,3);ck("max level Medium Bag heals 4 when time changes",f.s[0].gained[HP]>=0&&m.lvHeal==4,1,0);PR.maxLvl=false;}
+  Board m=C(B(1,{{id("medium-bag"),0,0,0}},{}));f.go(m,m,460,3);ck("max level Medium Bag heals 4 when time changes",f.s[0].gained[HP]>=0&&m.lvHeal==4,1,0); PR.lvl=0;
+  loadItems("data/items_mid.txt");mkShapes();float md=IT[id("dagger")].cc;ck("mid level Dagger: half of the +15% crit",md-cc0,7.5,.01);bool pr=false;for(auto&t:IT[id("platemail")].tr)for(auto&a:t.a)pr|=a.op==2&&a.res==ARMOR&&a.lo>20&&a.lo<30;ck("mid level Platemail: 25 armor per star at Dawn, not 48",pr,1,0);}
+ // --- each board can have its own item level
+ {loadAllLevels("data/");mkShapes();PR.lvl=0;Build a=parseBuild("1 medium-bag@0,0,0 armor-pack@0,2,0 dagger@0,0,0 level:max"),b=parseBuild("1 medium-bag@0,0,0 armor-pack@0,2,0 dagger@0,0,0");Board x=C(a),y=C(b);ck("a max-level board and a level 1 board can meet: dagger",IT[x.c[0].it].lo-IT[y.c[0].it].lo,2,0);ck("  and their bags",x.dArmor-y.dArmor,20,0);ck("level survives a round trip",ser(a).find("level:max")!=string::npos&&ser(a).find("#")==string::npos,1,0);}
  printf("%d checks, %d FAILED\n",cnt,bad);return bad>0;}

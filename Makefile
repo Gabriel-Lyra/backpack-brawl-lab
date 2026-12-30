@@ -1,8 +1,8 @@
 CXX=g++ -std=c++17 -O3 -march=native -ffast-math -pthread
-T=engine place items run league
+T=engine fight place items run league
 PORT?=8123
 data:
-	python3 tools/export.py; python3 tools/export.py max; python3 tools/econ.py
+	python3 tools/export.py; python3 tools/export.py mid; python3 tools/export.py max; python3 tools/econ.py
 test:
 	@for t in $(T); do $(CXX) tests/test_$$t.cpp -o /tmp/bb_$$t && /tmp/bb_$$t | grep -E "FAIL|checks"; done
 exam:
@@ -11,10 +11,12 @@ fields:
 	$(CXX) tools/evolve.cpp -o /tmp/bb_evolve && /tmp/bb_evolve 4 3 6 2500 && /tmp/bb_evolve 9 4 6 3000 && /tmp/bb_evolve 15 4 6 3500
 plans:
 	$(CXX) tools/plans.cpp -o /tmp/bb_plans && for h in 6 2 1; do /tmp/bb_plans $$h 18 6000 240; done
+rescore:
+	$(CXX) tools/rescore.cpp -o /tmp/bb_rescore && /tmp/bb_rescore 400
 web:
 	python3 -m ziglang c++ -target wasm32-wasi -O3 -std=c++17 -fno-exceptions -mexec-model=reactor -Wl,--strip-all src/wasm.cpp -o data/bb.wasm
 	python3 tools/page_data.py
 serve:
 	@echo "Sandbox: http://localhost:$(PORT)  (Ctrl+C to stop)"
 	@python3 -m http.server $(PORT) --bind 127.0.0.1 -d page
-.PHONY: data test exam fields plans web serve
+.PHONY: data test exam fields plans rescore web serve

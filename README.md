@@ -4,7 +4,7 @@ Four modules, one C++ engine, each with its own tests.
 
 | Module | Code | Tests |
 |---|---|---|
-| 1. Battle sandbox | `src/engine.hpp`, `src/board.hpp` | `tests/test_engine.cpp` |
+| 1. Battle sandbox | `src/engine.hpp`, `src/board.hpp` | `tests/test_engine.cpp`, `tests/test_fight.cpp` |
 | 2. Placement optimizer | `src/place.hpp`, `src/eval.hpp` | `tests/test_place.cpp`, `tests/exam_place.cpp` |
 | 3. Itemization optimizer | `src/items.hpp`, `src/econ.hpp` | `tests/test_items.cpp` |
 | 4. Economy and progression | `src/run.hpp`, `src/league.hpp` | `tests/test_run.cpp`, `tests/test_league.cpp` |
@@ -17,12 +17,23 @@ Four modules, one C++ engine, each with its own tests.
 
 After changing the engine or the item data, run `make web` and reload. It compiles the engine to WebAssembly (needs `pip install ziglang`) and rebuilds everything in `page/` that is generated: `engine.js`, `data.json`, `items1.txt`, `items2.txt`.
 
-Boards are text: `<hero id> item@row,col,degrees ...`, rotation clockwise. Hero ids: 1 Nymphedora, 2 Chana, 3 Mycella, 4 Pepper, 5 Ronan, 6 Morrow, 7 Sage, 8 Harkon.
+Boards are text: `<hero id> item@row,col,degrees ...`, rotation clockwise. Optional extras: `skewer+coconut+spice@...` lists what an item absorbed, `level:mid` or `level:max` sets the board's item level, and `boon:folded-steel=246` adds a boon with the number shown on it. Hero ids: 1 Nymphedora, 2 Chana, 3 Mycella, 4 Pepper, 5 Ronan, 6 Morrow, 7 Sage, 8 Harkon.
+
+## Real fights
+
+`data/fights.txt` holds fights read from in-game screenshots, and `tests/test_fight.cpp` compares the simulator with the statistics the game showed. To add one: both boards, the stats page of both players, item levels and the round.
+
+Only one fight is in there so far, and fatigue was sized on it, so this is a regression test and not independent proof. Item levels, the round and one hidden item are guesses.
+
+`make exam` compares the placement search with ten human layouts. It currently exits with an error at 9 of 10: the human Pepper layout scores 91.9% and the search 89.2%.
+
+Plans in `data/plans_*.txt` were searched under the older battle rules and small budgets, then re-scored with `make rescore`. They were not searched again.
 
 ## Assumptions (not published anywhere I found)
-- Fatigue size: `Par.fatA`, `fatG`, `fatPct` in `engine.hpp`. Changing them a lot barely changed the ranking of the ten player boards.
+- Fatigue: the first ticks are sized on one real fight (3 and 8 damage after three ticks). How fast it grows is a guess (`Par.fatG`).
 - Luck/Blind curve: starts at 2% a stack and levels off at 50% (`luckK`, `luckCap`).
 - Shop picks uniformly within a rarity; every item is unlocked.
 - An item counts as inside a bag when any of its cells is.
 - Fishing nets keep 2, 3 or 4 empty slots; catches are uniform within a depth.
-- Boons (rounds 3, 7, 11) are not modelled. Sage and Harkon items are only partly modelled.
+- Ten combat boons are modelled, but the run simulator never picks any. Shop boons do nothing.
+- Base health after round 18 continues at +40 a round. Sage and Harkon items are only partly modelled.

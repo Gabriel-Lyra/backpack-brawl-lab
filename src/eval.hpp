@@ -22,4 +22,4 @@ inline Build placeBest(Fight&f,int hero,const vector<Placed>&bags,const vector<i
 #ifndef __wasm__
 template<class F>void par(int n,F fn){atomic<int>k{0};vector<thread>t;for(int w=0;w<2;w++)t.emplace_back([&]{Fight*f=new Fight;for(int i;(i=k++)<n;)fn(i,*f);delete f;});for(auto&x:t)x.join();}
 #endif
-inline string ser(const Build&b){ostringstream o;o<<b.hero;for(auto*q:{&b.bags,&b.v})for(auto&p:*q)o<<" "<<IT[p.it].k<<"@"<<p.y<<","<<p.x<<","<<p.r*90;return o.str();}
+inline string ser(const Build&b){ostringstream o;o<<b.hero;for(auto*q:{&b.bags,&b.v})for(auto&p:*q)o<<" "<<baseName(IT[p.it].k)<<"@"<<p.y<<","<<p.x<<","<<p.r*90;if(b.lvl>=0)o<<" level:"<<lvlName(b.lvl);for(auto&z:b.boons)o<<" boon:"<<z.k<<"="<<z.val;return o.str();}

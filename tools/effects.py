@@ -353,7 +353,7 @@ OV={
 'jade-stone':'Start of [Dawn]:\n[Star] [Melee][Ranged] gains +10% [Accuracy] and +5% [Crit Chance]',
 
 'carp':'Every 3.8 seconds:\nGain 1 [Mana]\n50% chance to gain 1 [Luck]',
-'poison-apple':'',
+'poison-apple':'When hit ([Pet]):\n50% chance to:\nSPECIAL 60 HP 10',
 'critical-focus':f'Per [Burn] on opponent:\n{MRP} gains +1% [Crit Chance]\nPer [Slow] on opponent:\n{MRP} gains +1% [Crit Chance]',
 'blazegaze':'On hit:\nInflict 5 [Blind] for 5 seconds\nOn [Star] [Melee][Ranged][Pet] hit:\n50% chance to inflict 2 [Burn]\nPer [Blind] on opponent:\nThis gains +5% faster attacks\nPer [Burn] on opponent:\nThis gains +5% faster attacks',
 'vampire-s-scepter':'On attack:\nUse 8 [Mana] to steal 32 [Health]\nOn hit:\nGain 4 [Mana]\nSPECIAL 35 HP 8\nOn [Star] [Melee][Ranged] hit:\n50% chance to:\nSPECIAL 35 HP 6',

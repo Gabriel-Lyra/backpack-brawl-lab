@@ -11,19 +11,22 @@ with sync_playwright() as p:
     pg.wait_for_function("document.getElementById('len').textContent.includes('seconds')",timeout=60000)
     ck('first fight runs by itself',True,pg.inner_text('#wa')+' vs '+pg.inner_text('#wb')+', '+pg.inner_text('#len'))
     ck('no sideways scroll on a phone',pg.evaluate('document.documentElement.scrollWidth')<=390,pg.evaluate('document.documentElement.scrollWidth'))
+    w=int(pg.inner_text('#wa')[:-1]); ck('late Nymphedora beats late Morrow',w>=90,w)
+    pg.click('#vs'); time.sleep(.3); fx=pg.inner_text('#fx'); import re; h=[int(x) for x in re.findall(r'(\d+) at 15s',fx)]; ck('haste view: Nymphedora passes 100 haste by 15s',h and h[0]>=100,fx[:90]); pg.screenshot(path='/tmp/p0.png'); pg.locator('#res').screenshot(path='/tmp/p5.png'); pg.click('#vh')
+    pg.select_option('#pre0',label='Crow, Morrow (lost)'); time.sleep(2); pg.select_option('#pre1',label='OldenGloss96, Pepper (won)'); time.sleep(2.5); ck('real fight loads with boons and absorbed food','folded steel 246' in pg.inner_text('#in0').lower() and 'blocked' in pg.inner_text('#dmg'),pg.inner_text('#in1')[:120].replace('\n',' ')); pg.locator('.side').nth(1).screenshot(path='/tmp/p6.png')
     n=pg.locator('#pre0 option').count(); ck('boards to load',n>20,n)
     # human Ronan board vs human morrow board: native engine says ~100%
     pg.select_option('#pre0',label='Ronan, 7.1.1'); time.sleep(1.5); pg.select_option('#pre1',label='Morrow, August'); time.sleep(2.5); w=pg.inner_text('#wa'); ck('page agrees with the native engine (Ronan beats Morrow ~100%)',int(w[:-1])>=97,w)
     # tap an item
-    bx=pg.locator('#b0').bounding_box(); c=bx['width']/9; pg.mouse.click(bx['x']+2.5*c,bx['y']+.5*c); ck('tapping an item shows its text',len(pg.inner_text('#in0'))>40,pg.inner_text('#in0')[:60].replace('\n',' '))
+    pg.locator('#b0').scroll_into_view_if_needed(); bx=pg.locator('#b0').bounding_box(); c=bx['width']/9; pg.mouse.click(bx['x']+2.5*c,bx['y']+.5*c); ck('tapping an item shows its text','Tap an item' not in pg.inner_text('#in0') and len(pg.inner_text('#in0'))>40,pg.inner_text('#in0')[:60].replace('\n',' '))
     pg.locator('.side').nth(0).locator('[data-a=del]').click(); t=pg.inner_text('#in0'); ck('remove works','17 items' in t,t[:30]); pg.locator('.side').nth(0).locator('[data-a=undo]').click(); ck('undo works','18 items' in pg.inner_text('#in0'))
     pg.locator('.side').nth(0).locator('[data-a=del]')
     # drag Morrow's Golden Skull is at row1,col0 -> free cell check via arrange
     pg.select_option('#pre0',label='Morrow, August'); time.sleep(1.5); pg.select_option('#pre1',label='Nymphedora, low level'); time.sleep(2); a=int(pg.inner_text('#wa')[:-1]); pg.locator('.side').nth(0).locator('[data-a=arr]').click(); pg.wait_for_function("!document.querySelector('#run').disabled&&document.getElementById('len').textContent.includes('seconds')",timeout=90000); z=int(pg.inner_text('#wa')[:-1]); ck('Arrange for me never makes it worse',z>=a-3,f'{a}% -> {z}%')
     pg.fill('#q0','dagger'); time.sleep(.3); ck('item search finds Dagger',pg.locator('#h0 button').count()>0)
     pg.keyboard.press('Escape'); pg.mouse.click(10,5)
-    pg.select_option('#lv','1'); time.sleep(3); ck('max level works','seconds' in pg.inner_text('#len') or 'layout' in pg.inner_text('#len'),pg.inner_text('#wa'))
-    pg.reload(); pg.wait_for_function("document.getElementById('len').textContent.includes('seconds')",timeout=60000); ck('boards survive a reload',pg.input_value('#lv')=='1'); pg.select_option('#lv','0'); time.sleep(2)
+    pg.select_option('#lv0','max'); time.sleep(3); ck('item level per side works','seconds' in pg.inner_text('#len') or 'layout' in pg.inner_text('#len'),pg.inner_text('#wa'))
+    pg.reload(); pg.wait_for_function("document.getElementById('len').textContent.includes('seconds')",timeout=60000); ck('boards survive a reload',pg.input_value('#lv0')=='max' and pg.input_value('#lv1')=='1')
     pg.locator('#pl button').first.click(); time.sleep(3); ck('loading a plan puts it on the board',pg.input_value('#rd')=='4'); 
     ck('no script errors',not err,err[:3])
     pg.screenshot(path='/tmp/p1.png'); pg.evaluate("document.querySelector('#res').scrollIntoView()"); time.sleep(.5); pg.screenshot(path='/tmp/p2.png'); pg.evaluate("document.querySelector('#plans').scrollIntoView()"); time.sleep(.3); pg.screenshot(path='/tmp/p3.png')

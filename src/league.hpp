@@ -3,7 +3,6 @@
 #include "run.hpp"
 struct Plan{string name;int hero;Build b[3];};  // targets for rounds 1-4, 5-9, 10+
 inline int stageOf(int r){return r<=4?0:r<=9?1:2;}
-inline Build parseBuild(const string&l){istringstream q(l);Build b;q>>b.hero;string t;while(q>>t){size_t a=t.find('@');int r=0,c=0,d=0;sscanf(t.c_str()+a+1,"%d,%d,%d",&r,&c,&d);int i=idOf(t.substr(0,a));if(i<0)continue;(IT[i].bag?b.bags:b.v).push_back({i,c,r,d/90%4});}return b;}
 struct League{const Econ&E;vector<Build>field[3];
  League(const Econ&e,const string&dir="data/",const string&tag=""):E(e){int R[3]={4,9,15};for(int k=0;k<3;k++){ifstream f(dir+"field_"+tag+to_string(R[k])+".txt");string l;while(getline(f,l)){Build b=parseBuild(l);Board x;if(compileBoard(b,x))field[k].push_back(b);}}}
  // Opponents are boards recorded from other bots' own runs at the same round, like the real ladder.

@@ -3,14 +3,13 @@
 vector<Item> IT;vector<array<Shape,4>>SH;Par PR;
 static string out;static Build B[2];static Board C[2];static Fight F;static bool okb[2];
 #define API(n) extern "C" __attribute__((export_name(#n)))
-static Build parse(const string&l){istringstream q(l);Build b;q>>b.hero;string t;while(q>>t){size_t a=t.find('@');int r=0,c=0,d=0;sscanf(t.c_str()+a+1,"%d,%d,%d",&r,&c,&d);int i=idOf(t.substr(0,a));if(i<0)continue;(IT[i].bag?b.bags:b.v).push_back({i,c,r,d/90%4});}return b;}
 API(buf) char*buf(int n){return (char*)malloc(n+1);}
 API(rel) void rel(char*p){free(p);}
-API(load) int load(const char*t,int mx){istringstream f(t);PR.maxLvl=mx;loadItemsFrom(f);mkShapes();return IT.size();}
-API(setb) const char*setb(int s,const char*t){B[s]=parse(t);out=whyIllegal(B[s]);okb[s]=out.empty()&&compileBoard(B[s],C[s]);return out.c_str();}
+API(load) int load(const char*a,const char*b,const char*c){PR.lvl=0;istringstream x(a),y(b),z(c);loadItemsFrom(x);loadItemsFrom(y,"#mid");loadItemsFrom(z,"#max");mkShapes();return IT.size();}
+API(setb) const char*setb(int s,const char*t){B[s]=parseBuild(t);out=whyIllegal(B[s]);okb[s]=out.empty()&&compileBoard(B[s],C[s]);return out.c_str();}
 // n fights: wins, length, per-item damage per second
-API(fights) const char*fights(int n,float hp,int seed){if(!okb[0]||!okb[1])return "";float w=0,L=0;vector<float>d[2];float dt[2][8]={};for(int s=0;s<2;s++)d[s].assign(C[s].n,0);for(int i=0;i<n;i++){float l;w+=F.go(C[0],C[1],hp,seed+i*977,&l);L+=l;for(int s=0;s<2;s++){for(int k=0;k<C[s].n;k++)d[s][k]+=F.s[s].dealt[k];for(int k=0;k<8;k++)dt[s][k]+=F.dotD[s][k];}}
- ostringstream o;o<<"{\"win\":"<<w/n<<",\"len\":"<<L/n<<",\"dmg\":[";const char*nm[8]={"Poison","Bleed","Burn","","","","","Thorns"};for(int s=0;s<2;s++){o<<(s?",[":"[");bool c=false;for(int k=0;k<C[s].n;k++)if(d[s][k]>0){o<<(c?",":"")<<"[\""<<IT[C[s].c[k].it].k<<"\","<<d[s][k]/L<<"]";c=true;}for(int k=0;k<8;k++)if(dt[s][k]>0&&nm[k][0]){o<<(c?",":"")<<"[\"~"<<nm[k]<<"\","<<dt[s][k]/L<<"]";c=true;}o<<"]";}o<<"]}";out=o.str();return out.c_str();}
+API(fights) const char*fights(int n,float hp,int seed){if(!okb[0]||!okb[1])return "";float w=0,L=0;vector<float>d[2];float dt[2][8]={},st[2][5]={};for(int s=0;s<2;s++)d[s].assign(C[s].n,0);for(int i=0;i<n;i++){float l;w+=F.go(C[0],C[1],hp,seed+i*977,&l);L+=l;for(int s=0;s<2;s++){for(int k=0;k<C[s].n;k++)d[s][k]+=F.s[s].dealt[k];for(int k=0;k<8;k++)dt[s][k]+=F.dotD[s][k];float z[5]={(float)F.st[s].hits,(float)F.st[s].crits,(float)F.st[s].miss,(float)F.st[s].oos,F.st[s].blocked};for(int k=0;k<5;k++)st[s][k]+=z[k]/n;}}
+ ostringstream o;o<<"{\"win\":"<<w/n<<",\"len\":"<<L/n<<",\"st\":[";for(int s=0;s<2;s++)for(int k=0;k<5;k++)o<<(s+k?",":"")<<st[s][k];o<<"],\"dmg\":[";const char*nm[8]={"Poison","Bleed","Burn","","","","","Thorns"};for(int s=0;s<2;s++){o<<(s?",[":"[");bool c=false;for(int k=0;k<C[s].n;k++)if(d[s][k]>0){o<<(c?",":"")<<"[\""<<baseName(IT[C[s].c[k].it].k)<<"\","<<d[s][k]/L<<"]";c=true;}for(int k=0;k<8;k++)if(dt[s][k]>0&&nm[k][0]){o<<(c?",":"")<<"[\"~"<<nm[k]<<"\","<<dt[s][k]/L<<"]";c=true;}o<<"]";}o<<"]}";out=o.str();return out.c_str();}
 // one fight as a timeline of [t, hp, max, armor, hp, max, armor, then buffs and debuffs]
 API(replay) const char*replay(float hp,int seed){if(!okb[0]||!okb[1])return "";vector<float>tl;F.trace=&tl;float l,w=F.go(C[0],C[1],hp,seed,&l);F.trace=nullptr;ostringstream o;o.precision(4);o<<"{\"win\":"<<w<<",\"len\":"<<l<<",\"tl\":[";for(size_t i=0;i<tl.size();i++)o<<(i?",":"")<<tl[i];o<<"]}";out=o.str();return out.c_str();}
 // re-arrange side s; two steps so the page can show progress
