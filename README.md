@@ -36,4 +36,4 @@ Plans in `data/plans_*.txt` were searched under the older battle rules and small
 - An item counts as inside a bag when any of its cells is.
 - Fishing nets keep 2, 3 or 4 empty slots; catches are uniform within a depth.
 - Ten combat boons are modelled, but the run simulator never picks any. Shop boons do nothing.
-- Base health after round 18 continues at +40 a round. Sage and Harkon items are only partly modelled.
+- Base health follows patch 8.0.0; rounds 9, 10, 13, 15, 16, 18, 19 and 20 are interpolated between published values. Sage and Harkon items are only partly modelled.

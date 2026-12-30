@@ -1,7 +1,7 @@
 #pragma once
 // Module 4: play the shop phase round by round: income, offers, rerolls, sales, bag guarantee, crafting, relic, unique, fishing.
 #include "items.hpp"
-inline int salePrice(int g){return max(1,(int)ceilf(g*2/3.f-1e-4f));}
+inline int salePrice(int g){return max(1,(g+1)/2);}
 inline int sellPrice(int g){return (g+1)/2;}
 inline int rerollCost(int k){return k<=5?1:k<=10?2:3;}
 struct Offer{int it,price;bool held;};

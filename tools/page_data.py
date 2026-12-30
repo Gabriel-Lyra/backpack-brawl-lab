@@ -47,7 +47,7 @@ for rd in(4,9,15):
             if h in seen or h in(0,): continue
             seen.add(h); foes.append(dict(g=f'Round {rd} opponents',n=f'{H[h-1]}, round {rd}',t=l.strip(),rd=rd,foe=1))
 B=[b for b in boards if b['rd']==15][:1]+real()[5:6]
-late=[dict(g='Late game, about 330 gold',n=f'{H[int(l.split()[0])-1]}, late',t=l.strip(),rd=30) for l in open('data/late.txt') if l[0]!='#']
+late=[dict(g='Late game, about 330 gold',n=f'{H[int(l.split()[0])-1]}, late',t=l.strip(),rd=22) for l in open('data/late.txt') if l[0]!='#']
 def fights():
     o=[];cur=None
     for l in open('data/fights.txt'):
@@ -57,7 +57,7 @@ def fights():
             for x in l.split():
                 if '@' not in x: t+=' '+x; continue
                 a,p=x.split('@'); k,*ab=a.split('+'); t+=' '+'+'.join([N[re.sub(r'[^a-z0-9]','',k)]]+ab)+'@'+p+(',0' if p.count(',')==1 else '')
-            o.append(dict(g='Real fights from screenshots',n={'crow':'Fight 1: Crow, Morrow (lost)','olden':'Fight 1: OldenGloss96, Pepper (won)','crow2':'Fight 2: Crow, Morrow (lost)','gad':'Fight 2: G.A.D, Nymphedora (won)'}[cur[0][1:]],t=t,rd=30))
+            o.append(dict(g='Real fights from screenshots',n={'crow':'Fight 1: Crow, Morrow (lost)','olden':'Fight 1: OldenGloss96, Pepper (won)','crow2':'Fight 2: Crow, Morrow (lost)','gad':'Fight 2: G.A.D, Nymphedora (won)'}[cur[0][1:]],t=t,rd=22))
     return o
 RF=fights(); B=RF[3:1:-1]; boards+=RF[:2]+late
 rest=[b for b in boards+real()+foes if b not in B]
