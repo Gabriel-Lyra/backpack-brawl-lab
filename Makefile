@@ -1,5 +1,5 @@
 CXX=g++ -std=c++17 -O3 -march=native -ffast-math -pthread
-T=engine fight place items run league
+T=engine fight place items run league fill
 PORT?=8123
 data:
 	python3 tools/export.py; python3 tools/export.py mid; python3 tools/export.py max; python3 tools/econ.py

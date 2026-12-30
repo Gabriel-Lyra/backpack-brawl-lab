@@ -16,14 +16,14 @@ inline bool alignLevels(const Item&M,const Item&X,Item*o=nullptr,float u=0){if(M
 inline void ensureLevel(const string&base,const string&sfx){if(sfx.size()<2||!isdigit(sfx[1])||idOf(base+sfx)>=0)return;int m=idOf(base+"#mid"),x=idOf(base+"#max");if(m<0||x<0)return;const Item&M=IT[m],&X=IT[x];float u=atof(sfx.c_str()+1)/10-1;Item o=M;o.k=base+sfx;auto L=[&](float&v,float a,float b){v=a+(b-a)*u;};
  L(o.lo,M.lo,X.lo);L(o.hi,M.hi,X.hi);L(o.cd,M.cd,X.cd);L(o.acc,M.acc,X.acc);L(o.st,M.st,X.st);L(o.cc,M.cc,X.cc);L(o.cdm,M.cdm,X.cdm);
  {Item m=M,x=X;alignLevels(m,x,&o,u);}
- IT.push_back(o);mkShapes();}
+ IT.push_back(o);mkShapes(IT.size()-1);}
 inline float lvlFrac(const string&l){if(l=="max")return 1;if(l=="mid")return .5f;int n=atoi(l.c_str());return n<=1?0:min(n,20)/20.f;}
 inline string lvlName(float l){if(l<=0)return "1";if(l>=1)return "max";if(l==.5f)return "mid";return to_string((int)lround(l*20));}
 inline string lvlSfx(float l){return l<=0?"":"#"+lvlName(l);}
 // one level for the board, and optionally a second one for Legendary cards and rarer
 inline float lvlOf(const Build&b,int it){return b.lvl2>=0&&IT[it].rar>=3&&!IT[it].bag?b.lvl2:b.lvl;}
 inline int itemFor(const string&tok,const string&sfx){size_t a=tok.find('+');string base=tok.substr(0,a),rest=a==string::npos?"":tok.substr(a);ensureLevel(base,sfx);int i=idOf(base+sfx+rest);if(i>=0)return i;i=idOf(base+sfx);if(i<0)i=idOf(base+rest);if(i<0)i=idOf(base);if(i<0||rest.empty())return i;if(IT[i].ab.empty())return i;
- Item x=IT[i];x.k=base+sfx+rest;x.ab.clear();istringstream q(rest.substr(1));string g;while(getline(q,g,'+')){int j=idOf(g);if(j>=0)x.ab.insert(x.ab.end(),IT[j].ing.begin(),IT[j].ing.end());}if(x.ab.empty())return i;IT.push_back(x);mkShapes();return IT.size()-1;}
+ Item x=IT[i];x.k=base+sfx+rest;x.ab.clear();istringstream q(rest.substr(1));string g;while(getline(q,g,'+')){int j=idOf(g);if(j>=0)x.ab.insert(x.ab.end(),IT[j].ing.begin(),IT[j].ing.end());}if(x.ab.empty())return i;IT.push_back(x);mkShapes(IT.size()-1);return IT.size()-1;}
 inline bool readToken(Build&b,const string&t){ // board text: item[+absorbed...]@row,col[,degrees], boon:name=value, level:1..20|mid|max, level:8/3 (3 for Legendary and rarer), hero-level:N, health:N
  if(t.rfind("level:",0)==0){string l=t.substr(6);size_t z=l.find('/');b.lvl=lvlFrac(l.substr(0,z));b.lvl2=z==string::npos?-1:lvlFrac(l.substr(z+1));for(auto*q:{&b.bags,&b.v})for(auto&p:*q)p.it=itemFor(baseName(IT[p.it].k),lvlSfx(lvlOf(b,p.it)));return true;}
  if(t.rfind("hero-level:",0)==0){b.hl=atoi(t.c_str()+11);return true;}if(t.rfind("health:",0)==0){b.hp=atof(t.c_str()+7);return true;}

@@ -14,7 +14,7 @@ enum{HP,MHP,ARMOR,STAM,MANA,EMP,HASTE,LS,LUCK,REGEN,THORN,DODGE,RESIST,POISON,BL
 enum{TPHASE,TEVERY,THIT,TCRIT,TATTACK,TWHENHIT,TWHENCRIT,TSTARHIT,TSTARCRIT,TSTARACT,TSTARCONS,TCONSUME,THPBELOW,TCOUNTER,TAFTER,TAFTERHITS,TONSTUN,TOPPHEAL,TREGENACT,TBURNACT,TFATACT,TSELFHEAL,TPASSIVE,TBAGHIT,TBAGACT,TTHROW,TX,TWHILE,TABS=50};
 struct Act{int op,res;float lo,hi;int sk,sm;float sd;int sw;float a;int b;};
 struct Trig{int t;float p[4];vector<Act>a;};
-struct Item{string k;int pool,rar,gold,comp,tm,mult;float lo,hi,cd,acc,st,cc,cdm;int uses,food,imm,bag;vector<pair<int,int>>cells,stars;vector<Trig>tr;vector<Act>ab,ing;int atk;};
+struct Item{string k;int pool,rar,gold,comp,tm,mult;float lo,hi,cd,acc,st,cc,cdm;int uses,food,imm,bag;vector<pair<int,int>>cells,stars;vector<Trig>tr;vector<Act>ab,ing;int atk;int trm=0;}; // trm: which kinds of trigger it has, one bit each
 extern vector<Item> IT;
 inline void loadItemsFrom(istream&f,const string&suffix=""){int n;f>>n;if(suffix.empty())IT.clear();size_t z0=IT.size();IT.resize(z0+n);for(size_t zi=z0;zi<IT.size();zi++){Item&x=IT[zi];f>>x.k>>x.pool>>x.rar>>x.gold>>x.comp>>x.tm>>x.mult>>x.lo>>x.hi>>x.cd>>x.acc>>x.st>>x.cc>>x.cdm>>x.uses>>x.food>>x.imm>>x.bag;int m;f>>m;x.cells.resize(m);for(auto&c:x.cells)f>>c.first>>c.second;f>>m;x.stars.resize(m);for(auto&c:x.stars)f>>c.first>>c.second;f>>m;for(int i=0;i<m;i++){Trig t;f>>t.t;for(int j=0;j<4;j++)f>>t.p[j];int q;f>>q;for(int j=0;j<q;j++){Act a;float v[10];for(int z=0;z<10;z++)f>>v[z];a.op=v[0];a.res=v[1];a.lo=v[2];a.hi=v[3];a.sk=v[4];a.sm=(int)v[5];a.sd=v[6];a.sw=v[7];a.a=v[8];a.b=(int)v[9];t.a.push_back(a);}if(t.t==TABS)x.ab=t.a;else if(t.t==TABS+1)x.ing=t.a;else x.tr.push_back(t);}x.atk=x.hi>0;x.k+=suffix;}}
 #ifndef __wasm__
@@ -39,10 +39,10 @@ extern Par PR;
 // damage of the k-th fatigue tick (one a second from 30s): flat or by max health, whichever is worse.
 // Sized on a real fight: 3 and 8 damage after three ticks. The growth rate is still a guess.
 inline float fatigueHit(float mhp,int k){return max(PR.fatA,mhp*PR.fatPct/100)*powf(PR.fatG,k);}
-struct RT{float prog,cdBase,dB,ccB,cdB,acB,asB,blB,stB;float disT;int uses;int hits;float cdSkip;int kc,kn,u0;float pend,eB;int hpm;float wait;bool rime;};
+struct RT{float prog,cdBase,dB,ccB,cdB,acB,asB,blB,stB;float disT;int uses;int hits;float cdSkip;int kc,kn,u0;float pend,eB;int hpm;float wait;bool rime;int pas;};
 struct Sched{float t;int who,it;int kind;int a;float v;const Act*act;int left;};
 struct Counter{int i;const Trig*t;float acc,need;};
-struct Side{const Board*b;float r[NR];RT x[MAXI];float dr,cdr,invT,stunT,srec;float drT,drV;vector<Counter>cn;float gained[NR],infl[NR];vector<pair<short,short>>inv[MAXI];bool noDecay;float bleedP;float tBleed;float poiP,tPoi,dbAcc;bool regBusy;float dealt[MAXI];float fatEarly;float useOnce;int wq;float metab,trans;};
+struct Side{const Board*b;float r[NR];RT x[MAXI];float dr,cdr,invT,stunT,srec;float drT,drV;vector<Counter>cn;float gained[NR],infl[NR];vector<pair<short,short>>inv[MAXI];bool noDecay;float bleedP;float tBleed;float poiP,tPoi,dbAcc;bool regBusy;float dealt[MAXI];float fatEarly;float useOnce;int wq;float metab,trans;int any;}; // any: trigger kinds present on this side
 struct Stats{int hits,crits,miss,oos;float blocked;};
 struct Fight{
  Side s[2];Stats st[2];Rng g;float T;vector<Sched>q;int depth;float curBlock;int curAtk,curDef;bool over;
@@ -57,8 +57,8 @@ struct Fight{
  void bump(int w,int res,int kind,int src,float amt){Side&S=s[w];if(amt<=0||depth>7)return;for(size_t z=0;z<S.cn.size();z++){Counter&c=S.cn[z];if((int)c.t->p[0]!=res||(int)c.t->p[2]!=kind)continue;int sr=c.t->p[3];if(sr){bool own=src==c.i,st=false;const CI&ci=S.b->c[c.i];for(int j=0;j<ci.nl&&!st;j++)st=ci.l[j]==src;if(sr==1&&!own)continue;if(sr==2&&!st)continue;if(sr==3&&!own&&!st)continue;}
    c.acc+=amt;int lim=0;while(c.acc>=c.need&&lim++<6){c.acc-=c.need;c.need+=(res==ARMOR&&kind==2)?5:(res==ARMOR&&kind==0&&sr==2)?2:(res==MANA||res==BURN)?1:0;run(w,c.i,c.t->a);}}}
  void heal(int w,float a,int src,bool trig=true){if(a<=0)return;Side&S=s[w];a*=max(0.f,1-S.r[CURSE]/100);float b=S.r[HP];S.r[HP]=min(S.r[MHP],b+a);if(!trig||depth>5)return;
-   for(int i=0;i<s[1-w].b->n;i++)for(auto&t:IT[s[1-w].b->c[i].it].tr)if(t.t==TOPPHEAL&&s[1-w].x[i].uses>0)consume(1-w,i);
-   if(!S.regBusy){S.regBusy=true;for(int i=0;i<S.b->n;i++)for(auto&t:IT[S.b->c[i].it].tr)if(t.t==TSELFHEAL)for(auto&z:t.a)S.r[HP]=min(S.r[MHP],S.r[HP]+z.lo);S.regBusy=false;}}
+   if(s[1-w].any>>TOPPHEAL&1)for(int i=0;i<s[1-w].b->n;i++)for(auto&t:IT[s[1-w].b->c[i].it].tr)if(t.t==TOPPHEAL&&s[1-w].x[i].uses>0)consume(1-w,i);
+   if(!S.regBusy&&(S.any>>TSELFHEAL&1)){S.regBusy=true;for(int i=0;i<S.b->n;i++)for(auto&t:IT[S.b->c[i].it].tr)if(t.t==TSELFHEAL)for(auto&z:t.a)S.r[HP]=min(S.r[MHP],S.r[HP]+z.lo);S.regBusy=false;}}
  int rndBuff(){return MANA+g.i(7);} int rndDeb(){return POISON+g.i(7);}
  void gain(int w,int res,float a,int src,float dur=0){if(a<=0)return;Side&S=s[w];
    if(res==HP){heal(w,a,src);return;} if(res==BUFF){int n=(int)(a+g.u());if(n>40)n=40;for(int i=0;i<n;i++)gain(w,rndBuff(),1,src);return;}
@@ -78,7 +78,7 @@ struct Fight{
  int lastR;
  void lose(int w,int res,float a){Side&S=s[w];if(res==BUFF){removeRand(w,MANA,THORN,a);return;}if(res==MHP){S.r[MHP]=max(1.f,S.r[MHP]-a);S.r[HP]=min(S.r[HP],S.r[MHP]);return;}float k=min(S.r[res],a);if(k<=0)return;S.r[res]-=k;if(res==ARMOR){bump(w,ARMOR,2,-1,k);bump(1-w,ARMOR,3,-1,k);}if(res==MANA)bump(w,MANA,2,-1,k);}
  float hurt(int w,float d,bool ign,int src){Side&S=s[w];if(d<=0)return 0;d*=1+S.r[INSAN]/100;if(T<S.invT){st[w].blocked+=d;return 0;}float dr=S.dr+(T<S.drT?S.drV:0);if(dr>80)dr=80;d*=1-dr/100;float full=d;if(!ign&&S.r[ARMOR]>0){float k=min(d,S.r[ARMOR]);S.r[ARMOR]-=k;d-=k;bump(w,ARMOR,2,-1,k);bump(1-w,ARMOR,3,src,k);}S.r[HP]-=d;if(src>=0)s[1-w].dealt[src]+=full;if(S.r[HP]<=0){over=true;}else{hpTrig(w);}return full;}
- void hpTrig(int w){Side&S=s[w];float f=100*S.r[HP]/S.r[MHP];if(S.b->hero==8&&f<20&&S.dbAcc==0){S.dbAcc=1;int n=0;for(int i=0;i<S.b->n;i++)n+=S.b->c[i].inside>0;S.invT=max(S.invT,T)+.3f*n;}for(int i=0;i<S.b->n;i++){RT&x=S.x[i];int b=0;for(auto&t:IT[S.b->c[i].it].tr){if(t.t==THPBELOW){if(f<t.p[0]&&!(x.hpm>>b&1)){x.hpm|=1<<b;run(w,i,t.a);}b++;}}}}
+ void hpTrig(int w){Side&S=s[w];float f=100*S.r[HP]/S.r[MHP];if(S.b->hero==8&&f<20&&S.dbAcc==0){S.dbAcc=1;int n=0;for(int i=0;i<S.b->n;i++)n+=S.b->c[i].inside>0;S.invT=max(S.invT,T)+.3f*n;}if(!(S.any>>THPBELOW&1))return;for(int i=0;i<S.b->n;i++){if(!(IT[S.b->c[i].it].trm>>THPBELOW&1))continue;RT&x=S.x[i];int b=0;for(auto&t:IT[S.b->c[i].it].tr){if(t.t==THPBELOW){if(f<t.p[0]&&!(x.hpm>>b&1)){x.hpm|=1<<b;run(w,i,t.a);}b++;}}}}
  void consume(int w,int i){Side&S=s[w];RT&x=S.x[i];if(x.uses<=0||depth>5)return;x.uses--;x.disT=max(x.disT,T);x.cdSkip=T+0.4f;depth++;const Item&it=IT[S.b->c[i].it];for(auto&t:it.tr)if(t.t==TCONSUME||t.t==TOPPHEAL)run(w,i,t.a);for(auto&z:S.inv[i]){for(auto&t:IT[S.b->c[z.first].it].tr)if(t.t==TSTARCONS&&match((int)t.p[0],it.tm))run(w,z.first,t.a);}depth--;}
  void starMod(int w,int i,int stat,float v,int tgt,int mask,float dur){Side&S=s[w];auto ap=[&](int j){RT&x=S.x[j];float*f=stat==0?&x.dB:stat==1?&x.ccB:stat==2?&x.cdB:stat==3?&x.acB:stat==4?&x.asB:stat==6?&x.blB:&x.stB;*f+=v;if(dur>0)q.push_back({T+dur,w,j,2,stat,v,nullptr,0});};
    if(tgt==4){if(curHit>=0)ap(curHit);return;}if(tgt==0||tgt==2||tgt==3)ap(i);if(tgt==1||tgt==3){const CI&c=S.b->c[i];for(int j=0;j<c.nl;j++)if(match(mask,IT[S.b->c[c.l[j]].it].tm))ap(c.l[j]);}}
@@ -147,11 +147,11 @@ struct Fight{
  void kat(int w,int j){if(over||depth>5||!isKat(w,j))return;RT&x=s[w].x[j];if(T<x.disT)return;if(++x.kc>=x.kn){x.kc=0;x.kn=max(1,x.kn-1);attack(w,j,true);}}
  size_t orSkipAt;int orSkipN;int ordB=0;
  void run1(int w,int i,const Act&a){float v=U(a.lo,a.hi);if(a.sk)v*=scl(w,i,a);if(a.op==2)gain(w,a.res,v,i);else if(a.op==3)inflict(w,a.res,v,i);else if(a.op==6){if(a.res==DEBUFF)removeRand(w,POISON,INSAN,v);else s[w].r[a.res]=max(0.f,s[w].r[a.res]-v);}else if(a.op==4)lose(1-w,a.res,v);}
- void dot(int w,int res,int src=-1){Side&S=s[w];float k=S.r[res];if(k<=0)return;hurt(w,k,res==BLEED,src>=0?src:-1);dotD[1-w][res-POISON]+=k;if(res==BURN){if(!S.noDecay)S.r[BURN]=max(0.f,S.r[BURN]-1);for(int i=0;i<S.b->n;i++)for(auto&t:IT[S.b->c[i].it].tr)if(t.t==TBURNACT)run(w,i,t.a);}}
+ void dot(int w,int res,int src=-1){Side&S=s[w];float k=S.r[res];if(k<=0)return;hurt(w,k,res==BLEED,src>=0?src:-1);dotD[1-w][res-POISON]+=k;if(res==BURN){if(!S.noDecay)S.r[BURN]=max(0.f,S.r[BURN]-1);if(S.any>>TBURNACT&1)for(int i=0;i<S.b->n;i++)for(auto&t:IT[S.b->c[i].it].tr)if(t.t==TBURNACT)run(w,i,t.a);}}
  float dotD[2][8];vector<float>*trace=nullptr;
  void rec(){if(!trace)return;trace->push_back(T);for(int w=0;w<2;w++){Side&S=s[w];trace->push_back(max(0.f,S.r[HP]));trace->push_back(S.r[MHP]);for(int r:{ARMOR,MANA,EMP,HASTE,LUCK,REGEN,THORN,POISON,BLEED,BURN,SLOW,BLIND,CURSE,INSAN})trace->push_back(roundf(S.r[r]));}}
- void regen(int w){Side&S=s[w];if(S.r[REGEN]<=0)return;heal(w,S.r[REGEN],-1);if(depth<4)for(int i=0;i<S.b->n;i++)for(auto&t:IT[S.b->c[i].it].tr)if(t.t==TREGENACT)run(w,i,t.a);}
- float passive(int w,int j,int stat){Side&S=s[w];float v=0;const Item&it=IT[S.b->c[j].it];
+ void regen(int w){Side&S=s[w];if(S.r[REGEN]<=0)return;heal(w,S.r[REGEN],-1);if(depth<4&&(S.any>>TREGENACT&1))for(int i=0;i<S.b->n;i++)for(auto&t:IT[S.b->c[i].it].tr)if(t.t==TREGENACT)run(w,i,t.a);}
+ float passive(int w,int j,int stat){Side&S=s[w];if(!(S.x[j].pas>>stat&1))return 0;float v=0;const Item&it=IT[S.b->c[j].it];
    for(auto&t:it.tr){if(t.t==TPASSIVE){for(auto&a:t.a)if(a.op==9&&a.res==stat&&((int)a.a)%10!=1)v+=a.lo*scl(w,j,a);}else if(t.t==TWHILE){int o=t.p[2]?1-w:w;if(s[o].r[(int)t.p[0]%100]>=t.p[1])for(auto&a:t.a)if(a.op==9&&a.res==stat&&((int)a.a)%10!=1)v+=a.lo;}}
    for(auto&z:S.inv[j]){if(!z.second)continue;for(auto&t:IT[S.b->c[z.first].it].tr){if(t.t==TPASSIVE){for(auto&a:t.a)if(a.op==9&&a.res==stat&&(((int)a.a)%10==1||((int)a.a)%10==3)&&match(a.b,it.tm))v+=a.lo*scl(w,z.first,a);}else if(t.t==TWHILE){int o=t.p[2]?1-w:w;if(s[o].r[(int)t.p[0]%100]>=t.p[1])for(auto&a:t.a)if(a.op==9&&a.res==stat&&(((int)a.a)%10&1)&&match(a.b,it.tm))v+=a.lo;}}}
    return v;}
@@ -166,9 +166,9 @@ struct Fight{
    if(crit)d*=1+max(0.f,(PR.critBase+it.cdm+bcd+x.cdB+passive(w,i,2)+O.r[BLEED]))*(1-O.cdr/100)/100;
    // block
    float sv=curBlock;curBlock=0;int hb0=hitBy;hitBy=i;
-   for(int j=0;j<O.b->n&&!over;j++)for(auto&t:IT[O.b->c[j].it].tr){if(t.t==TWHENHIT&&((int)t.p[0]&(kind|(1<<30))))run(1-w,j,t.a);else if(crit&&t.t==TWHENCRIT)run(1-w,j,t.a);else if(t.t==TCONSUME&&crit&&IT[O.b->c[j].it].k.rfind("prickly-potion",0)==0)consume(1-w,j);}
+   for(int j=0;j<O.b->n&&!over;j++)if(IT[O.b->c[j].it].trm&(1<<TWHENHIT|1<<TWHENCRIT|1<<TCONSUME))for(auto&t:IT[O.b->c[j].it].tr){if(t.t==TWHENHIT&&((int)t.p[0]&(kind|(1<<30))))run(1-w,j,t.a);else if(crit&&t.t==TWHENCRIT)run(1-w,j,t.a);else if(t.t==TCONSUME&&crit&&IT[O.b->c[j].it].k.rfind("prickly-potion",0)==0)consume(1-w,j);}
    hitBy=hb0;st[1-w].blocked+=curBlock;d=max(0.f,d-curBlock);curBlock=sv;
-   if(kind&3)for(int j=0;j<O.b->n&&!over;j++)kat(1-w,j);
+   if((kind&3)&&(O.any>>28&1))for(int j=0;j<O.b->n&&!over;j++)kat(1-w,j);
    if(over){curBlock=sv;depth--;return true;}
    float dealt=hurt(1-w,d,false,i);
    if(over){depth--;return true;}
@@ -188,12 +188,13 @@ struct Fight{
  // returns score for side 0 in [0,1]+margin
  float go(const Board&A,const Board&B,float hp,unsigned long long seed,float*len=nullptr){g=Rng(seed);T=0;q.clear();depth=0;curBlock=0;over=false;memset(dotD,0,sizeof dotD);
   for(int w=0;w<2;w++){Side&S=s[w];S.b=w?&B:&A;memset(S.r,0,sizeof S.r);memset(S.gained,0,sizeof S.gained);memset(S.infl,0,sizeof S.infl);memset(S.dealt,0,sizeof S.dealt);S.r[HP]=S.r[MHP]=S.b->hp0>0?S.b->hp0:hp;S.r[STAM]=S.b->stamMax;S.dr=S.cdr=0;S.invT=S.stunT=-1;S.srec=1;S.drT=-1;S.drV=0;S.cn.clear();S.noDecay=false;S.bleedP=3;S.tBleed=0;S.poiP=2;S.tPoi=0;S.dbAcc=0;S.regBusy=false;S.fatEarly=0;S.wq=-1;S.metab=S.trans=0;insideFood[w]=0;S.srec+=S.b->bo[BO_ENDUR]+S.b->hRec;st[w]={};
-   for(int i=0;i<S.b->n;i++)S.inv[i].clear();
+   S.any=0;for(int i=0;i<S.b->n;i++){S.inv[i].clear();Item&t=IT[S.b->c[i].it];if(!t.trm){t.trm=1<<30;for(auto&q:t.tr)if(q.t<30)t.trm|=1<<q.t;}S.any|=t.trm;}
    for(int i=0;i<S.b->n;i++){const CI&c=S.b->c[i];const Item&it=IT[c.it];RT&x=S.x[i];memset(&x,0,sizeof x);x.cdBase=it.cd;x.uses=it.uses;x.u0=it.uses;x.kn=8-((S.b->hero==7&&(c.inside&2))?1:0);x.disT=-1;if(c.inside&&(it.tm&16))insideFood[w]++;bool pv=false;for(auto&t:it.tr){if(t.t==TPASSIVE||t.t==TWHILE)pv=true;if(t.t==TCOUNTER)S.cn.push_back({i,&t,0,t.p[1]});}for(int j=0;j<c.nl;j++)S.inv[c.l[j]].push_back({(short)i,(short)pv});
      if(it.food){int d=0;for(int j=0;j<c.nl;j++){int o=S.b->c[c.l[j]].it;if((IT[o].tm&16)&&o!=c.it){bool dup=false;for(int k=0;k<j;k++)if(S.b->c[c.l[k]].it==o)dup=true;if(!dup)d++;}}x.asB+=10*d;}}
    
   }
   for(int w=0;w<2;w++){const Board&q=*s[w].b;gain(w,ARMOR,q.dArmor,-1);gain(w,LUCK,q.dLuck,-1);gain(w,MHP,q.dMhp,-1);inflict(w,BLIND,q.dBlind,-1);}
+  for(int w=0;w<2;w++)for(int i=0;i<s[w].b->n;i++){int q=0;auto look=[&](int it){for(auto&t:IT[it].tr)if(t.t==TPASSIVE||t.t==TWHILE)for(auto&a:t.a)if(a.op==9)q|=1<<a.res;};look(s[w].b->c[i].it);for(auto&z:s[w].inv[i])if(z.second)look(s[w].b->c[z.first].it);s[w].x[i].pas=q;}
   phase(1);
   const float dt=.1f;int step=0;int nextPh=1;float fat=0;
   while(!over&&T<75){if(step%5==0)rec();step++;T=step*dt;
@@ -203,11 +204,11 @@ struct Fight{
     S.r[STAM]=min(S.b->stamMax,S.r[STAM]+S.srec*dt);
     bool stunned=T<S.stunT;float hs=S.r[HASTE],sl=S.r[SLOW];
     for(int i=0;i<S.b->n&&!over;i++){const Item&it=IT[S.b->c[i].it];RT&x=S.x[i];
-     for(auto&t:it.tr){if(t.t==TAFTER&&fabsf(T-t.p[0])<.05f)run(w,i,t.a);
+     if(it.trm&(1<<TAFTER|1<<TCONSUME))for(auto&t:it.tr){if(t.t==TAFTER&&fabsf(T-t.p[0])<.05f)run(w,i,t.a);
        if(t.t==TCONSUME&&x.uses>0&&T>=x.cdSkip){int c=t.p[0];float f=100*S.r[HP]/S.r[MHP];bool go=false;if(c==1)go=f<t.p[1];else if(c==2)go=100*S.r[STAM]/S.b->stamMax<t.p[1];else if(c==4){int r=(int)t.p[3];go=f<t.p[1]||(r>=100?O.r[r-100]:S.r[r])>=t.p[2];}if(go)consume(w,i);}}
      if(it.cd<=0||T<x.disT)continue;if(stunned&&!(it.tm&4))continue;if(it.uses&&it.atk&&x.uses<=0)continue;
      if((it.tm&128)&&!it.atk){bool ev=false;for(auto&t:it.tr)ev|=t.t==TEVERY;if(!ev||x.uses<=0)continue;}
-     float sp=hs+S.b->c[i].sp+x.asB-(it.imm||S.b->c[i].warm?0:sl);bool dyn=it.atk||it.pool==6;if(dyn||(it.tm&16))sp+=passive(w,i,4);
+     float sp=hs+S.b->c[i].sp+x.asB-(it.imm||S.b->c[i].warm?0:sl);bool dyn=it.atk||it.pool==6;if((dyn||(it.tm&16))&&(x.pas>>4&1))sp+=passive(w,i,4);
      sp=sp>=0?1+sp/100:1/(1-sp/100);if(sp>10)sp=10;
      x.prog+=dt*sp;
      int lim=0;while(x.prog>=x.cdBase&&lim++<3&&!over){
@@ -226,7 +227,7 @@ struct Fight{
     if(step%10==0)dot(w,BURN);if(over)break;
     S.tBleed+=dt;if(S.tBleed>=S.bleedP-1e-3){S.tBleed=0;dot(w,BLEED);}if(over)break;
     if(step%30==0&&S.r[INSAN]>0)lose(w,MHP,S.r[INSAN]);
-    if(step%10==0&&T>30-S.fatEarly-.05f){float k=T-30+S.fatEarly;float d=T<S.invT-1e-3f?0:fatigueHit(S.r[MHP],(int)roundf(k));S.r[HP]-=d;if(S.r[HP]<=0)over=true;for(int i=0;i<S.b->n;i++)for(auto&t:IT[S.b->c[i].it].tr)if(t.t==TFATACT)run(w,i,t.a);}
+    if(step%10==0&&T>30-S.fatEarly-.05f){float k=T-30+S.fatEarly;float d=T<S.invT-1e-3f?0:fatigueHit(S.r[MHP],(int)roundf(k));S.r[HP]-=d;if(S.r[HP]<=0)over=true;if(S.any>>TFATACT&1)for(int i=0;i<S.b->n;i++)for(auto&t:IT[S.b->c[i].it].tr)if(t.t==TFATACT)run(w,i,t.a);}
     if(S.r[HP]<=0)over=true;
    }
   }
@@ -238,4 +239,4 @@ struct Fight{
 // geometry -----------------------------------------------------------
 struct Shape{vector<pair<int,int>>c,s;int w,h;};
 extern vector<array<Shape,4>> SH;
-inline void mkShapes(){SH.resize(IT.size());for(size_t i=0;i<IT.size();i++){auto c=IT[i].cells,s=IT[i].stars;for(int r=0;r<4;r++){int mr=99,mc=99,Mr=-99,Mc=-99;for(auto&p:c){mr=min(mr,p.first);mc=min(mc,p.second);Mr=max(Mr,p.first);Mc=max(Mc,p.second);}Shape&q=SH[i][r];q.c.clear();q.s.clear();for(auto&p:c)q.c.push_back({p.first-mr,p.second-mc});for(auto&p:s)q.s.push_back({p.first-mr,p.second-mc});q.h=Mr-mr+1;q.w=Mc-mc+1;for(auto&p:c)p={p.second,-p.first};for(auto&p:s)p={p.second,-p.first};}}}
+inline void mkShapes(size_t from=0){SH.resize(IT.size());for(size_t i=from;i<IT.size();i++){auto c=IT[i].cells,s=IT[i].stars;for(int r=0;r<4;r++){int mr=99,mc=99,Mr=-99,Mc=-99;for(auto&p:c){mr=min(mr,p.first);mc=min(mc,p.second);Mr=max(Mr,p.first);Mc=max(Mc,p.second);}Shape&q=SH[i][r];q.c.clear();q.s.clear();for(auto&p:c)q.c.push_back({p.first-mr,p.second-mc});for(auto&p:s)q.s.push_back({p.first-mr,p.second-mc});q.h=Mr-mr+1;q.w=Mc-mc+1;for(auto&p:c)p={p.second,-p.first};for(auto&p:s)p={p.second,-p.first};}}}
