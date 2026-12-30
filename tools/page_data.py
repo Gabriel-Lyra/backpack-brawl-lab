@@ -60,7 +60,7 @@ def fights():
             o.append(dict(g='Real fights from screenshots',n={'crow':'Fight 1: Crow, Morrow (lost)','olden':'Fight 1: OldenGloss96, Pepper (won)','crow2':'Fight 2: Crow, Morrow (lost)','gad':'Fight 2: G.A.D, Nymphedora (won)','crow4':'Fight 3: Crow, Morrow (lost, round 11)','maks':'Fight 3: maks1828, Nymphedora (won, round 11)'}[cur[0][1:]],t=t,rd=22))
     return o
 RF=fights(); B=RF[3:1:-1]; boards+=RF[:2]+RF[4:]+late
-boards+=[dict(g='Your boards',n='Round 16, full board from your storage',t=l.strip(),rd=16) for l in open('data/yours.txt') if l.strip()]
+boards+=[dict(g='Your boards',n=l.split('|')[0],t=l.strip().split('|')[1],rd=16) for l in open('data/yours.txt') if l.strip()]
 rest=[b for b in boards+real()+foes if b not in B]
 trust=json.load(open('data/trust.json')) if os.path.exists('data/trust.json') else []
 os.makedirs('page',exist_ok=True)
