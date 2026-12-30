@@ -23,17 +23,17 @@ Boards are text: `<hero id> item@row,col,degrees ...`, rotation clockwise. Optio
 
 `data/fights.txt` holds fights read from in-game screenshots, and `tests/test_fight.cpp` compares the simulator with the statistics the game showed. To add one: both boards, the stats page of both players, item levels and the round.
 
-Two fights are in there: Crow against OldenGloss96 (Pepper) and against G.A.D (Nymphedora). 55 of 64 checks pass; the other 9 are printed as `GAP` and listed in the test. Fatigue was sized on the first fight, and the level of Legendary and rarer cards was fitted to both, so a match on those proves less.
+Three fights are in there: Crow (Morrow) against OldenGloss96 (Pepper), G.A.D (Nymphedora) and maks1828 (Nymphedora, round 11, decided by 38 health). 97 of 108 checks pass; the other 11 are printed as `GAP` and listed in the test. Fatigue was sized on these fights, and the level of Legendary and rarer cards was fitted to the first two, so a match on those proves less.
 
 `make exam` compares the placement search with ten human layouts. It currently matches or beats all ten (within its margin).
 
 Plans in `data/plans_*.txt` were searched under the older battle rules and small budgets, then re-scored with `make rescore`. They were not searched again.
 
 ## Assumptions (not published anywhere I found)
-- Fatigue: the first ticks are sized on one real fight (3 and 8 damage after three ticks). How fast it grows is a guess (`Par.fatG`).
+- Fatigue: 2 damage at 30s, growing 27% a tick, fits three real fights up to 36.7s. Growth after that, and the share of max health it uses for very large health pools, are guesses (`Par.fatG`, `Par.fatPct`).
 - Luck/Blind curve: starts at 2% a stack and levels off at 50% (`luckK`, `luckCap`).
 - Shop picks uniformly within a rarity; every item is unlocked.
 - An item counts as inside a bag when any of its cells is.
 - Fishing nets keep 2, 3 or 4 empty slots; catches are uniform within a depth.
 - Ten combat boons are modelled, but the run simulator never picks any. Shop boons do nothing.
-- Base health follows patch 8.0.0; rounds 9, 10, 13, 15, 16, 18, 19 and 20 are interpolated between published values. Sage and Harkon items are only partly modelled.
+- Base health is the 8.0.0 table times 1.5 (`HPX`), which six starting healths from real fights fit exactly. Rounds 10, 12, 13, 15, 16, 18, 19 and 20 are interpolated. Sage and Harkon items are only partly modelled.

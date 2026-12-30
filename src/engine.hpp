@@ -32,7 +32,9 @@ struct Build{int hero=0;vector<Placed>v;float score=0;vector<Placed>bags;vector<
 struct CI{int it;int nl;short l[24];int inside;int empt;float sp,cc;bool bol,trawl,warm;}; // warm: beside Fur Boots, ignores chill
 struct Board{int hero,n;CI c[MAXI];int gold,cells;float stamMax;float dArmor,dLuck,dMhp,dBlind;float lvHeal,lvRec,lvMhp,lvHaste,lvLuck,lvArmor,lvMana;float bo[NBOON];float hp0,hRec;};
 struct Rng{unsigned long long s;Rng(unsigned long long x=1):s(x*0x9E3779B97F4A7C15ULL+0x1234567){}inline unsigned long long n(){s^=s<<13;s^=s>>7;s^=s<<17;return s;}inline float u(){return (n()>>40)*(1.f/16777216.f);}inline int i(int k){return (n()>>20)%k;}};
-struct Par{float critBase=50,luckK=.04f,luckCap=50,stamMax=5,fatA=.8f,fatG=1.2f,fatPct=.13f;float lvl=0;};
+// Fights run at 1.5 times the published health, hero bonus included: (280+10)*1.5=435 at round 9, 570 at 11, 1545 at 21, 1695 at 22 (real fights).
+const float HPX=1.5f;
+struct Par{float critBase=50,luckK=.04f,luckCap=50,stamMax=5,fatA=2,fatG=1.27f,fatPct=.1f;float lvl=0;};
 extern Par PR;
 // damage of the k-th fatigue tick (one a second from 30s): flat or by max health, whichever is worse.
 // Sized on a real fight: 3 and 8 damage after three ticks. The growth rate is still a guess.
@@ -224,7 +226,7 @@ struct Fight{
     if(step%10==0)dot(w,BURN);if(over)break;
     S.tBleed+=dt;if(S.tBleed>=S.bleedP-1e-3){S.tBleed=0;dot(w,BLEED);}if(over)break;
     if(step%30==0&&S.r[INSAN]>0)lose(w,MHP,S.r[INSAN]);
-    if(step%10==0&&T>30-S.fatEarly-.05f){float k=T-30+S.fatEarly;float d=fatigueHit(S.r[MHP],(int)roundf(k));S.r[HP]-=d;if(S.r[HP]<=0)over=true;for(int i=0;i<S.b->n;i++)for(auto&t:IT[S.b->c[i].it].tr)if(t.t==TFATACT)run(w,i,t.a);}
+    if(step%10==0&&T>30-S.fatEarly-.05f){float k=T-30+S.fatEarly;float d=T<S.invT-1e-3f?0:fatigueHit(S.r[MHP],(int)roundf(k));S.r[HP]-=d;if(S.r[HP]<=0)over=true;for(int i=0;i<S.b->n;i++)for(auto&t:IT[S.b->c[i].it].tr)if(t.t==TFATACT)run(w,i,t.a);}
     if(S.r[HP]<=0)over=true;
    }
   }

@@ -8,7 +8,7 @@ struct Econ{vector<Round>R;vector<int>shop[9],freeI[9],start[9],uniq[9],relic,fi
  float fishRate[3]={.8f,.4f,.1f}; // ASSUMED catches per round for a Morrow running nets: shallow, deep, abyssal
  int nRar[9][5];
  void load(const char*fn){craft.assign(IT.size(),{});leaf.assign(IT.size(),{});for(auto&a:nRar)for(int&x:a)x=0;ifstream f(fn);string l;while(getline(f,l)){istringstream q(l);string t,h;q>>t;auto rest=[&]{vector<int>v;string k;while(q>>k){int i=idOf(k);if(i>=0)v.push_back(i);}return v;};
-   if(t=="ROUND"){int n;Round r;q>>n>>r.hp>>r.gold;for(float&x:r.r)q>>x;R.push_back(r);}else if(t=="RELIC")relic=rest();else if(t=="FISH"){q>>h;fish[h=="Shallow"?0:h=="Deep"?1:2]=rest();}else if(t=="CRAFT"||t=="LEAF"){q>>h;int i=idOf(h);auto v=rest();if(i>=0)(t=="CRAFT"?craft:leaf)[i]=v;}else{q>>h;int i=heroId(h);auto v=rest();(t=="SHOP"?shop:t=="FREE"?freeI:t=="START"?start:uniq)[i]=v;}}
+   if(t=="ROUND"){int n;Round r;q>>n>>r.hp>>r.gold;r.hp*=HPX;for(float&x:r.r)q>>x;R.push_back(r);}else if(t=="RELIC")relic=rest();else if(t=="FISH"){q>>h;fish[h=="Shallow"?0:h=="Deep"?1:2]=rest();}else if(t=="CRAFT"||t=="LEAF"){q>>h;int i=idOf(h);auto v=rest();if(i>=0)(t=="CRAFT"?craft:leaf)[i]=v;}else{q>>h;int i=heroId(h);auto v=rest();(t=="SHOP"?shop:t=="FREE"?freeI:t=="START"?start:uniq)[i]=v;}}
   for(int h=1;h<7;h++){inShop[h].assign(IT.size(),0);for(int i:shop[h]){inShop[h][i]=1;if(IT[i].rar<5)nRar[h][IT[i].rar]++;}}}
  // boards may hold variants ("skewer+coconut", "dagger#max"): their parts are those of the plain item
  const vector<int>&leafOf(int it)const{if(it<(int)leaf.size())return leaf[it];int b=idOf(IT[it].k.substr(0,IT[it].k.find_first_of("#+")));return leaf[b];}

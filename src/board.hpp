@@ -41,7 +41,7 @@ inline string whyIllegal(const Build&b){int g[GH][GW],bg[GH][GW];return layout(b
 inline bool compileBoard(const Build&b,Board&o){
  static thread_local int g[GH][GW],bg[GH][GW];if(!layout(b,g,bg).empty())return false;
  o.hero=b.hero;o.n=b.v.size();o.gold=o.cells=0;o.stamMax=PR.stamMax;o.dArmor=o.dLuck=o.dMhp=o.dBlind=0;o.lvHeal=o.lvRec=o.lvMhp=o.lvHaste=o.lvLuck=o.lvArmor=o.lvMana=0;const float L=b.lvl<0?PR.lvl:b.lvl;for(float&x:o.bo)x=0;for(auto&z:b.boons){int k=boonId(z.k);if(k<0)continue;o.bo[k]=z.val;if(k==BO_FOLDED)o.dArmor+=z.val;if(k==BO_FORT)o.dMhp+=z.val;}
- {int h=b.hl;auto n=[&](int x,int y,int z){return (h>=x)+(h>=y)+(h>=z);};o.hp0=b.hp;o.dMhp+=10*n(2,11,19);o.hRec=.05f*n(3,8,13);o.dArmor+=10*n(4,12,18)+(b.hero==5&&h>=10?5:0);o.stamMax+=.5f*n(7,14,99);}
+ {int h=b.hl;auto n=[&](int x,int y,int z){return (h>=x)+(h>=y)+(h>=z);};o.hp0=b.hp;o.dMhp+=10*HPX*n(2,11,19);o.hRec=.05f*n(3,8,13);o.dArmor+=10*n(4,12,18)+(b.hero==5&&h>=10?5:0);o.stamMax+=.5f*n(7,14,99);}
  for(auto&p:b.bags){int k=IT[p.it].bag;o.gold+=IT[p.it].gold;if(k==BSTAM)o.stamMax+=1;if(k==BARMOR)o.dArmor+=6+20*L;if(L){if(k==BMED)o.lvHeal+=4*L;if(k==BSTAM)o.lvRec+=.1f*L;if(k==BBOLST)o.lvMhp+=6*L;if(k==BFANNY)o.lvHaste+=1*L;if(k==BCRIT)o.lvLuck+=1*L;}}
  for(int i=0;i<o.n;i++){const Placed&p=b.v[i];const Item&t=IT[p.it];const Shape&q=SH[p.it][p.r];CI&c=o.c[i];c.it=p.it;c.nl=c.empt=c.inside=0;c.sp=c.cc=0;c.bol=c.trawl=c.warm=false;o.gold+=t.gold;o.cells+=q.c.size();
   int seen[24],ns=0;bool fish=t.tm&4096,sea=fish||t.k.find("crab")!=string::npos||t.k.find("lobster")!=string::npos;

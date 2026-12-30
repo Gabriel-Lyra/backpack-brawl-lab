@@ -69,8 +69,8 @@ int main(){
  {int bad2=0;for(auto&it:IT)for(auto&t:it.tr)for(size_t i=0;i+1<t.a.size();i++)if(t.a[i].op==0&&t.a[i+1].op==1&&i+t.a[i].a<i+1+t.a[i+1].a){bad2++;printf("  free effect on failed roll: %s\n",it.k.c_str());}ck("no item keeps its effect after a failed chance roll",bad2,0,0);}
  // --- stamina: when several weapons wait, the one waiting longest goes first
  {Item w=sw;w.st=2;w.cd=2;w.k="wa";int a1=add(w);w.k="wb";int a2=add(w);w.k="wc";int a3=add(w);mkShapes();Board x=one({a1,a2,a3});double h[3]={};for(int i=0;i<200;i++){f.go(x,E,1e5,i+1);for(int k=0;k<3;k++)h[k]+=f.s[0].x[k].hits;}double lo=min(h[0],min(h[1],h[2])),hi=max(h[0],max(h[1],h[2]));ck("three equal weapons short on stamina hit equally often",lo/hi,1,.12);}
- // --- fatigue, from a real fight: 3 and 8 damage after three ticks at 908 and 1682 max health
- {auto fat=[&](float hp){f.go(E,E,hp,1);float d=0;for(int k=0;k<3;k++)d+=fatigueHit(hp,k);return d;};ck("fatigue after 3 ticks at 908 max health",fat(908),3,1.5);ck("fatigue after 3 ticks at 1682 max health",fat(1682),8,1.5);}
+ // --- fatigue, from three real fights: 2 damage after one tick, 8 after three, 32 after seven, the same at 711 and 948 max health
+ {auto fat=[&](float hp,int n){float d=0;for(int k=0;k<n;k++)d+=fatigueHit(hp,k);return d;};ck("fatigue after 1 tick (Crow vs David, 30.8s)",fat(706,1),2,.4);ck("fatigue after 3 ticks (Crow vs OldenGloss96, 32.6s)",fat(908,3),8,.6);ck("fatigue after 7 ticks at 711 max health (Crow vs maks1828, 36.7s)",fat(711,7),32,1.5);ck("  and at 948",fat(948,7),32,1.5);}
  // --- boons
  {auto B2=[&](const char*k,float v){Build b=B(1,{M},{{S,0,0,0}});b.boons.push_back({k,v});return C(b);};Board fs=B2("folded-steel",246);f.go(fs,E,50,1);ck("Folded Steel grants its armor at Dawn",f.s[0].gained[ARMOR],246,0);
   Board en=B2("enhanced-endurance",.25f);f.go(en,E,1e5,1);ck("Enhanced Endurance raises stamina recovery",f.s[0].srec,1.25,.001);
@@ -97,7 +97,7 @@ int main(){
  // --- hero levels (wiki table): health at 2, 11, 19; recovery at 3, 8, 13; armor at 4, 12, 18; stamina at 7, 14
  {auto H=[&](const char*l){return C(parseBuild(string("6 medium-bag@0,0,0 stamina-sack@0,2,0 hero-level:")+l));};Board x=H("4"),y=H("11"),z=H("20");
   ck("hero level 4 starts with 10 armor (Crow)",x.dArmor,10,0);ck("  and no extra stamina",x.stamMax,6,0);ck("hero level 11 has +0.5 max stamina (OldenGloss96)",y.stamMax,6.5,0);ck("hero level 20 starts with 30 armor (G.A.D)",z.dArmor,30,0);ck("  and +1 max stamina",z.stamMax,7,0);
-  f.go(z,E,500,1);ck("  and +30 max health",f.s[0].r[MHP],530,.01);ck("  and +0.15 stamina a second",f.s[0].srec,1.15,.001);
+  f.go(z,E,500,1);ck("  and +45 max health (3 x 10, times 1.5)",f.s[0].r[MHP],545,.01);ck("  and +0.15 stamina a second",f.s[0].srec,1.15,.001);
   ck("hero level survives a round trip",ser(parseBuild("6 medium-bag@0,0,0 hero-level:11")).find("hero-level:11")!=string::npos,1,0);}
  // --- item levels 1 to 20, from the real fight: Armor Pack gave 14 at level 8 and 21 at level 15
  {Board x=C(parseBuild("6 armor-pack@0,0,0 dagger@0,0,0 level:8")),y=C(parseBuild("6 armor-pack@0,0,0 dagger@0,0,0 level:15")),m=C(parseBuild("6 armor-pack@0,0,0 dagger@0,0,0 level:max")),one1=C(parseBuild("6 armor-pack@0,0,0 dagger@0,0,0"));
@@ -118,4 +118,5 @@ int main(){
  {auto gate=[&](const char*l){Build b=parseBuild(string("6 medium-bag@0,0,0 cleansing-crown@0,0,0 level:")+l);float g=0;for(auto&t:IT[b.v[0].it].tr)for(auto&x:t.a)if(x.op==0)g=x.lo;return g;};
   ck("level 2 Cleansing Crown: about 10% chance of its bonus",gate("2"),12,4);ck("  level 8: about 40%",gate("8"),42,4);ck("  level 15: about 75%",gate("15"),76,4);
   size_t n0=IT.size();int un=0,seen=0;vector<string>K;for(size_t i=0;i<n0;i++)if(IT[i].k.size()>4&&IT[i].k.substr(IT[i].k.size()-4)=="#mid")K.push_back(IT[i].k.substr(0,IT[i].k.size()-4));for(auto&k:K){seen++;un+=!alignLevels(IT[idOf(k+"#mid")],IT[idOf(k+"#max")]);}ck("every item's level steps line up",un,0,0);ck("  all items looked at",seen>500,1,0);}
+ {Board k=C(parseBuild("6 medium-bag@0,0,0 ethereal-cloak@0,0,0 level:max")),e=C(parseBuild("6 medium-bag@0,0,0"));float len;f.go(k,e,30,1,&len);ck("invulnerability at nightfall also stops fatigue (OldenGloss96 took 3, not 8)",f.s[0].r[HP]>f.s[1].r[HP],1,0);}
  printf("%d checks, %d FAILED\n",cnt,bad);return bad>0;}
