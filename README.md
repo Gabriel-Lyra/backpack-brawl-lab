@@ -27,6 +27,16 @@ Three fights are in there: Crow (Morrow) against OldenGloss96 (Pepper), G.A.D (N
 
 `make fill F=examples/storage.txt S=300 HP=983` picks which items from a storage list to use and where, with every bag slot filled. The file holds a line of bags and a line of items; an optional third line is a layout to polish, and `MUST=admiralty-anchor` forces an item in.
 
+## Improve a board from a screenshot
+
+`make serve`, then "Improve my board": add a shop screenshot, tap **Find the best swaps** (single changes, about 20s) or **Rebuild the board** (about a minute). It all runs in the browser.
+
+- `src/read.hpp` reads the screenshot. On the player's own shop screens: 25 of 26 board items, 16 of 16 bags, 36 of 38 and 10 of 12 storage items. Glow effects in replays hide items; levels and boons are not read.
+- `src/fill.hpp` searches: `oneStep` tries every single change, `improve` reworks bigger pieces, `solve` runs both in parallel. From storage alone it matches the old 27-minute search in 45s.
+- `src/coach.hpp` explains the difference between two boards.
+- `data/icons.bin` holds 12-pixel fingerprints of the item art (`tools/icons.py`, then `tools/learn_bags.cpp` for how bags look in the game).
+- Tests: `SHOTS=<folder> make test` adds the private screenshots; `tests/test_page_coach.py` drives the whole page.
+
 `make exam` compares the placement search with ten human layouts. It currently matches or beats all ten (within its margin).
 
 Plans in `data/plans_*.txt` are the winners of a final (`tools/final.cpp`) between the first search, a new search under the current rules (`make fields plans`), and real players' boards, scored on fresh opponents.

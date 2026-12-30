@@ -64,7 +64,10 @@ boards+=[dict(g='Your boards',n=l.split('|')[0],t=l.strip().split('|')[1],rd=16)
 rest=[b for b in boards+real()+foes if b not in B]
 trust=json.load(open('data/trust.json')) if os.path.exists('data/trust.json') else []
 os.makedirs('page',exist_ok=True)
-json.dump(dict(items=items,boards=B+rest,plans=plans,trust=trust),open('page/data.json','w'),ensure_ascii=False,separators=(',',':'))
+json.dump(dict(items=items,boards=B+rest,plans=plans,trust=trust,foes=open('data/foes.txt').read()),open('page/data.json','w'),ensure_ascii=False,separators=(',',':'))
 for a,b in(('data/items.txt','page/items1.txt'),('data/items_mid.txt','page/itemsm.txt'),('data/items_max.txt','page/items2.txt')): open(b,'w').write(re.sub(r'\b(\d+)\.0\b',r'\1',open(a).read()))
 open('page/engine.js','w').write('self.BB_WASM="'+base64.b64encode(open('data/bb.wasm','rb').read()).decode()+'";\n')
 print(len(items),'items',len(B+rest),'boards',[ (f,os.path.getsize('page/'+f)//1024) for f in os.listdir('page')])
+
+import gzip
+open('page/icons.js','w').write('self.BB_ICONS="'+base64.b64encode(gzip.compress(open('data/icons.bin','rb').read(),9)).decode()+'";\n')

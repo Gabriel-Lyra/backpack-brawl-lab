@@ -1,4 +1,9 @@
 #pragma once
+#ifdef __wasm__
+#define PERTHREAD static
+#else
+#define PERTHREAD static thread_local
+#endif
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
