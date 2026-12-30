@@ -7,13 +7,28 @@ enum{BNONE,BMED,BSTAM,BARMOR,BBOLST,BFANNY,BCRIT,BCAST,BDRIFT,BTRAWL,BHERO,BRAD,
 inline int idOf(const string&k){static unordered_map<string,int>m;static size_t n=0;if(n!=IT.size()){m.clear();for(size_t i=0;i<IT.size();i++)m.emplace(IT[i].k,i);n=IT.size();}auto it=m.find(k);return it==m.end()?-1:it->second;}
 inline string baseName(const string&k){size_t a=k.find('#');if(a==string::npos)return k;size_t e=k.find('+',a);return k.substr(0,a)+(e==string::npos?"":k.substr(e));}
 // "head-chef-s-skewer+coconut+spice": that item, having absorbed exactly those. Made on first use.
-inline int itemFor(const string&tok,const string&sfx){size_t a=tok.find('+');string base=tok.substr(0,a),rest=a==string::npos?"":tok.substr(a);int i=idOf(base+sfx+rest);if(i>=0)return i;i=idOf(base+sfx);if(i<0)i=idOf(base+rest);if(i<0)i=idOf(base);if(i<0||rest.empty())return i;if(IT[i].ab.empty())return i;
+// Item levels 1 to 20 (suffix "#1".."#19"): level abilities and stats grow evenly, so any level lies on the line through mid and max.
+// At max level "100% chance" has no roll, so a roll in `a` with no partner in `b` counts as heading for 100%.
+inline bool lineUp(vector<Act>*o,const vector<Act>&a,const vector<Act>&b,float u,size_t i=0,size_t j=0){if(i==a.size())return j==b.size();
+ if(j<b.size()&&a[i].op==b[j].op&&lineUp(o,a,b,u,i+1,j+1)){if(o){(*o)[i].lo=a[i].lo+(b[j].lo-a[i].lo)*u;(*o)[i].hi=a[i].hi+(b[j].hi-a[i].hi)*u;}return true;}
+ if(a[i].op==0&&lineUp(o,a,b,u,i+1,j)){if(o)(*o)[i].lo=(*o)[i].hi=a[i].lo+(100-a[i].lo)*u;return true;}return false;}
+inline bool alignLevels(const Item&M,const Item&X,Item*o=nullptr,float u=0){if(M.tr.size()!=X.tr.size())return false;bool ok=lineUp(o?&o->ab:nullptr,M.ab,X.ab,u)&lineUp(o?&o->ing:nullptr,M.ing,X.ing,u);for(size_t i=0;i<M.tr.size();i++)ok&=lineUp(o?&o->tr[i].a:nullptr,M.tr[i].a,X.tr[i].a,u);return ok;}
+inline void ensureLevel(const string&base,const string&sfx){if(sfx.size()<2||!isdigit(sfx[1])||idOf(base+sfx)>=0)return;int m=idOf(base+"#mid"),x=idOf(base+"#max");if(m<0||x<0)return;const Item&M=IT[m],&X=IT[x];float u=atof(sfx.c_str()+1)/10-1;Item o=M;o.k=base+sfx;auto L=[&](float&v,float a,float b){v=a+(b-a)*u;};
+ L(o.lo,M.lo,X.lo);L(o.hi,M.hi,X.hi);L(o.cd,M.cd,X.cd);L(o.acc,M.acc,X.acc);L(o.st,M.st,X.st);L(o.cc,M.cc,X.cc);L(o.cdm,M.cdm,X.cdm);
+ {Item m=M,x=X;alignLevels(m,x,&o,u);}
+ IT.push_back(o);mkShapes();}
+inline float lvlFrac(const string&l){if(l=="max")return 1;if(l=="mid")return .5f;int n=atoi(l.c_str());return n<=1?0:min(n,20)/20.f;}
+inline string lvlName(float l){if(l<=0)return "1";if(l>=1)return "max";if(l==.5f)return "mid";return to_string((int)lround(l*20));}
+inline string lvlSfx(float l){return l<=0?"":"#"+lvlName(l);}
+// one level for the board, and optionally a second one for Legendary cards and rarer
+inline float lvlOf(const Build&b,int it){return b.lvl2>=0&&IT[it].rar>=3&&!IT[it].bag?b.lvl2:b.lvl;}
+inline int itemFor(const string&tok,const string&sfx){size_t a=tok.find('+');string base=tok.substr(0,a),rest=a==string::npos?"":tok.substr(a);ensureLevel(base,sfx);int i=idOf(base+sfx+rest);if(i>=0)return i;i=idOf(base+sfx);if(i<0)i=idOf(base+rest);if(i<0)i=idOf(base);if(i<0||rest.empty())return i;if(IT[i].ab.empty())return i;
  Item x=IT[i];x.k=base+sfx+rest;x.ab.clear();istringstream q(rest.substr(1));string g;while(getline(q,g,'+')){int j=idOf(g);if(j>=0)x.ab.insert(x.ab.end(),IT[j].ing.begin(),IT[j].ing.end());}if(x.ab.empty())return i;IT.push_back(x);mkShapes();return IT.size()-1;}
-inline const char*lvlName(float l){return l>=1?"max":l>0?"mid":"1";}
-inline bool readToken(Build&b,const string&t){ // board text: item[+absorbed...]@row,col[,degrees], boon:name=value, level:1|mid|max
- if(t.rfind("level:",0)==0){string l=t.substr(6);b.lvl=l=="max"?1:l=="mid"?.5f:0;string s=l=="max"?"#max":l=="mid"?"#mid":"";for(auto*q:{&b.bags,&b.v})for(auto&p:*q)p.it=itemFor(baseName(IT[p.it].k),s);return true;}
+inline bool readToken(Build&b,const string&t){ // board text: item[+absorbed...]@row,col[,degrees], boon:name=value, level:1..20|mid|max, level:8/3 (3 for Legendary and rarer), hero-level:N, health:N
+ if(t.rfind("level:",0)==0){string l=t.substr(6);size_t z=l.find('/');b.lvl=lvlFrac(l.substr(0,z));b.lvl2=z==string::npos?-1:lvlFrac(l.substr(z+1));for(auto*q:{&b.bags,&b.v})for(auto&p:*q)p.it=itemFor(baseName(IT[p.it].k),lvlSfx(lvlOf(b,p.it)));return true;}
+ if(t.rfind("hero-level:",0)==0){b.hl=atoi(t.c_str()+11);return true;}if(t.rfind("health:",0)==0){b.hp=atof(t.c_str()+7);return true;}
  if(t.rfind("boon:",0)==0){size_t e=t.find('=');b.boons.push_back({t.substr(5,e-5),(float)atof(t.c_str()+e+1)});return true;}
- size_t a=t.find('@');int r=0,c=0,d=0;if(a==string::npos)return false;sscanf(t.c_str()+a+1,"%d,%d,%d",&r,&c,&d);int i=itemFor(t.substr(0,a),b.lvl>=1?"#max":b.lvl>0?"#mid":"");if(i<0)return false;(IT[i].bag?b.bags:b.v).push_back({i,c,r,d/90%4});return true;}
+ size_t a=t.find('@');int r=0,c=0,d=0;if(a==string::npos)return false;sscanf(t.c_str()+a+1,"%d,%d,%d",&r,&c,&d);int i=itemFor(t.substr(0,a),lvlSfx(b.lvl));if(i<0)return false;if(b.lvl2>=0)i=itemFor(t.substr(0,a),lvlSfx(lvlOf(b,i)));(IT[i].bag?b.bags:b.v).push_back({i,c,r,d/90%4});return true;}
 inline Build parseBuild(const string&l){istringstream q(l);Build b;q>>b.hero;string t;while(q>>t)readToken(b,t);return b;}
 inline string layout(const Build&b,int g[GH][GW],int bg[GH][GW]){
  memset(g,-1,sizeof(int)*GH*GW);memset(bg,-1,sizeof(int)*GH*GW);
@@ -26,6 +41,7 @@ inline string whyIllegal(const Build&b){int g[GH][GW],bg[GH][GW];return layout(b
 inline bool compileBoard(const Build&b,Board&o){
  static thread_local int g[GH][GW],bg[GH][GW];if(!layout(b,g,bg).empty())return false;
  o.hero=b.hero;o.n=b.v.size();o.gold=o.cells=0;o.stamMax=PR.stamMax;o.dArmor=o.dLuck=o.dMhp=o.dBlind=0;o.lvHeal=o.lvRec=o.lvMhp=o.lvHaste=o.lvLuck=o.lvArmor=o.lvMana=0;const float L=b.lvl<0?PR.lvl:b.lvl;for(float&x:o.bo)x=0;for(auto&z:b.boons){int k=boonId(z.k);if(k<0)continue;o.bo[k]=z.val;if(k==BO_FOLDED)o.dArmor+=z.val;if(k==BO_FORT)o.dMhp+=z.val;}
+ {int h=b.hl;auto n=[&](int x,int y,int z){return (h>=x)+(h>=y)+(h>=z);};o.hp0=b.hp;o.dMhp+=10*n(2,11,19);o.hRec=.05f*n(3,8,13);o.dArmor+=10*n(4,12,18)+(b.hero==5&&h>=10?5:0);o.stamMax+=.5f*n(7,14,99);}
  for(auto&p:b.bags){int k=IT[p.it].bag;o.gold+=IT[p.it].gold;if(k==BSTAM)o.stamMax+=1;if(k==BARMOR)o.dArmor+=6+20*L;if(L){if(k==BMED)o.lvHeal+=4*L;if(k==BSTAM)o.lvRec+=.1f*L;if(k==BBOLST)o.lvMhp+=6*L;if(k==BFANNY)o.lvHaste+=1*L;if(k==BCRIT)o.lvLuck+=1*L;}}
  for(int i=0;i<o.n;i++){const Placed&p=b.v[i];const Item&t=IT[p.it];const Shape&q=SH[p.it][p.r];CI&c=o.c[i];c.it=p.it;c.nl=c.empt=c.inside=0;c.sp=c.cc=0;c.bol=c.trawl=c.warm=false;o.gold+=t.gold;o.cells+=q.c.size();
   int seen[24],ns=0;bool fish=t.tm&4096,sea=fish||t.k.find("crab")!=string::npos||t.k.find("lobster")!=string::npos;

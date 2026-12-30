@@ -94,4 +94,28 @@ int main(){
   loadItems("data/items_mid.txt");mkShapes();float md=IT[id("dagger")].cc;ck("mid level Dagger: half of the +15% crit",md-cc0,7.5,.01);bool pr=false;for(auto&t:IT[id("platemail")].tr)for(auto&a:t.a)pr|=a.op==2&&a.res==ARMOR&&a.lo>20&&a.lo<30;ck("mid level Platemail: 25 armor per star at Dawn, not 48",pr,1,0);}
  // --- each board can have its own item level
  {loadAllLevels("data/");mkShapes();PR.lvl=0;Build a=parseBuild("1 medium-bag@0,0,0 armor-pack@0,2,0 dagger@0,0,0 level:max"),b=parseBuild("1 medium-bag@0,0,0 armor-pack@0,2,0 dagger@0,0,0");Board x=C(a),y=C(b);ck("a max-level board and a level 1 board can meet: dagger",IT[x.c[0].it].lo-IT[y.c[0].it].lo,2,0);ck("  and their bags",x.dArmor-y.dArmor,20,0);ck("level survives a round trip",ser(a).find("level:max")!=string::npos&&ser(a).find("#")==string::npos,1,0);}
+ // --- hero levels (wiki table): health at 2, 11, 19; recovery at 3, 8, 13; armor at 4, 12, 18; stamina at 7, 14
+ {auto H=[&](const char*l){return C(parseBuild(string("6 medium-bag@0,0,0 stamina-sack@0,2,0 hero-level:")+l));};Board x=H("4"),y=H("11"),z=H("20");
+  ck("hero level 4 starts with 10 armor (Crow)",x.dArmor,10,0);ck("  and no extra stamina",x.stamMax,6,0);ck("hero level 11 has +0.5 max stamina (OldenGloss96)",y.stamMax,6.5,0);ck("hero level 20 starts with 30 armor (G.A.D)",z.dArmor,30,0);ck("  and +1 max stamina",z.stamMax,7,0);
+  f.go(z,E,500,1);ck("  and +30 max health",f.s[0].r[MHP],530,.01);ck("  and +0.15 stamina a second",f.s[0].srec,1.15,.001);
+  ck("hero level survives a round trip",ser(parseBuild("6 medium-bag@0,0,0 hero-level:11")).find("hero-level:11")!=string::npos,1,0);}
+ // --- item levels 1 to 20, from the real fight: Armor Pack gave 14 at level 8 and 21 at level 15
+ {Board x=C(parseBuild("6 armor-pack@0,0,0 dagger@0,0,0 level:8")),y=C(parseBuild("6 armor-pack@0,0,0 dagger@0,0,0 level:15")),m=C(parseBuild("6 armor-pack@0,0,0 dagger@0,0,0 level:max")),one1=C(parseBuild("6 armor-pack@0,0,0 dagger@0,0,0"));
+  ck("level 8 Armor Pack gives 14 armor",x.dArmor,14,.01);ck("level 15 Armor Pack gives 21 armor",y.dArmor,21,.01);ck("level 8 Dagger has 40% of the +15% crit",IT[x.c[0].it].cc-IT[one1.c[0].it].cc,6,.01);
+  Board t=C(parseBuild("6 armor-pack@0,0,0 dagger@0,0,0 level:20"));ck("level 20 is the max level",IT[t.c[0].it].cc-IT[m.c[0].it].cc,0,.001);
+  ck("a numbered level survives a round trip",ser(parseBuild("6 armor-pack@0,0,0 dagger@0,0,0 level:8")).find("level:8")!=string::npos&&ser(parseBuild("6 armor-pack@0,0,0 dagger@0,0,0 level:8")).find("dagger@")!=string::npos,1,0);}
+ // --- a board can carry its own starting health; invulnerability counts as blocked, as in the game's statistics
+ {Board x=C(parseBuild("6 medium-bag@0,0,0 health:900"));f.go(x,E,500,1);ck("a board's own health wins over the round's",f.s[0].r[MHP],900,.01);ck("  the other side keeps the round's",f.s[1].r[MHP],500,.01);
+  Board k=C(parseBuild("6 medium-bag@0,0,0 ethereal-cloak@0,0,0"));double b0=0;for(int i=0;i<50;i++){f.go(C(parseBuild("6 medium-bag@0,0,0 dagger@0,0,0")),k,1e5,i+1);b0+=f.st[1].blocked;}ck("Ethereal Cloak's invulnerability counts as blocked damage",b0>0,1,0);}
+ // --- from the two real fights: mana is a buff, insanity is a debuff like the others
+ {int spd=id("medium-bag");(void)spd;auto src=[&](int op,int res,float v,const char*k){Item x=blank();x.cd=1;x.k=k;Trig t{};t.t=1;t.p[0]=1;t.a={A(op,res,v)};x.tr={t};int i=add(x);mkShapes();Build b;b.hero=6;b.bags={{id("medium-bag"),0,0,0}};b.v={{i,0,0,0}};return C(b);};
+  Board bf=src(2,BUFF,7,"bf"),db=src(3,DEBUFF,7,"db"),cl=src(6,DEBUFF,40,"cl"),in=src(3,INSAN,5,"in");double m=0,o=0,n=0,l=0;
+  for(int i=0;i<60;i++){f.go(bf,E,1e6,i+1);m+=f.s[0].gained[MANA];o+=f.s[0].gained[HASTE];}ck("random buffs include mana, as often as haste",m/o,1,.05);
+  m=o=0;for(int i=0;i<60;i++){f.go(db,E,1e6,i+1);m+=f.s[0].infl[INSAN];o+=f.s[0].infl[CURSE];}ck("random debuffs include insanity, as often as curse",m/o,1,.05);
+  for(int i=0;i<20;i++){f.go(in,cl,1e6,i+1);n+=f.s[1].r[INSAN];f.go(in,E,1e6,i+1);l+=f.s[1].r[INSAN];}ck("cleansing removes insanity",n<.1*l,1,0);}
+ // --- rarer cards usually have a lower level: level:8/3 = level 8, but 3 for Legendary and above
+ {Build b=parseBuild("6 armor-pack@0,0,0 armor-pack@0,2,0 dagger@0,0,0 cleansing-crown@0,2,0 level:8/3");ck("level:8/3 puts a Rare at 8",IT[b.v[0].it].k=="dagger#8",1,0);ck("  and a Mythic at 3",IT[b.v[1].it].k=="cleansing-crown#3",1,0);ck("  whatever the order in the text",IT[parseBuild("6 armor-pack@0,0,0 level:8/3 cleansing-crown@0,0,0").v[0].it].k=="cleansing-crown#3",1,0);ck("  and survives a round trip",ser(b).find("level:8/3")!=string::npos,1,0);ck("  bags use the first number",C(b).dArmor,28,.01);}
+ {auto gate=[&](const char*l){Build b=parseBuild(string("6 medium-bag@0,0,0 cleansing-crown@0,0,0 level:")+l);float g=0;for(auto&t:IT[b.v[0].it].tr)for(auto&x:t.a)if(x.op==0)g=x.lo;return g;};
+  ck("level 2 Cleansing Crown: about 10% chance of its bonus",gate("2"),12,4);ck("  level 8: about 40%",gate("8"),42,4);ck("  level 15: about 75%",gate("15"),76,4);
+  size_t n0=IT.size();int un=0,seen=0;vector<string>K;for(size_t i=0;i<n0;i++)if(IT[i].k.size()>4&&IT[i].k.substr(IT[i].k.size()-4)=="#mid")K.push_back(IT[i].k.substr(0,IT[i].k.size()-4));for(auto&k:K){seen++;un+=!alignLevels(IT[idOf(k+"#mid")],IT[idOf(k+"#max")]);}ck("every item's level steps line up",un,0,0);ck("  all items looked at",seen>500,1,0);}
  printf("%d checks, %d FAILED\n",cnt,bad);return bad>0;}

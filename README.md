@@ -17,15 +17,15 @@ Four modules, one C++ engine, each with its own tests.
 
 After changing the engine or the item data, run `make web` and reload. It compiles the engine to WebAssembly (needs `pip install ziglang`) and rebuilds everything in `page/` that is generated: `engine.js`, `data.json`, `items1.txt`, `items2.txt`.
 
-Boards are text: `<hero id> item@row,col,degrees ...`, rotation clockwise. Optional extras: `skewer+coconut+spice@...` lists what an item absorbed, `level:mid` or `level:max` sets the board's item level, and `boon:folded-steel=246` adds a boon with the number shown on it. Hero ids: 1 Nymphedora, 2 Chana, 3 Mycella, 4 Pepper, 5 Ronan, 6 Morrow, 7 Sage, 8 Harkon.
+Boards are text: `<hero id> item@row,col,degrees ...`, rotation clockwise. Optional extras: `skewer+coconut+spice@...` lists what an item absorbed, `level:8` sets the board's item level (1 to 20, `mid`, `max`), `level:8/3` gives Legendary and rarer cards their own, `hero-level:13` adds the hero's level bonuses, `health:1534` overrides the round's health, and `boon:folded-steel=246` adds a boon with the number shown on it. Hero ids: 1 Nymphedora, 2 Chana, 3 Mycella, 4 Pepper, 5 Ronan, 6 Morrow, 7 Sage, 8 Harkon.
 
 ## Real fights
 
 `data/fights.txt` holds fights read from in-game screenshots, and `tests/test_fight.cpp` compares the simulator with the statistics the game showed. To add one: both boards, the stats page of both players, item levels and the round.
 
-Only one fight is in there so far, and fatigue was sized on it, so this is a regression test and not independent proof. Item levels, the round and one hidden item are guesses.
+Two fights are in there: Crow against OldenGloss96 (Pepper) and against G.A.D (Nymphedora). 55 of 64 checks pass; the other 9 are printed as `GAP` and listed in the test. Fatigue was sized on the first fight, and the level of Legendary and rarer cards was fitted to both, so a match on those proves less.
 
-`make exam` compares the placement search with ten human layouts. It currently exits with an error at 9 of 10: the human Pepper layout scores 91.9% and the search 89.2%.
+`make exam` compares the placement search with ten human layouts. It currently matches or beats all ten (within its margin).
 
 Plans in `data/plans_*.txt` were searched under the older battle rules and small budgets, then re-scored with `make rescore`. They were not searched again.
 
