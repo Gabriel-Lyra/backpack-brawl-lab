@@ -27,7 +27,11 @@ Three fights are in there: Crow (Morrow) against OldenGloss96 (Pepper), G.A.D (N
 
 `make exam` compares the placement search with ten human layouts. It currently matches or beats all ten (within its margin).
 
-Plans in `data/plans_*.txt` were searched under the older battle rules and small budgets, then re-scored with `make rescore`. They were not searched again.
+Plans in `data/plans_*.txt` are the winners of a final (`tools/final.cpp`) between the first search, a new search under the current rules (`make fields plans`), and real players' boards, scored on fresh opponents.
+
+Shop rules added from play and the wiki: 15% of items are on sale at half price, which is what they sell for; the plan player parks leftover gold in them; items that pay gold are bought early; Sticky Fingers (`Run::sticky`) is available but off by default and adds roughly 12 to 17 gold of board by round 11. Not modelled: what treasure is worth, presents, and other shop boons.
+
+The game's "Items value" is every item and bag at full price, plus what items absorbed, plus 5 per boon.
 
 ## Assumptions (not published anywhere I found)
 - Fatigue: 2 damage at 30s, growing 27% a tick, fits three real fights up to 36.7s. Growth after that, and the share of max health it uses for very large health pools, are guesses (`Par.fatG`, `Par.fatPct`).

@@ -3,8 +3,9 @@
 #include "eval.hpp"
 #include "econ.hpp"
 struct Budget{int round,gold;float luck;};
-// luck caps are read off real boards (tools/calibrate); gold leaves ~2 a round for rerolls
-inline Budget budgetFor(const Econ&E,int round){Budget b;b.round=round;b.gold=E.goldBy(round)-2*round;b.luck=round<=4?3.f:round<=9?6.f:9.f;return b;}
+// Luck caps are read off real boards (tools/calibrate). Gold too: the parts of two real round 11 boards cost 101 and 138 with 118 of
+// income so far, and four boards from round 21-22 cost 195 to 287 with about 280.
+inline Budget budgetFor(const Econ&E,int round){Budget b;b.round=round;b.gold=E.goldBy(round)-max(0,7*(round-11)/2);b.luck=round<=4?3.f:round<=9?6.f:9.f;return b;}
 struct Itemizer{const Econ&E;int hero;Budget B;vector<int>pool;vector<Placed>slots;vector<int>tw[3];int med,stam,arm,fan,cast,drift;
  Itemizer(const Econ&e,int h,Budget b):E(e),hero(h),B(b){med=idOf("medium-bag");stam=idOf("stamina-sack");arm=idOf("armor-pack");fan=idOf("fanny-pack");cast=idOf("cast-net");drift=idOf("drift-net");
   for(size_t i=0;i<E.leaf.size();i++){const Item&t=IT[i];if(t.bag||t.cells.empty())continue;if(t.pool&&t.pool!=h)continue;if(t.rar==5){if(b.round<9||t.pool!=h)continue;}else if(t.rar==6){if(b.round<5||!count(E.relic.begin(),E.relic.end(),(int)i))continue;}else if(t.rar==7)continue;Build x;x.hero=h;x.v={{(int)i,0,0,0}};if(E.cost(x)>b.gold||E.luck(x,b.round)>min(b.luck,1.6f*3))continue;pool.push_back(i);}
