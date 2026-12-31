@@ -48,7 +48,7 @@ struct RT{float prog,cdBase,dB,ccB,cdB,acB,asB,blB,stB;float disT;int uses;int h
 struct Sched{float t;int who,it;int kind;int a;float v;const Act*act;int left;};
 struct Counter{int i;const Trig*t;float acc,need;};
 struct Side{const Board*b;float r[NR];RT x[MAXI];float dr,cdr,invT,stunT,srec;float drT,drV;vector<Counter>cn;float gained[NR],infl[NR];vector<pair<short,short>>inv[MAXI];bool noDecay;float bleedP;float tBleed;float poiP,tPoi,dbAcc;bool regBusy;float dealt[MAXI];float fatEarly;float useOnce;int wq;float metab,trans;int any;}; // any: trigger kinds present on this side
-struct Stats{int hits,crits,miss,oos;float blocked,healed,strip,clean,stun;}; // healed: health really restored; strip: buffs taken from the other side; clean: own debuffs removed; stun: seconds inflicted
+struct Stats{int hits,crits,miss,oos;float blocked,pct,flat,inv,healed,strip,clean,stun;}; // healed: health really restored; strip: buffs taken from the other side; clean: own debuffs removed; stun: seconds inflicted
 struct Fight{
  Side s[2];Stats st[2];Rng g;float T;vector<Sched>q;int depth;float curBlock;int curAtk,curDef;bool over;
  inline float U(float a,float b){return a==b?a:a+(b-a)*g.u();}
@@ -82,7 +82,7 @@ struct Fight{
  float removeRand(int w,int lo,int hi,float n){Side&S=s[w];float tot=0;int k=(int)(n+g.u());if(k>=150){for(int r=lo;r<=hi;r++){tot+=S.r[r];S.r[r]=0;}return tot;}for(int z=0;z<k;z++){int c[8],m=0;for(int r=lo;r<=hi;r++)if(S.r[r]>=1)c[m++]=r;if(!m)break;lastR=c[g.i(m)];S.r[lastR]-=1;tot++;}return tot;}
  int lastR;
  void lose(int w,int res,float a){Side&S=s[w];if(res==BUFF){st[1-w].strip+=removeRand(w,MANA,THORN,a);return;}if(res==MHP){S.r[MHP]=max(1.f,S.r[MHP]-a);S.r[HP]=min(S.r[HP],S.r[MHP]);return;}float k=min(S.r[res],a);if(k<=0)return;S.r[res]-=k;if(res==ARMOR){bump(w,ARMOR,2,-1,k);bump(1-w,ARMOR,3,-1,k);}if(res==MANA)bump(w,MANA,2,-1,k);}
- float hurt(int w,float d,bool ign,int src,bool dot=false){Side&S=s[w];if(d<=0)return 0;d*=1+S.r[INSAN]/100;if(T<S.invT){st[w].blocked+=d;return 0;}float dr=S.dr+(T<S.drT?S.drV:0);if(dr>80)dr=80;if(!dot){st[w].blocked+=d*dr/100;d*=1-dr/100;}float full=d;if(!ign&&S.r[ARMOR]>0){float k=min(d,S.r[ARMOR]);S.r[ARMOR]-=k;d-=k;bump(w,ARMOR,2,-1,k);bump(1-w,ARMOR,3,src,k);}S.r[HP]-=d;if(src>=0)s[1-w].dealt[src]+=full;if(S.r[HP]<=0){over=true;}else{hpTrig(w);}return full;}
+ float hurt(int w,float d,bool ign,int src,bool dot=false){Side&S=s[w];if(d<=0)return 0;d*=1+S.r[INSAN]/100;if(T<S.invT){st[w].blocked+=d;st[w].inv+=d;return 0;}float dr=S.dr+(T<S.drT?S.drV:0);if(dr>80)dr=80;if(!dot){st[w].pct+=d*dr/100;st[w].blocked+=d*dr/100;d*=1-dr/100;}float full=d;if(!ign&&S.r[ARMOR]>0){float k=min(d,S.r[ARMOR]);S.r[ARMOR]-=k;d-=k;bump(w,ARMOR,2,-1,k);bump(1-w,ARMOR,3,src,k);}S.r[HP]-=d;if(src>=0)s[1-w].dealt[src]+=full;if(S.r[HP]<=0){over=true;}else{hpTrig(w);}return full;}
  void hpTrig(int w){Side&S=s[w];float f=100*S.r[HP]/S.r[MHP];if(S.b->hero==8&&f<20&&S.dbAcc==0){S.dbAcc=1;int n=0;for(int i=0;i<S.b->n;i++)n+=S.b->c[i].inside>0;S.invT=max(S.invT,T)+.3f*n;}if(!(S.any>>THPBELOW&1))return;for(int i=0;i<S.b->n;i++){if(!(IT[S.b->c[i].it].trm>>THPBELOW&1))continue;RT&x=S.x[i];int b=0;for(auto&t:IT[S.b->c[i].it].tr){if(t.t==THPBELOW){if(f<t.p[0]&&!(x.hpm>>b&1)){x.hpm|=1<<b;run(w,i,t.a);}b++;}}}}
  void consume(int w,int i){Side&S=s[w];RT&x=S.x[i];if(x.uses<=0||depth>5)return;x.uses--;x.disT=max(x.disT,T);x.cdSkip=T+0.4f;depth++;const Item&it=IT[S.b->c[i].it];for(auto&t:it.tr)if(t.t==TCONSUME||t.t==TOPPHEAL)run(w,i,t.a);for(auto&z:S.inv[i]){for(auto&t:IT[S.b->c[z.first].it].tr)if(t.t==TSTARCONS&&match((int)t.p[0],it.tm))run(w,z.first,t.a);}depth--;}
  void starMod(int w,int i,int stat,float v,int tgt,int mask,float dur){Side&S=s[w];auto ap=[&](int j){RT&x=S.x[j];float*f=stat==0?&x.dB:stat==1?&x.ccB:stat==2?&x.cdB:stat==3?&x.acB:stat==4?&x.asB:stat==6?&x.blB:&x.stB;*f+=v;if(dur>0)q.push_back({T+dur,w,j,2,stat,v,nullptr,0});};
@@ -95,7 +95,7 @@ struct Fight{
    case 2:gain(w,a.res,v,i,a.a);break;
    case 3:inflict(w,a.res,v,i,a.a);break;
    case 4:lose(1-w,a.res,v);break;
-   case 5:{if(a.res==HP){v+=S.x[i].stB;float d=hurt(1-w,v,false,i);heal(w,d,i);}else if(a.res==MHP){lose(1-w,MHP,v);gain(w,MHP,v,i);}else if(a.res==BUFF){int k=(int)(v+g.u());for(int q=0;q<k;q++)if(removeRand(1-w,MANA,THORN,1)>0){st[w].strip++;gain(w,lastR,1,i);}}else{float k=min(s[1-w].r[a.res],v);if(k>0){lose(1-w,a.res,k);gain(w,a.res,k,i);}}break;}
+   case 5:{if(a.res==HP){v+=S.x[i].stB;float d=hurt(1-w,v,false,i,true)/* like poison, stolen health is not reduced by a percentage: Platemail 486 blocked in a real fight */;heal(w,d,i);}else if(a.res==MHP){lose(1-w,MHP,v);gain(w,MHP,v,i);}else if(a.res==BUFF){int k=(int)(v+g.u());for(int q=0;q<k;q++)if(removeRand(1-w,MANA,THORN,1)>0){st[w].strip++;gain(w,lastR,1,i);}}else{float k=min(s[1-w].r[a.res],v);if(k>0){lose(1-w,a.res,k);gain(w,a.res,k,i);}}break;}
    case 6:if(a.res==DEBUFF)st[w].clean+=removeRand(w,POISON,INSAN,v);else S.r[a.res]=max(0.f,S.r[a.res]-v);break;
    case 7:if(a.res==DEBUFF){int k=(int)(v+g.u());for(int q=0;q<k&&q<30;q++)if(removeRand(w,POISON,INSAN,1)>0)inflict(w,lastR,1,i);}else{float k=min(S.r[a.res],v);S.r[a.res]-=k;inflict(w,a.res,k,i);}break;
    case 8:hurt(1-w,v,false,i);break;
@@ -172,7 +172,7 @@ struct Fight{
    // block
    float sv=curBlock;curBlock=0;int hb0=hitBy;hitBy=i;
    for(int j=0;j<O.b->n&&!over;j++)if(IT[O.b->c[j].it].trm&(1<<TWHENHIT|1<<TWHENCRIT|1<<TCONSUME))for(auto&t:IT[O.b->c[j].it].tr){if(t.t==TWHENHIT&&((int)t.p[0]&(kind|(1<<30))))run(1-w,j,t.a);else if(crit&&t.t==TWHENCRIT)run(1-w,j,t.a);else if(t.t==TCONSUME&&crit&&t.p[0]==7)consume(1-w,j);}
-   hitBy=hb0;st[1-w].blocked+=curBlock;d=max(0.f,d-curBlock);curBlock=sv;
+   hitBy=hb0;st[1-w].blocked+=curBlock;st[1-w].flat+=curBlock;d=max(0.f,d-curBlock);curBlock=sv;
    if((kind&3)&&(O.any>>28&1))for(int j=0;j<O.b->n&&!over;j++)kat(1-w,j);
    if(over){curBlock=sv;depth--;return true;}
    float dealt=hurt(1-w,d,false,i);

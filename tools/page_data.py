@@ -57,7 +57,7 @@ def fights():
             for x in l.split():
                 if '@' not in x: t+=' '+x; continue
                 a,p=x.split('@'); k,*ab=a.split('+'); t+=' '+'+'.join([N[re.sub(r'[^a-z0-9]','',k)]]+ab)+'@'+p+(',0' if p.count(',')==1 else '')
-            o.append(dict(g='Real fights from screenshots',n={'crow':'Fight 1: Crow, Morrow (lost)','olden':'Fight 1: OldenGloss96, Pepper (won)','crow2':'Fight 2: Crow, Morrow (lost)','gad':'Fight 2: G.A.D, Nymphedora (won)','crow4':'Fight 3: Crow, Morrow (lost, round 11)','maks':'Fight 3: maks1828, Nymphedora (won, round 11)','crow5':'Fight 4: Crow, Morrow (won with the oarfish)','john':'Fight 4: Big_John, Ronan (lost)'}[cur[0][1:]],t=t,rd=22))
+            o.append(dict(g='Real fights from screenshots',n={'crow':'Fight 1: Crow, Morrow (lost)','olden':'Fight 1: OldenGloss96, Pepper (won)','crow2':'Fight 2: Crow, Morrow (lost)','gad':'Fight 2: G.A.D, Nymphedora (won)','crow4':'Fight 3: Crow, Morrow (lost, round 11)','maks':'Fight 3: maks1828, Nymphedora (won, round 11)','crow5':'Fight 4: Crow, Morrow (won with the oarfish)','john':'Fight 4: Big_John, Ronan (lost)','crow6':'Fight 5: Crow, Morrow (lost)','rekatha':'Fight 5: rekatha, Mycella (won)'}[cur[0][1:]],t=t,rd=22))
     return o
 RF=fights(); B=RF[3:1:-1]; boards+=RF[:2]+RF[4:]+late
 boards+=[dict(g='Your boards',n=l.split('|')[0],t=l.strip().split('|')[1],rd=16) for l in open('data/yours.txt') if l.strip()]

@@ -49,7 +49,12 @@ The game's "Items value" is every item and bag at full price, plus what items ab
 - `src/profile.hpp` compares builds in general, not one fight at a time. Traits: what a build does, measured in fights. Edge: how much extra health the other side needs for a coin flip. Kinds: opponents grouped by measured traits; all kinds are fitted at once and pulled towards zero, so overlapping ones do not share credit. Probes: the same even fights again with one thing added.
 - `make pool` rebuilds `data/pool_9.txt` and `data/pool_15.txt` (all six heroes: real boards, evolved boards, best plans). `tools/validate_pool.cpp` learns the labels on half the pool and checks them on the other half: 82% point the right way at round 15, 84% at round 9.
 - In a run, a Spore takes one shop to become a mushroom, and items that absorb take one spare ingredient a shop. ASSUMED: what a part absorbed carries over when it is upgraded.
-- Mycella has no real fight to check against yet, and comes out strongest. Treat that with care.
+- Mycella's items were checked against one real fight (rekatha, `data/fights.txt`): 84 of 90 numbers were in range before any change.
+
+## Learnt from the fight against rekatha
+- Stolen health is not lowered by percentage damage reduction (Platemail blocked 486; the simulator now gives 485). Invulnerability does stop it.
+- The game's Health statistic counts healing plus maximum health gained.
+- Open: rekatha's armor (206, simulated 180) and regeneration run a little high; the level of the bags is not visible, and two of the boons were not identified.
 
 ## Assumptions (not published anywhere I found)
 - Fatigue: 2 damage at 30s, growing 27% a tick, fits three real fights up to 36.7s. Growth after that, and the share of max health it uses for very large health pools, are guesses (`Par.fatG`, `Par.fatPct`).
