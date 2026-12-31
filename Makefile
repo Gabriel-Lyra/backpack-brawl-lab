@@ -1,5 +1,5 @@
 CXX=g++ -std=c++17 -O3 -march=native -ffast-math -pthread
-T=engine fight place items run league fill read coach
+T=engine fight place items run league fill read coach profile
 PORT?=8123
 data:
 	python3 tools/export.py; python3 tools/export.py mid; python3 tools/export.py max; python3 tools/econ.py
@@ -10,7 +10,10 @@ exam:
 fields:
 	$(CXX) tools/evolve.cpp -o /tmp/bb_evolve && /tmp/bb_evolve 4 3 6 2500 && /tmp/bb_evolve 9 4 6 3000 && /tmp/bb_evolve 15 4 6 3500
 plans:
-	$(CXX) tools/plans.cpp -o /tmp/bb_plans && for h in 6 2 1; do /tmp/bb_plans $$h 18 6000 240; done
+	$(CXX) tools/plans.cpp -o /tmp/bb_plans && for h in 6 2 1 3 4 5; do /tmp/bb_plans $$h 18 6000 240; done
+pool:
+	$(CXX) tools/foes.cpp -o /tmp/bb_foes && /tmp/bb_foes
+	$(CXX) tools/pool.cpp -o /tmp/bb_pool && /tmp/bb_pool 9 && /tmp/bb_pool 15
 fill:
 	$(CXX) tools/fill.cpp -o /tmp/bb_fill && /tmp/bb_fill $(or $(F),examples/storage.txt) $(or $(S),300) $(or $(HP),983)
 rescore:
@@ -21,4 +24,4 @@ web:
 serve:
 	@echo "Sandbox: http://localhost:$(PORT)  (Ctrl+C to stop)"
 	@python3 -m http.server $(PORT) --bind 127.0.0.1 -d page
-.PHONY: fill data test exam fields plans rescore web serve
+.PHONY: pool fill data test exam fields plans rescore web serve

@@ -1,18 +1,18 @@
-1 ranger-s-satchel@2,2,90 medium-bag@2,5,0 medium-bag@2,0,0 silverbark-bow@2,3,270 iron-sword@2,0,90 ratomelon@3,3,0 wilderness-potion@3,5,90 carrot@3,1,270
-1 ranger-s-satchel@2,2,90 medium-bag@2,5,0 medium-bag@2,0,0 silverbark-bow@3,0,90 mallet@2,2,90 reinforced-shield@2,4,90 dragonleaf@2,0,270
-1 ranger-s-satchel@2,2,90 medium-bag@2,5,0 medium-bag@2,0,0 silverbark-bow@2,1,270 iron-sword@3,0,90 wilderness-potion@3,3,90 hooded-cowl@2,5,0 water-potion@2,0,270
-2 wizard-s-pouch@2,2,90 medium-bag@2,5,0 medium-bag@2,0,0 stamina-sack@1,2,0 cinderstaff@1,2,270 hooded-cowl@2,4,180 starbloom@2,1,90 mana-crystal@3,2,90 starbloom@2,3,180 searing-wand@2,6,0
-2 wizard-s-pouch@2,2,90 medium-bag@2,5,0 medium-bag@2,0,0 mana-shield@2,0,90 cinderstaff@3,4,90 hooded-cowl@2,2,180 wicked-stick@2,4,90 water-potion@2,6,90
-2 wizard-s-pouch@2,2,90 medium-bag@2,5,0 medium-bag@2,0,0 cinderstaff@2,0,90 hooded-cowl@2,4,180 hungry-wand@2,6,180 starbloom@2,3,180 mana-crystal@3,2,180 starbloom@3,0,90
-3 sporeweaver-s-sac@2,2,90 medium-bag@2,5,0 stamina-sack@1,2,0 medium-bag@2,0,0 armed-walkermelon@1,3,270 rod-of-reclamation@3,0,270 hooded-cowl@2,5,180 broom@2,0,90 spore@1,2,90
-3 sporeweaver-s-sac@2,2,90 medium-bag@2,5,0 medium-bag@2,0,0 stamina-sack@1,2,0 staff-of-infestation@3,3,90 walkermelon@1,3,180 hooded-cowl@2,1,180 fleshcap@2,0,0 nightshade@2,5,90 spore@1,2,270
-3 sporeweaver-s-sac@2,2,90 medium-bag@2,5,0 medium-bag@2,0,0 stamina-sack@1,2,0 staff-of-infestation@3,3,270 walkermelon@1,3,0 hooded-cowl@2,1,0 fleshcap@2,0,0 mindcap@2,5,270
-4 cutting-board-bag@2,2,90 medium-bag@2,5,0 medium-bag@2,0,0 willow-wand@2,0,0 carrot@2,4,270 chef-s-knife@2,3,270 campfire-skillet@2,4,270 wizard-robe@2,1,0
-4 cutting-board-bag@2,2,90 medium-bag@2,5,0 medium-bag@2,0,0 wizard-robe@2,1,0 campfire-skillet@2,3,90 willow-wand@2,0,0 potato@3,6,270 loaf-of-bread@3,4,180
-4 cutting-board-bag@2,2,90 medium-bag@2,5,0 medium-bag@2,0,0 campfire-skillet@2,0,270 willow-wand@2,5,0 carrot@2,0,90 wizard-robe@2,3,0 chef-s-knife@2,6,90
-5 warrior-backpack@2,2,90 medium-bag@2,5,0 stamina-sack@1,2,0 medium-bag@2,0,0 thornwall@2,5,270 twinmaw@3,0,270 hooded-cowl@1,2,0 broom@1,4,180 iron-bar@2,0,0
-5 warrior-backpack@2,2,90 medium-bag@2,5,0 medium-bag@2,0,0 knight-s-razor@2,4,270 twinmaw@3,3,90 chainmail@2,0,270
-5 warrior-backpack@2,2,90 medium-bag@2,5,0 medium-bag@2,0,0 twinmaw@3,0,270 mallet@2,1,270 chainmail@2,4,270
-6 briny-fish-basket@2,5,0 medium-bag@4,5,0 cast-net@0,5,0 stamina-sack@2,2,0 cast-iron-anchor@1,3,270 sturdy-fly-gaff@0,6,0 carrot@5,5,90 water-potion@2,2,270 guppy@0,5,180 ratomelon@4,5,0
-6 briny-fish-basket@2,5,0 medium-bag@4,5,0 cast-net@0,5,0 stamina-sack@2,2,0 cast-iron-anchor@1,3,270 sturdy-fly-gaff@0,6,180 hooded-cowl@4,5,270 water-potion@2,2,180 guppy@0,5,270
-6 briny-fish-basket@2,5,0 medium-bag@4,5,0 cast-net@0,5,0 stamina-sack@2,2,0 spiked-sickle@0,5,0 cast-iron-anchor@1,4,270 hooded-cowl@4,5,270 ratomelon@2,2,0
+1 ranger-s-satchel@2,2,90 medium-bag@2,5,0 medium-bag@2,0,0 elven-blade@2,2,180 silverbark-bow@2,3,270 wilderness-potion@3,3,90 hooded-cowl@2,0,0 traveler-s-hat@3,5,0
+1 ranger-s-satchel@2,2,90 medium-bag@2,5,0 medium-bag@2,0,0 silverbark-bow@3,3,90 elven-blade@2,2,0 dragonleaf@2,3,90 leather-armor@2,0,180
+1 ranger-s-satchel@2,2,90 medium-bag@2,5,0 stamina-sack@1,2,0 medium-bag@2,0,0 silverbark-bow@3,2,270 elven-blade@1,3,180 hooded-cowl@2,0,180 dragonleaf@1,4,0 dragonleaf@1,2,0
+2 wizard-s-pouch@2,2,90 medium-bag@2,5,0 stamina-sack@1,2,0 medium-bag@2,0,0 broom@1,2,90 cinderstaff@3,4,270 hooded-cowl@2,2,0 mana-shield@2,0,180 starbloom@2,4,90
+2 wizard-s-pouch@2,2,90 medium-bag@2,5,0 medium-bag@2,0,0 stamina-sack@1,2,0 cinderstaff@3,2,270 broom@2,0,90 mana-shield@2,5,0 starbloom@3,0,270 hooded-cowl@1,3,0
+2 wizard-s-pouch@2,2,90 medium-bag@2,5,0 medium-bag@2,0,0 frozen-stick@2,6,180 cinderstaff@2,1,90 mana-crystal@3,3,90 belt-of-firethrowing@3,1,180 health-potion@2,0,0 hooded-cowl@2,4,0
+3 sporeweaver-s-sac@2,2,90 medium-bag@2,5,0 medium-bag@2,0,0 stamina-sack@1,2,0 armed-walkermelon@2,4,180 rod-of-reclamation@1,3,180 hooded-cowl@2,1,0 fleshcap@2,0,0 spore@1,4,270
+3 sporeweaver-s-sac@2,2,90 medium-bag@2,5,0 medium-bag@2,0,0 armed-walkermelon@2,2,0 walkermelon@2,0,180 willow-wand@2,5,0 mallet@2,6,0
+3 sporeweaver-s-sac@2,2,90 medium-bag@2,5,0 medium-bag@2,0,0 armed-walkermelon@2,4,0 walkermelon@2,2,90 spiked-shield@2,0,90
+4 cutting-board-bag@2,2,90 medium-bag@2,5,0 medium-bag@2,0,0 campfire-skillet@2,1,270 willow-wand@2,6,180 wizard-robe@2,4,0 carrot@2,1,270 chef-s-knife@2,0,270
+4 cutting-board-bag@2,2,90 medium-bag@2,5,0 medium-bag@2,0,0 willow-wand@2,6,180 campfire-skillet@2,1,270 wizard-robe@2,4,180 paring-knife@2,0,270 loaf-of-bread@2,1,180
+4 cutting-board-bag@2,2,90 medium-bag@2,5,0 medium-bag@2,0,0 campfire-skillet@2,3,90 potato@3,4,270 wizard-robe@2,1,180 spiked-sickle@2,5,180 carrot@2,0,180
+5 warrior-backpack@2,2,90 medium-bag@2,5,0 medium-bag@2,0,0 twinmaw@2,0,270 knight-s-razor@3,2,90 chainmail@2,4,90
+5 warrior-backpack@2,2,90 medium-bag@2,5,0 medium-bag@2,0,0 knight-s-razor@2,3,270 twinmaw@3,3,90 chainmail@2,0,270
+5 warrior-backpack@2,2,90 medium-bag@2,5,0 stamina-sack@1,2,0 medium-bag@2,0,0 twinmaw@3,3,270 hooded-cowl@1,3,0 thornwall@2,0,90 broom@1,2,180 carrot@2,5,90
+6 briny-fish-basket@2,5,0 medium-bag@4,5,0 cast-net@0,5,0 stamina-sack@2,2,0 sturdy-fly-gaff@1,6,0 cast-iron-anchor@1,3,270 predator-teeth@0,5,90 guppy@4,5,0 ratomelon@5,5,180
+6 briny-fish-basket@2,5,0 medium-bag@4,5,0 cast-net@0,5,0 stamina-sack@2,2,0 cast-iron-anchor@1,3,270 sturdy-fly-gaff@2,6,0 mystic-rat@4,5,270 traveler-s-hat@0,6,90 guppy@0,5,270 guppy@2,2,90
+6 briny-fish-basket@2,5,0 medium-bag@4,5,0 cast-net@0,5,0 stamina-sack@2,2,0 cast-iron-anchor@1,4,270 spiked-sickle@4,5,180 carrot@3,5,0 guppy@1,5,0 ratomelon@0,5,0 coldfin-cod@2,2,0

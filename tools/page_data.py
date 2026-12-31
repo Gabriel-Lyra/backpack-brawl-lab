@@ -26,7 +26,7 @@ def real():
             o.append(dict(g='Real player boards',n=nice[cur[0][1:]],t=t,rd=15))
     return o
 boards=[];plans=[]
-for h in(6,2,1):
+for h in(6,2,1,3,4,5):
     f=f'data/plans_{h}.txt'
     if not os.path.exists(f): continue
     P=[l.rstrip('\n').split('|') for l in open(f)]
@@ -62,9 +62,21 @@ def fights():
 RF=fights(); B=RF[3:1:-1]; boards+=RF[:2]+RF[4:]+late
 boards+=[dict(g='Your boards',n=l.split('|')[0],t=l.strip().split('|')[1],rd=16) for l in open('data/yours.txt') if l.strip()]
 rest=[b for b in boards+real()+foes if b not in B]
+def pools():
+    """Strengths and weak spots: the text the browser build reads, plus the ready-made profiles. Names come from src/profile.hpp."""
+    src=open('src/profile.hpp').read(); names=lambda b:re.findall(r'"([^"]*)"',b)
+    trn=names(src[src.index('TRN[NTR]={'):].split('};')[0]); kd=names(src[src.index('KINDS={'):].split('};')[0])[1::2]
+    pn=dict(re.findall(r'\{"([\w-]+)","([^"]+)",(?:true|false),\d+\}',src)); o={}
+    for r in(9,15):
+        f=f'data/pool_{r}.txt'
+        if not os.path.exists(f): continue
+        t=open(f).read(); L=t.split('\n'); n=int(L[0].split()[2]); pr=[]
+        for l in L[2:2+n]: k,amt,m,sd=l.split(); pr.append([pn[k],int(k.startswith('g-')),float(m),float(sd)])
+        o[str(r)]=dict(text=t,list=json.load(open(f'data/pool_{r}.json')),probes=pr,kinds=kd,trn=trn)
+    return o
 trust=json.load(open('data/trust.json')) if os.path.exists('data/trust.json') else []
 os.makedirs('page',exist_ok=True)
-json.dump(dict(items=items,boards=B+rest,plans=plans,trust=trust,foes=open('data/foes.txt').read()),open('page/data.json','w'),ensure_ascii=False,separators=(',',':'))
+json.dump(dict(items=items,boards=B+rest,plans=plans,trust=trust,foes=open('data/foes.txt').read(),pools=pools()),open('page/data.json','w'),ensure_ascii=False,separators=(',',':'))
 for a,b in(('data/items.txt','page/items1.txt'),('data/items_mid.txt','page/itemsm.txt'),('data/items_max.txt','page/items2.txt')): open(b,'w').write(re.sub(r'\b(\d+)\.0\b',r'\1',open(a).read()))
 open('page/engine.js','w').write('self.BB_WASM="'+base64.b64encode(open('data/bb.wasm','rb').read()).decode()+'";\n')
 print(len(items),'items',len(B+rest),'boards',[ (f,os.path.getsize('page/'+f)//1024) for f in os.listdir('page')])

@@ -22,4 +22,16 @@ int main(){loadItems("data/items.txt");mkShapes();Econ E;E.load("data/econ.txt")
  {Run r(E,1,g);r.want.clear();r.craft();ck("nothing is crafted that the plan doesn't want",count(r.own.begin(),r.own.end(),idOf("ranger-s-satchel")),1,0);}
  {double L=0;for(int i=0;i<3000;i++){Run r(E,2,g);map<int,int>w;w[idOf("cinderstaff")]=1;r.want=w;for(int k=1;k<=4;k++){r.shopPhase();r.endRound();}L+=count(r.own.begin(),r.own.end(),idOf("cinderstaff"))>0;}printf("  (plan bot finds a Cinderstaff by round 4 in %.0f%% of runs)\n",100*L/3000);ck("a plan bot completes an easy craft most runs",L/3000>.5,1,0);}
  {Run r(E,2,g);int spent=0;for(int k=1;k<=15;k++){r.shopPhase();r.endRound();if(r.gold<0)spent=-1;}ck("gold never goes negative",spent,0,0);}
+ // --- the new heroes' free items at the start of every shop
+ {auto first=[&](int h,vector<const char*>add,vector<const char*>want){Run r(E,h,g);for(auto*k:add)r.own.push_back(idOf(k));for(auto*k:want)r.want[idOf(k)]++;map<int,int>b;for(int i:r.own)b[i]++;r.round=2;r.income();map<string,int>o;for(int i:r.own)o[IT[i].k]++;for(auto&z:b)o[IT[z.first].k]-=z.second;return o;};
+  ck("Warrior Backpack brings Ronan a Cactus",first(5,{},{})["cactus"],1,0);ck("Sporeweaver's Sac brings Mycella a Spore",first(3,{},{})["spore"],1,0);
+  {Run r(E,3,g);r.want[idOf("fleshcap")]=1;r.craft();ck("  a Spore bought or won this shop is still a Spore",r.has(idOf("fleshcap")),0,0);r.round=2;r.income();ck("  and is the mushroom her plan needs at the next shop",r.has(idOf("fleshcap")),1,0);ck("  while the new Spore waits its turn",r.has(idOf("spore")),1,0);}
+  // absorbing takes one ingredient a shop, out of the player's own spares
+  {int w=idOf("walkermelon"),ap=idOf("apple");Run r(E,3,g);r.own={w,ap,ap,ap};r.want[w]=1;ck("a new Walkermelon has absorbed nothing",r.fills(w,0),0,0);r.round=2;r.income();ck("  one ingredient after one shop",r.fills(w,0),1,0);ck("  which is gone from the bags",r.has(ap),2,0);r.income();r.income();r.income();ck("  and it stops when full, at 2",r.fills(w,0),2,0);ck("  leaving the last Apple",r.has(ap),1,0);
+   int aw=idOf("armed-walkermelon");r.own={w,idOf("spoiled-sausage"),idOf("mindcap")};r.want.clear();r.want[aw]=1;r.craft();ck("  upgraded to Armed Walkermelon it keeps what it absorbed",r.has(aw)*10+r.fills(aw,0),12,0);r.want.clear();r.want[w]=1;
+   r.own={w};r.full.clear();r.income();ck("  with nothing to spare it stays empty",r.fills(w,0),0,0);}
+  ck("mushrooms sell for 1 gold",::sellFor(idOf("mindcap")),1,0);
+  {auto o=first(3,{"spore-print-scroll","apple"},{"rotten-apple"});ck("Spore Print Scroll turns an Apple into a Rotten Apple",o["rotten-apple"],1,0);ck("  and the Apple is gone",o["apple"],-1,0);}
+  {int n=0;for(int k=0;k<200;k++){auto o=first(4,{},{});for(auto&z:o)if(IT[idOf(z.first)].tm&TMING)n+=z.second;}ck("Cutting Board Bag brings Pepper one simple ingredient",n/200.,1,0);}
+  {auto o=first(4,{"grandpaw-s-cookbook"},{});int n=0;for(auto&z:o)if(IT[idOf(z.first)].tm&TMING)n+=z.second;ck("  Grandpaw's Cookbook brings two more",n,3,0);}}
  printf("%d checks, %d FAILED\n",cnt,bad);return bad>0;}

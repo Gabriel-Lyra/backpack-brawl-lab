@@ -1,6 +1,7 @@
 // Browser build of the same engine. Strings in, strings out.
 #include "coach.hpp"
 #include "read.hpp"
+#include "profile.hpp"
 vector<Item> IT;vector<array<Shape,4>>SH;Par PR;
 static string out;static Build B[2];static Board C[2];static Fight F;static bool okb[2];
 #define API(n) extern "C" __attribute__((export_name(#n)))
@@ -34,3 +35,11 @@ API(shake) const char*shake(const char*from,int seed,int times){Build c=parseBui
 API(score) float score(const char*t,int reps){return winRate(F,LB,parseBuild(t),reps,4242);}
 API(report) const char*report(const char*t,int reps){out=sumJson(measure(F,LB,parseBuild(t),reps));return out.c_str();}
 API(versus) float versus(const char*a,const char*b,int n){return duel(F,parseBuild(a),parseBuild(b),LB.hp,n);}
+
+// ---- strengths and weak spots. The page splits the work: edges in slices, then one summary, then probes in slices
+static Pool PO;
+API(pool) int pool(const char*t){istringstream q(t);return PO.load(q)?PO.m.size():0;}
+API(edges) const char*edges(const char*t,int from,int to,int reps){Board b;ostringstream o;o.precision(4);if(compileBoard(parseBuild(t),b))for(int i=from;i<to&&i<(int)PO.m.size();i++)o<<(i>from?",":"")<<edge(F,b,PO.m[i].b,PO.hp,reps);out=o.str();return out.c_str();}
+static vector<float> nums(const char*s){vector<float>v;istringstream q(s);string t;while(getline(q,t,','))v.push_back(atof(t.c_str()));return v;}
+API(summary) const char*summary(const char*t,const char*e){Profile r;r.edges=nums(e);Board b;if(r.edges.size()!=PO.m.size()||!compileBoard(parseBuild(t),b)){out="{}";return out.c_str();}rate(PO,r);r.t=traitsOf(F,b,PO.foes(),r.edges,PO.hp,3);r.kinds=PO.kindsOf(r.t);ostringstream o;o.precision(4);o<<"{\"r\":"<<r.rating<<",\"p\":"<<r.pctStrong<<",\"n\":"<<PO.m.size()<<",\"k\":"<<r.kinds<<",\"vs\":[";for(size_t k=0;k<r.kindsVs.size();k++){auto&q=r.kindsVs[k];o<<(k?",":"")<<"["<<q.kind<<","<<q.v<<","<<q.se<<","<<q.n<<"]";}o<<"],\"tr\":[";for(int k=0;k<NTR;k++)o<<(k?",":"")<<r.t.v[k];o<<"],\"pct\":[";for(int k=0;k<NTR;k++)o<<(k?",":"")<<PO.pct(k,r.t.v[k]);o<<"],\"kinds\":[";for(size_t k=0;k<KINDS.size();k++)o<<(k?",":"")<<"\""<<KINDS[k].name<<"\"";o<<"],\"trn\":[";for(int k=0;k<NTR;k++)o<<(k?",":"")<<"\""<<TRN[k]<<"\"";o<<"],\"probes\":[";for(size_t k=0;k<PO.p.size();k++)o<<(k?",":"")<<"[\""<<PO.p[k].name<<"\","<<(PO.p[k].gift?1:0)<<","<<PO.p[k].mean<<","<<PO.p[k].sd<<"]";o<<"]}";out=o.str();return out.c_str();}
+API(probes) const char*probes(const char*t,const char*e,int from,int to,int reps){Board b;auto ed=nums(e);ostringstream o;o.precision(4);if(ed.size()==PO.m.size()&&compileBoard(parseBuild(t),b)){auto s=sample(PO,ed,16);vector<Board>Q;vector<float>z;for(int i:s){Q.push_back(PO.m[i].b);z.push_back(ed[i]);}for(int k=from;k<to&&k<(int)PO.p.size();k++)o<<(k>from?",":"")<<probe(F,b,Q,z,PO.p[k],PO.hp,reps);}out=o.str();return out.c_str();}

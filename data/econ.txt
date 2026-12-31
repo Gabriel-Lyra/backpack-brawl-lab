@@ -495,9 +495,9 @@ LEAF rotcap rotcap
 LEAF rotten-apple rotten-apple
 LEAF spore-print-scroll spore-print-scroll
 LEAF cultured-skull cultured-skull
-CRAFT walkermelon watermelon fleshcap mindcap fleshcap
+CRAFT walkermelon watermelon fleshcap
 LEAF walkermelon watermelon fleshcap mindcap fleshcap
-CRAFT fleshcap-cluster fleshcap rotten-apple mindcap
+CRAFT fleshcap-cluster fleshcap rotten-apple
 LEAF fleshcap-cluster fleshcap rotten-apple mindcap
 CRAFT rod-of-reclamation willow-wand rotcap
 LEAF rod-of-reclamation wooden-stick wooden-stick rotcap
@@ -510,9 +510,9 @@ CRAFT mushrat muck-rat mindcap
 LEAF mushrat brown-rat brown-rat mindcap
 CRAFT moldy-fungarium dusty-book spore-print-scroll
 LEAF moldy-fungarium dusty-book spore-print-scroll
-CRAFT armed-walkermelon walkermelon spoiled-sausage mindcap
+CRAFT armed-walkermelon walkermelon spoiled-sausage
 LEAF armed-walkermelon watermelon fleshcap spoiled-sausage mindcap fleshcap mindcap
-CRAFT fleshcap-colony fleshcap-cluster spoiled-sausage fleshcap
+CRAFT fleshcap-colony fleshcap-cluster spoiled-sausage
 LEAF fleshcap-colony fleshcap rotten-apple spoiled-sausage mindcap fleshcap
 CRAFT sporeweaver-s-hat hag-s-hat rotcap
 LEAF sporeweaver-s-hat traveler-s-hat succulent rotcap
@@ -520,7 +520,7 @@ CRAFT rotcap-cluster toadstool-targe spore-print-scroll
 LEAF rotcap-cluster wooden-buckler wooden-buckler rotcap spore-print-scroll
 CRAFT staff-of-infestation rod-of-reclamation fungus-sprite
 LEAF staff-of-infestation wooden-stick wooden-stick rotcap fungus-sprite
-CRAFT apple-fritter-critter fleshcap-cluster donut fleshcap
+CRAFT apple-fritter-critter fleshcap-cluster donut
 LEAF apple-fritter-critter fleshcap rotten-apple donut mindcap fleshcap
 CRAFT sporebat cave-bat spore-essence
 LEAF sporebat cave-bat spore-essence
@@ -528,11 +528,11 @@ CRAFT mindcap-colony mindcap-cluster spore-essence
 LEAF mindcap-colony mindcap cultured-skull spore-essence
 CRAFT hivemind-snapper green-snapper mindcap-cluster
 LEAF hivemind-snapper watermelon life-essence mindcap cultured-skull
-CRAFT inkblood-infestor staff-of-infestation fleshcap-colony mindcap
+CRAFT inkblood-infestor staff-of-infestation fleshcap-colony
 LEAF inkblood-infestor wooden-stick wooden-stick rotcap fungus-sprite fleshcap rotten-apple spoiled-sausage mindcap fleshcap mindcap
 CRAFT rotcap-colony rotcap-cluster sporeweaver-s-hat
 LEAF rotcap-colony wooden-buckler wooden-buckler rotcap spore-print-scroll traveler-s-hat succulent rotcap
-CRAFT sentient-walkermelon armed-walkermelon mindcap-colony rotcap
+CRAFT sentient-walkermelon armed-walkermelon mindcap-colony
 LEAF sentient-walkermelon watermelon fleshcap spoiled-sausage mindcap cultured-skull spore-essence mindcap fleshcap mindcap rotcap
 LEAF axolotl-familiar 
 LEAF fleshfeeder-slug 
@@ -614,7 +614,7 @@ CRAFT soup-ladle wooden-spoon wooden-club
 LEAF soup-ladle wooden-spoon wooden-club
 CRAFT grapeshot-slinger wooden-stick grapes
 LEAF grapeshot-slinger wooden-stick grapes
-CRAFT blind-bake-pie bag-of-flour butter butter spicy-sausage
+CRAFT blind-bake-pie bag-of-flour butter
 LEAF blind-bake-pie bag-of-flour butter butter tender-sausage torch
 CRAFT croquette potato butter
 LEAF croquette potato butter
@@ -645,11 +645,11 @@ CRAFT croissant-crossbow grapeshot-slinger croissant
 LEAF croissant-crossbow wooden-stick grapes bag-of-flour bag-of-flour water-potion butter
 CRAFT funky-fundue grilled-cheese succulent-cheese
 LEAF funky-fundue bag-of-flour bag-of-flour water-potion mild-cheese mild-cheese succulent
-CRAFT perpetual-stew mystery-stew butter spice butter butter spicy-sausage loaf-of-bread
+CRAFT perpetual-stew mystery-stew butter spice
 LEAF perpetual-stew cauldron brown-rat butter spice butter tender-sausage torch butter bag-of-flour bag-of-flour water-potion
-CRAFT charcuterie-shield cheese-board-buckler loaf-of-bread spicy-sausage butter spicy-sausage
+CRAFT charcuterie-shield cheese-board-buckler loaf-of-bread spicy-sausage
 LEAF charcuterie-shield wooden-buckler mild-cheese grapes bag-of-flour bag-of-flour water-potion tender-sausage torch butter tender-sausage torch
-CRAFT head-chef-s-skewer koneko-steel-knife campfire-skillet butter butter spicy-sausage
+CRAFT head-chef-s-skewer koneko-steel-knife campfire-skillet
 LEAF head-chef-s-skewer paring-knife paring-knife fisherman-s-hook whetstone wooden-spoon wooden-club iron-bar butter tender-sausage torch butter
 CRAFT full-plate-splatterguard line-cook-s-apron platemail
 LEAF full-plate-splatterguard chef-s-hat leather-armor leather-armor iron-bar skull-cap
@@ -907,3 +907,14 @@ ROUND 19 870 16 26 27 22 16 9
 ROUND 20 945 16 25 23 24 18 10
 ROUND 21 1020 16 25 23 24 18 10
 ROUND 22 1100 16 25 23 24 18 10
+ABSORB walkermelon mindcap fleshcap
+ABSORB fleshcap-cluster mindcap
+ABSORB armed-walkermelon mindcap fleshcap mindcap
+ABSORB fleshcap-colony mindcap fleshcap
+ABSORB apple-fritter-critter mindcap fleshcap
+ABSORB inkblood-infestor mindcap fleshcap mindcap
+ABSORB sentient-walkermelon mindcap fleshcap mindcap rotcap
+ABSORB blind-bake-pie butter spicy-sausage
+ABSORB perpetual-stew butter spicy-sausage butter loaf-of-bread
+ABSORB charcuterie-shield butter spicy-sausage
+ABSORB head-chef-s-skewer butter spicy-sausage butter
