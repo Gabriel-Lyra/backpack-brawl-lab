@@ -45,6 +45,12 @@ Shop rules added from play and the wiki: 15% of items are on sale at half price,
 
 The game's "Items value" is every item and bag at full price, plus what items absorbed, plus 5 per boon.
 
+## Strengths and weak spots
+- `src/profile.hpp` compares builds in general, not one fight at a time. Traits: what a build does, measured in fights. Edge: how much extra health the other side needs for a coin flip. Kinds: opponents grouped by measured traits; all kinds are fitted at once and pulled towards zero, so overlapping ones do not share credit. Probes: the same even fights again with one thing added.
+- `make pool` rebuilds `data/pool_9.txt` and `data/pool_15.txt` (all six heroes: real boards, evolved boards, best plans). `tools/validate_pool.cpp` learns the labels on half the pool and checks them on the other half: 82% point the right way at round 15, 84% at round 9.
+- In a run, a Spore takes one shop to become a mushroom, and items that absorb take one spare ingredient a shop. ASSUMED: what a part absorbed carries over when it is upgraded.
+- Mycella has no real fight to check against yet, and comes out strongest. Treat that with care.
+
 ## Assumptions (not published anywhere I found)
 - Fatigue: 2 damage at 30s, growing 27% a tick, fits three real fights up to 36.7s. Growth after that, and the share of max health it uses for very large health pools, are guesses (`Par.fatG`, `Par.fatPct`).
 - Luck/Blind curve: starts at 2% a stack and levels off at 50% (`luckK`, `luckCap`).

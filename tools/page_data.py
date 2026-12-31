@@ -62,6 +62,18 @@ def fights():
 RF=fights(); B=RF[3:1:-1]; boards+=RF[:2]+RF[4:]+late
 boards+=[dict(g='Your boards',n=l.split('|')[0],t=l.strip().split('|')[1],rd=16) for l in open('data/yours.txt') if l.strip()]
 rest=[b for b in boards+real()+foes if b not in B]
+def glance(M,pr,kd):
+    """What the builds of one hero have in common. Only what stands out from zero by two standard errors across her builds."""
+    import statistics as st
+    ix=[[j for j,p in enumerate(pr) if p[1]==g] for g in(0,1)]; b=[st.median(pr[j][2] for j in q) for q in ix]; o=[]
+    def cen(m): return {j:(m['pr'][j]-st.median(m['pr'][i] for i in ix[g])-pr[j][2]+b[g])/pr[j][3] for g in(0,1) for j in ix[g]}
+    def far(v,least): mu=st.mean(v); return abs(mu)>=least and abs(mu)>2*st.stdev(v)/len(v)**.5
+    for h in range(1,7):
+        X=[m for m in M if m['h']==h]
+        if len(X)<4: continue
+        k={}; [k.setdefault(int(a),[]).append(v) for m in X for a,v,_ in m['vs']]; V=sorted((st.mean(v),kd[a]) for a,v in k.items() if far(v,.1)); C=[cen(m) for m in X]; Z=sorted((st.mean(c[j] for c in C),j) for j in ix[0]+ix[1] if far([c[j] for c in C],.4))
+        o.append(dict(h=h,n=len(X),med=st.median(m['p'] for m in X),best=max(m['p'] for m in X),good=[a for v,a in V[::-1] if v>0][:3],bad=[a for v,a in V if v<0][:3],fear=[pr[j][0] for z,j in Z if z<0 and not pr[j][1]][:2],want=[pr[j][0] for z,j in Z[::-1] if z>0 and pr[j][1]][:2]))
+    return o
 def pools():
     """Strengths and weak spots: the text the browser build reads, plus the ready-made profiles. Names come from src/profile.hpp."""
     src=open('src/profile.hpp').read(); names=lambda b:re.findall(r'"([^"]*)"',b)
@@ -72,7 +84,7 @@ def pools():
         if not os.path.exists(f): continue
         t=open(f).read(); L=t.split('\n'); n=int(L[0].split()[2]); pr=[]
         for l in L[2:2+n]: k,amt,m,sd=l.split(); pr.append([pn[k],int(k.startswith('g-')),float(m),float(sd)])
-        o[str(r)]=dict(text=t,list=json.load(open(f'data/pool_{r}.json')),probes=pr,kinds=kd,trn=trn)
+        M=json.load(open(f'data/pool_{r}.json')); o[str(r)]=dict(text=t,list=M,probes=pr,kinds=kd,trn=trn,heroes=glance(M,pr,kd))
     return o
 trust=json.load(open('data/trust.json')) if os.path.exists('data/trust.json') else []
 os.makedirs('page',exist_ok=True)

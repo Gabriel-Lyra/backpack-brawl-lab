@@ -27,4 +27,5 @@ int main(){loadAllLevels("data/");mkShapes();useful(0,0);static Fight f;const fl
   auto vs=[&](const Board&b,int k){Profile r=profile(f,P,b,6,2,6);for(auto&m:r.kindsVs)if(m.kind==k)return m.v;return -9.f;};float a=vs(made({{5,14}}),6),b=vs(plain,6);ok(a>.15f&&b<a-.2f,"bleed ignores armor, so it is good against tanks for its strength, and hits are not: "+d(a)+" vs "+d(b));
   Profile s=profile(f,P,hit20,6,2,6),w=profile(f,P,made({{1,15}}),6,2,6);ok(s.rating>w.rating+1,"a stronger board rates higher: "+d(s.rating)+" vs "+d(w.rating));
   stringstream io(P.save());Pool Q;/* synthetic boards have no text, so only the head survives */ok(Q.load(io)&&Q.round==15&&fabsf(Q.p[3].amt-2)<.01f,"a pool survives saving");}
+ {vector<Probe>P=newProbes();for(auto&p:P)p.mean=p.gift?15:-15;vector<float>x;for(auto&p:P)x.push_back(p.gift?5:-4);x[2]=-9;auto c=centred(P,x);ok(fabsf(c[2]+5)<.01f&&fabsf(c[3])<.01f&&fabsf(c[15])<.01f,"a strong build that shrugs at everything still shows where it is weakest: "+d(c[2]));}
  printf("%d checks, %d FAILED\n",n,bad);return bad>0;}
