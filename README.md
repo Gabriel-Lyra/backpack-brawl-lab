@@ -75,6 +75,13 @@ Round 21, 24.1 s, Crow's Mycella lost (fight9). Item cards showed what Crow's it
 - The statistics page counts poison, burn and bleed as dealt, so insanity raises them (937 real, 952 simulated). The simulator's own count left insanity out; outcomes were never affected.
 - The Cape after 12 shops gave 888 health, exactly 4 x (30 + 12 x 16). Round 21 base health is 1530.
 
+## Learnt from the fight against Mozzi (Zahir)
+Round 22, 38.5 s, Crow's Mycella lost (fight10). Zahir's 49 items were added from the official item pages.
+- The clock of the day can move (`phT`): Instant Eternity, Aeonglass and Stolen Moment shorten dawn and day or stretch day, for both players. Effects that say "during day" or "during dusk and night" follow it (`op 65`).
+- Not visible: what the Hag's Cauldron and the Apophian Saif had absorbed. With Melanges he wins nearly always, with Silver Sand about 3 in 10, so the 61% is a guess, not a finding.
+- ASSUMED: Melange brings your own fatigue forward by 1 second in total, not at every activation. Bargains use the middle of their printed range.
+- The reader now also takes the match-history screen, where the two boards stand closer together.
+
 ## Assumptions (not published anywhere I found)
 - Fatigue: 2 damage at 30s, growing 27% a tick, fits three real fights up to 36.7s. Growth after that, and the share of max health it uses for very large health pools, are guesses (`Par.fatG`, `Par.fatPct`).
 - Luck/Blind curve: starts at 2% a stack and levels off at 50% (`luckK`, `luckCap`).

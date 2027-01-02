@@ -136,6 +136,8 @@ def line(l,item):
         return a
     l=re.sub(r'\s+',' ',l).strip().lstrip('* ').strip()
     l=l.replace(' of [Cooldown]',' [Cooldown]').replace('chance for that [Star]','chance [Star]').replace('chance for [Star]','chance [Star]').replace('chance for this','chance this').replace('chance for all','chance all').replace('hits steal','steal')
+    m=re.match(r'(?i)(shorten|extend) \[(Dawn|Day)\](?: (and \[Day\]))? by ([\d.]+) seconds?(?: (per .*))?$',l)   # the clock of the day
+    if m: return [act(66,0,m[4],None,scale(m[5]),2 if m[1].lower()=='extend' else 1 if m[3] else 3)]
     IGN=r'(?i)^(this counts as|\+\d+% faster for every|this is not affected|no longer|can only be thrown|.*can now be thrown|on shop entered|while equipped|weaken|remove -|items? in this bag|next activation|this is \d|when absorbed|no \[type|no fleshcap|this benefits|both players|suffer|shorten|call of|inflict call|opponent \[fatigue\]|\[star\] items are not|this becomes|\[bleed\] on your opponent|\[burn\] on you triggers|reduces? \[disable\]|increase \[?damage\]? blocking|increase block|on 3 shops|turn into|increase your max|heal another|weaken)'
     if re.match(IGN,l): return []
     pre=[]; 
@@ -333,6 +335,38 @@ TK={   # Tink
 'cleansomatic':'Every 4 seconds:\nCleanse 4 [Debuff]\nGain 1-3 [Mana]\nSPECIAL 62 HP 40\nUse 2 [Mana] to cleanse 4 [Debuff]',
 'mana-recycler':'On hit:\nCleanse 4 [Debuff]\nGain 6 [Mana]\nEvery 8 [Mana] used or lost:\nCleanse 6 [Debuff]\nGain 1 [Empower], 2 [Regeneration], 2 [Luck]',
 'deathdart-dispenser':'Start of [Dawn]:\nGain 40 [Armor]\nOn hit:\nInflict 1 [Burn], 1 [Slow], 1 [Poison]\nWhen hit ([Melee][Ranged][Pet]):\n35% chance to:\nUse 1 [Mana] to:\nInflict 1 [Burn], 1 [Slow], 1 [Poison] per [Star] Part'}
+DN='SPECIAL 65 HP 12 1\n'; DY='SPECIAL 65 HP 2 1\n'   # the next effect only at Dusk and Night / only by Day
+ZH={   # Zahir
+'sand-sprite':'On hit:\nInflict 1 [Blind]\nActivate absorbed items\nPer [Blind] on opponent:\nThis gains +1% faster attacks',
+'glass-sprite':'On hit:\nInflict 1 [Blind]\n'+DY+'Inflict 3 [Burn]\nActivate absorbed items\nPer [Blind] on opponent:\nThis gains +1% faster attacks',
+'engraved-was':'On hit:\nActivate absorbed items','runed-scimitar':'On hit:\nGain 2 [Haste]\nActivate absorbed items',
+'sand-golem':'Start of [Dawn]:\n[Star] [Type Mineral] gains +50% faster activations\nOn hit:\nInflict 3 [Blind]\nInflict 2 [Insanity]\nActivate absorbed items',
+'apophian-saif':'Start of [Dusk]:\nThis gains +50% faster attacks\nOn hit:\nGain 2 [Haste]\nInflict 2 [Poison]\n'+DN+'Inflict 3 [Slow]\nActivate absorbed items',
+'god-king-khopesh':'Start of [Day]:\nThis gains +50% [Crit Chance]\nStart of [Dusk]:\nThis gains -50% [Crit Chance]\nOn hit:\nGain 2 [Haste]\nGain 2 [Regeneration]\n'+DY+'Inflict 6 [Burn]\nActivate absorbed items',
+'swift-sunrise-spear':'Start of [Dawn]:\nShorten [Dawn] by 5 seconds\nExtend [Day] by 10 seconds\nStart of [Day]:\nThis gains +25% [Crit Chance]\nThis gains +50% faster attacks\nStart of [Dusk]:\nThis gains -25% [Crit Chance]\nSPECIAL 69 HP 50\nOn hit:\nInflict 3 [Burn]\n'+DY+'Inflict 3 [Burn]',
+'scorpion-king':'On hit:\nInflict 3 [Poison]\n'+DN+'Inflict 2 [Poison]\n'+DN+'Inflict 2 [Slow]\nOn critical hit:\nActivate [Poison]\nPer [Poison] on opponent:\nThis gains +1% [Crit Chance]',
+'twilight-scarab':'On this or [Star] [Pet] hit:\nGain 1 [Luck]\n'+DY+'Inflict 2 [Burn]\n'+DN+'Inflict 2 [Poison]\nOn this or [Star] [Pet] critical hit:\nThis and [Star] [Pet] gains +4% faster attacks',
+'moon-scarab':'On hit:\nSteal 2 [Buff]\n'+DN+'Inflict 4 [Poison]\n'+DN+'Inflict 4 [Slow]',
+'sun-scarab':'On hit:\nGain 2 [Regeneration]\nSteal 2 [Luck]\n'+DY+'Inflict 1 [Blind]\n'+DY+'Inflict 3 [Burn]',
+'emperor-cobra':'On hit:\nSteal 1 [Luck] and 1 [Regeneration]\nInflict 3 [Poison]\n'+DY+'Inflict 3 [Burn]\nWhen hit ([Melee][Ranged][Pet]):\n20% chance to trigger an extra attack',
+'shifting-visage':'Start of [Dawn]:\nGain 60 [Armor]\nReduce [Crit Damage] taken by 30%\nWhen hit ([Melee][Ranged][Pet]):\n50% chance to:\nSPECIAL 65 HP 2 1\nInflict 2 [Insanity]\nSPECIAL 65 HP 12 1\nInflict 2 [Slow]\nWhen critically hit ([Melee][Ranged][Pet]):\nInflict 2 [Curse]',
+'duneshaper-jazerant':'Start of [Dawn]:\nGain 130 [Armor]\nGain 10 [Resist]\nReduce [Damage] taken by 30%\nStart of [Dusk]:\nReduce [Damage] taken by 14%\nWhen time of day changes:\nGain 12 [Armor] per [Star] item\nSteal 2 [Buff] per [Star] item\nInflict 2 [Poison] per [Star] item\nInflict 2 [Slow] per [Star] item',
+'melange':'Start of [Dawn]:\nSPECIAL 68 HP 1\nEvery 3.2 seconds:\nGain 1 [Luck] or 1 [Haste] per [Star] [Type Food][Pet][Ranged]\nInflict 1 [Blind] or 1 [Insanity] per [Star] [Type Food][Melee][Type Armor]',
+'canopic-jar':'Every 4 seconds:\nActivate absorbed items\nHealth below 50%:\nSteal 15 [Max Health] per second for 20 seconds\nInflict 2 [Curse] per second for 20 seconds',
+'dustwind-turban':'Start of [Dawn]:\nGain 65 [Armor]\nEvery 3.8 seconds:\nSteal 4 [Buff]\nGain 10 [Armor]',
+'sandbinder-shackles':'On [Star] [Type Mineral] activation:\n45% chance to inflict 3 [Debuff]',
+'bargain-of-restless-vigor':'When hit ([Melee][Ranged]):\n40% chance to:\nSPECIAL 67 HP 1',
+'bargain-of-blinding-fortunes':'When hit ([Melee][Ranged][Pet]):\n30% chance to inflict 3 [Blind] for 3 seconds',
+'bargain-of-borrowed-time':'Start of [Day]:\n[Star] items gains +40% faster activations',
+'bargain-of-exhausting-strength':'Every 3.5 seconds:\nDrain 1.5 [Stamina]',
+'bargain-of-fleeting-shelter':'When time of day changes:\n[Star] [Melee][Ranged][Pet] gains +6 [Damage]',
+'bargain-of-hollow-retribution':'On [Star] [Melee][Ranged][Pet] hit:\n60% chance to steal 5 [Health]',
+'bargain-of-maddening-recovery':'','bargain-of-meager-sips':'',
+'bargain-of-searing-salves':'On [Star] [Melee][Ranged][Pet] hit:\nSPECIAL 65 HP 2 2\n60% chance to inflict 3 [Burn]',
+'bargain-of-shared-sorcery':'Every 4 seconds:\nGain 1 [Mana]\n60% chance to gain 10 [Resist]',
+'bargain-of-stumbling-speed':'After 4 seconds:\nInflict [Stun] for 2 seconds',
+'bargain-of-surfeited-feasts':'When time of day changes:\nSPECIAL 70 HP 0.2',
+'bargain-of-tainted-transfusion':'When hit ([Melee]):\n30% chance to gain 1 [Thorns]\nWhen hit ([Ranged]):\n30% chance to inflict 3 [Curse]'}
 KT='KATANA:\nSPECIAL 39 HP 1\nOn hit:\n'
 OV={
 'hand-crossbow':'On hit:\nSPECIAL 40 HP 3',
@@ -388,7 +422,7 @@ OV={
 'fermented-grape-juice':'Every 7 seconds:\nSPECIAL 31 HP 1\nWhen consumed:\nGain 2 [Buff] per second for 4 seconds\nCleanse 2 [Debuff] per second for 4 seconds\nReduce [Cooldown] by 1 second',
 'aged-grape-juice':'Every 6 seconds:\nSPECIAL 31 HP 1\nWhen consumed:\nGain 2 [Buff] per second for 5 seconds\nCleanse 2 [Debuff] per second for 5 seconds\nReduce [Cooldown] by 1 second',
 }
-OV.update(HK); OV.update(MK); OV.update(TK)
+OV.update(HK); OV.update(MK); OV.update(TK); OV.update(ZH)
 STAGE=1
 def compile_item(k,eff=None):
     d=D[k]; txt=eff if eff is not None else OV.get(k,d['eff'])

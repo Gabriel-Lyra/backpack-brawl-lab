@@ -136,6 +136,11 @@ int main(){
   ck("no activation, no loop",G((bags+"adamantite-bar@3,2,0 adamantite-bar@3,4,0").c_str(),ARMOR),0,0);}
  // --- cleansing takes a random stack: with 90 burn-like and 10 others, 9 in 10 cleanses hit the tall pile
  {Board e0=C(parseBuild("6 medium-bag@0,0,0"));f.go(e0,e0,1e6,5);f.over=false;double a=0,n=4000;for(int i=0;i<n;i++){f.s[0].r[SLOW]=90;f.s[0].r[POISON]=10;for(int r=POISON;r<=INSAN;r++)if(r!=SLOW&&r!=POISON)f.s[0].r[r]=0;f.removeRand(0,POISON,INSAN,1);a+=f.s[0].r[SLOW]<90;}ck("cleanse 1 debuff takes from the tall pile 90% of the time",a/n,.9,.02);}
+ // --- Zahir
+ {auto G=[&](const char*x){Board b=C(parseBuild(x)),e=C(parseBuild("6 medium-bag@0,0,0"));f.go(b,e,1e6,1);return array<float,3>{f.phT[1],f.phT[2],f.phT[3]};};const string m="11 medium-bag@0,0,0 medium-bag@0,2,0 medium-bag@2,0,0 medium-bag@2,2,0 ";
+  auto a=G((m+"instant-eternity@1,1,0 leather-cloak@0,2,0").c_str());Board b=C(parseBuild(m+"instant-eternity@1,1,0 leather-cloak@0,2,0"));int n=b.c[0].nl;ck("Instant Eternity: an armor on its star ends dawn 1.5 s sooner",a[0],10-1.5*n,.01);ck("  and day another 1.5 s",a[1],20-3*n,.01);ck("  night keeps its distance",a[2],30-3*n,.01);
+  a=G(m.c_str());ck("without it the clock is 10, 20, 30",a[0]+a[1]+a[2],60,0);
+  auto I=[&](const char*x,int res){Board q=C(parseBuild(x)),e=C(parseBuild("6 medium-bag@0,0,0"));double v=0;for(int i=0;i<200;i++){f.go(q,e,1e6,i+1);v+=f.s[0].infl[res]/f.st[0].hits;}return v/200;};ck("Moon Scarab poisons only at dusk and night",I((m+"moon-scarab@0,0,0").c_str(),POISON)<4&&I((m+"moon-scarab@0,0,0").c_str(),POISON)>2,1,0);}
  // --- Tink
  {auto G=[&](const char*x,int res,float hp,bool dealt=false,int n=400){Board b=C(parseBuild(x)),e=C(parseBuild("6 medium-bag@0,0,0"));double v=0;for(int i=0;i<n;i++){f.go(b,e,hp,i+1);v+=dealt?f.s[0].infl[res]:f.s[0].gained[res];}return v/n;};
   const string m="10 medium-bag@0,0,0 medium-bag@0,2,0 medium-bag@2,0,0 medium-bag@2,2,0 ";

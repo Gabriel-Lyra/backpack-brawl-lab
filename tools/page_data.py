@@ -5,7 +5,7 @@ have=set(); i=1
 for l in L[1:]:
     p=l.split(' ')
     if len(p)>=17 and p[0] in D: have.add(p[0])
-H=['Nymphedora','Chana','Mycella','Pepper','Ronan','Morrow','Sage','Harkon','Dorf','Tink'];R=['Common','Rare','Epic','Legendary','Mythic','Unique','Relic','Special']
+H=['Nymphedora','Chana','Mycella','Pepper','Ronan','Morrow','Sage','Harkon','Dorf','Tink','Zahir'];R=['Common','Rare','Epic','Legendary','Mythic','Unique','Relic','Special']
 items=[]
 for k in sorted(have,key=lambda k:D[k]['name']):
     d=D[k]; e=re.sub(r'\[(?:Type )?([A-Za-z ]+)\]',r'\1',d['eff']); s=', '.join(f'{a} {b}' for a,b in d['stats'].items() if a!='Uses')
@@ -57,7 +57,7 @@ def fights():
             for x in l.split():
                 if '@' not in x: t+=' '+x; continue
                 a,p=x.split('@'); k,*ab=a.split('+'); k,*gr=k.split('*'); t+=' '+'+'.join(['*'.join([N[re.sub(r'[^a-z0-9]','',k)]]+gr)]+ab)+'@'+p+(',0' if p.count(',')==1 else '')
-            o.append(dict(g='Real fights from screenshots',n={'crow':'Fight 1: Crow, Morrow (lost)','olden':'Fight 1: OldenGloss96, Pepper (won)','crow2':'Fight 2: Crow, Morrow (lost)','gad':'Fight 2: G.A.D, Nymphedora (won)','crow4':'Fight 3: Crow, Morrow (lost, round 11)','maks':'Fight 3: maks1828, Nymphedora (won, round 11)','crow5':'Fight 4: Crow, Morrow (won with the oarfish)','john':'Fight 4: Big_John, Ronan (lost)','crow6':'Fight 5: Crow, Morrow (lost)','rekatha':'Fight 5: rekatha, Mycella (won)','gaebel':'Fight 6: Gaebel, Dorf (won)','avras':'Fight 6: Avras Chismar, Chana (lost)','crow8':'Fight 7: Crow, Mycella (lost, round 20)','father':'Fight 7: I Am Your Father, Tink (won, round 20)','crow9':'Fight 8: Crow, Mycella (lost, round 21)','papujin':'Fight 8: Papujin, Mycella (won, round 21)'}[cur[0][1:]],t=t,rd=22))
+            o.append(dict(g='Real fights from screenshots',n={'crow':'Fight 1: Crow, Morrow (lost)','olden':'Fight 1: OldenGloss96, Pepper (won)','crow2':'Fight 2: Crow, Morrow (lost)','gad':'Fight 2: G.A.D, Nymphedora (won)','crow4':'Fight 3: Crow, Morrow (lost, round 11)','maks':'Fight 3: maks1828, Nymphedora (won, round 11)','crow5':'Fight 4: Crow, Morrow (won with the oarfish)','john':'Fight 4: Big_John, Ronan (lost)','crow6':'Fight 5: Crow, Morrow (lost)','rekatha':'Fight 5: rekatha, Mycella (won)','gaebel':'Fight 6: Gaebel, Dorf (won)','avras':'Fight 6: Avras Chismar, Chana (lost)','crow8':'Fight 7: Crow, Mycella (lost, round 20)','father':'Fight 7: I Am Your Father, Tink (won, round 20)','crow9':'Fight 8: Crow, Mycella (lost, round 21)','papujin':'Fight 8: Papujin, Mycella (won, round 21)','crow10':'Fight 9: Crow, Mycella (lost, round 22)','mozzi':'Fight 9: Mozzi, Zahir (won, round 22)'}[cur[0][1:]],t=t,rd=22))
     return o
 RF=fights(); B=RF[3:1:-1]; boards+=RF[:2]+RF[4:]+late
 boards+=[dict(g='Your boards',n=l.split('|')[0],t=l.strip().split('|')[1],rd=16) for l in open('data/yours.txt') if l.strip()]

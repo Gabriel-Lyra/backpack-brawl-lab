@@ -30954,5 +30954,2067 @@
 "Elemental Core"
 ],
 "src": ""
+},
+"glass-sphere": {
+"slug": "glass-sphere",
+"pool": "Zahir",
+"name": "Glass Sphere",
+"rar": "Common",
+"types": [
+"Accessory"
+],
+"tyraw": "Common · Accessory · Charm",
+"gold": 2,
+"stats": {},
+"eff": "Start of [Dawn]:\nGain 3 [Resist]",
+"lvl": "When time of day changes:\n5% → 100% chance to heal for 4 [Health]",
+"lvladd": "",
+"cells": [
+[
+1,
+1
+]
+],
+"stars": [],
+"other": [],
+"cap": "1×1",
+"tail": "Where to get it\nHob Gang heist reward\nThe Spicy Duneshaper Caper step 2 · Zahir\nBalance history\nv5.1.0 June 15, 2026 Absorb\nGain 1 → 2 [Resist]\nv5.0 June 1, 2026 Added with Zahir’s release.",
+"absorb": "Gain 2 [Resist]",
+"recipe": [],
+"src": "Hob Gang heist reward The Spicy Duneshaper Caper step 2 · Zahir"
+},
+"silver-sand": {
+"slug": "silver-sand",
+"pool": "Zahir",
+"name": "Silver Sand",
+"rar": "Common",
+"types": [
+"Mineral"
+],
+"tyraw": "Common · Mineral · Charm · Accessory",
+"gold": 2,
+"stats": {
+"Cooldown": "4.2s"
+},
+"eff": "Every 4.2 seconds:\nInflict 2 [Curse] for 4 seconds",
+"lvl": "Every 4.2 seconds:\n5% → 100% chance to inflict 1 [Curse]",
+"lvladd": "",
+"cells": [
+[
+1,
+1
+]
+],
+"stars": [],
+"other": [],
+"cap": "1×1",
+"tail": "Where to get it\nCreated by\nBargain of Meager Sips\nTaken from opponents by\nGrab Bag\nHob Gang heist reward\nThe Spicy Duneshaper Caper step 1 · Zahir\nThe Spicy Duneshaper Caper step 3 · Zahir\nBalance history\nv6.0.0 July 27, 2026 Every 4.2 seconds:\nInflict 3 → 2 [Curse] for 3 → 4 seconds\nv5.0 June 1, 2026 Added with Zahir’s release.",
+"absorb": "Inflict 1 [Curse]",
+"recipe": [],
+"src": "Created by Bargain of Meager Sips Taken from opponents by Grab Bag Hob Gang heist reward The Spicy Duneshaper Caper step 1 · Zahir The Spicy Duneshaper Caper step 3 · Zahir"
+},
+"bronze-beetle": {
+"slug": "bronze-beetle",
+"pool": "Zahir",
+"name": "Bronze Beetle",
+"rar": "Common",
+"types": [
+"Pet"
+],
+"tyraw": "Common · Pet · Charm",
+"gold": 3,
+"stats": {
+"Damage": "2–4",
+"Cooldown": "4s",
+"Accuracy": "75%"
+},
+"eff": "On hit:\nRemove 1 [Luck]",
+"lvl": "On hit:\n10% → 30% chance to gain 1 [Luck]",
+"lvladd": "+2 [Damage] · +15% [Crit Chance] · +15% [Crit Damage] · +10% [Accuracy]",
+"cells": [
+[
+1,
+1
+]
+],
+"stars": [],
+"other": [],
+"cap": "1×1",
+"tail": "Where to get it\nTaken from opponents by\nGrab Bag\nHob Gang heist reward\nThe Spicy Duneshaper Caper step 1 · Zahir\nBalance history\nv5.0.1 June 2, 2026 mentioned in patch notes\nAdded missing sprite for Wild Garden visitor Bronze Beetle Borer\nv5.0 June 1, 2026 Added with Zahir’s release.",
+"absorb": "Remove 1 [Luck]",
+"recipe": [],
+"src": "Taken from opponents by Grab Bag Hob Gang heist reward The Spicy Duneshaper Caper step 1 · Zahir"
+},
+"jambiya": {
+"slug": "jambiya",
+"pool": "Zahir",
+"name": "Jambiya",
+"rar": "Common",
+"types": [
+"Melee Weapon"
+],
+"tyraw": "Common · Melee Weapon",
+"gold": 3,
+"stats": {
+"Damage": "2–5",
+"Cooldown": "2.2s",
+"Accuracy": "75%",
+"Stamina cost": "1"
+},
+"eff": "On hit:\n50% chance to gain 1 [Haste]",
+"lvl": "On hit:\n10% → 30% chance to gain 1 [Haste]",
+"lvladd": "+2 [Damage] · +15% [Crit Chance] · +15% [Crit Damage] · +10% [Accuracy]",
+"cells": [
+[
+1,
+1
+],
+[
+2,
+1
+]
+],
+"stars": [],
+"other": [],
+"cap": "1×2",
+"tail": "Where to get it\nTaken from opponents by\nGrab Bag\nBalance history\nv5.0 June 1, 2026 Added with Zahir’s release.",
+"absorb": "",
+"recipe": [],
+"src": "Taken from opponents by Grab Bag"
+},
+"golden-gravel": {
+"slug": "golden-gravel",
+"pool": "Zahir",
+"name": "Golden Gravel",
+"rar": "Rare",
+"types": [
+"Mineral"
+],
+"tyraw": "Rare · Mineral · Charm · Accessory",
+"gold": 3,
+"stats": {
+"Cooldown": "4.1s"
+},
+"eff": "Every 4.1 seconds:\nInflict 2 [Blind] for 4 seconds",
+"lvl": "Every 4.1 seconds:\n5% → 100% chance to inflict 1 [Blind]",
+"lvladd": "",
+"cells": [
+[
+1,
+1
+]
+],
+"stars": [],
+"other": [],
+"cap": "1×1",
+"tail": "Where to get it\nDug up with\nGold Attuned Shovel\nHob Gang heist reward\nThe Spicy Duneshaper Caper step 2 · Zahir\nThe Spicy Duneshaper Caper step 3 · Zahir\nBalance history\nv6.0.0 July 27, 2026 Every 4.1 seconds:\nInflict 3 → 2 [Blind] for 3 → 4 seconds\nv5.1.0 June 15, 2026 Absorb\nInflict 1 → 1-2 [Blind]\nv5.0 June 1, 2026 Added with Zahir’s release.",
+"absorb": "Inflict 1-2 [Blind]",
+"recipe": [],
+"src": "Dug up with Gold Attuned Shovel Hob Gang heist reward The Spicy Duneshaper Caper step 2 · Zahir The Spicy Duneshaper Caper step 3 · Zahir"
+},
+"engraved-was": {
+"slug": "engraved-was",
+"pool": "Zahir",
+"name": "Engraved Was",
+"rar": "Rare",
+"types": [
+"Ranged Weapon"
+],
+"tyraw": "Rare · Ranged Weapon",
+"gold": 4,
+"stats": {
+"Damage": "5–9",
+"Cooldown": "2.9s",
+"Accuracy": "60%",
+"Stamina cost": "1.1"
+},
+"eff": "On hit:\nActivate absorbed items:\nNo [Type Charm] absorbed yet\nOn shop entered:\nAbsorb 1 [Star] [Type Charm] (0/1)",
+"lvl": "On hit:\n15% → 45% chance to activate absorbed items",
+"lvladd": "+2 [Damage] · +15% [Crit Chance] · +15% [Crit Damage] · +10% [Accuracy]",
+"cells": [
+[
+2,
+1
+],
+[
+3,
+1
+]
+],
+"stars": [
+[
+1,
+1
+]
+],
+"other": [],
+"cap": "1×2 · 1 star slot",
+"tail": "Balance history\nv6.2.0 August 28, 2026\nShortcut recipe: Wooden Stick + Bronze Beetle\nThis item is still available in the shop\n[Stamina]: 1.45 → 1.1\nv5.0 June 1, 2026 Added with Zahir’s release.\nWooden Stick Common · Ranged Weapon\n2[Gold] [Damage]Damage 1–3\n[Cooldown]Cooldown 2.3s\n[Accuracy]Accuracy 60%\n[Stamina]Stamina cost 0.7\nOn attack:\n40% chance to gain 1 [Mana]\nLevel bonus Lv 5–15\nOn hit:\n10% → 30% chance to gain 1 [Mana]\nBronze Beetle Common · Pet · Charm\n3[Gold] [Damage]Damage 2–4\n[Cooldown]Cooldown 4s\n[Accuracy]Accuracy 75%\nOn hit:\nRemove 1 [Luck]\nLevel bonus Lv 5–15\nOn hit:\n10% → 30% chance to gain 1 [Luck]\nAbsorb effect\n❖ Remove 1 [Luck]",
+"absorb": "",
+"recipe": [
+"Wooden Stick",
+"Bronze Beetle"
+],
+"src": ""
+},
+"diamond-dust": {
+"slug": "diamond-dust",
+"pool": "Zahir",
+"name": "Diamond Dust",
+"rar": "Epic",
+"types": [
+"Mineral"
+],
+"tyraw": "Epic · Mineral · Charm · Accessory",
+"gold": 5,
+"stats": {
+"Cooldown": "3.2s"
+},
+"eff": "Every 3.2 seconds:\nInflict 3 [Insanity] for 4 seconds",
+"lvl": "Every 3.2 seconds:\n5% → 100% chance to inflict 1 [Insanity]",
+"lvladd": "",
+"cells": [
+[
+1,
+1
+]
+],
+"stars": [],
+"other": [],
+"cap": "1×1",
+"tail": "Where to get it\nHob Gang heist reward\nThe Spicy Duneshaper Caper step 4 · Zahir\nBalance history\nv6.0.0 July 27, 2026 Every 3.2 seconds:\nInflict 4 → 3 [Insanity] for 3 → 4 seconds\nv5.0.2 June 4, 2026 Every 3.2 seconds:\nInflict 3 → 4 [Insanity] for 3 seconds\nv5.0 June 1, 2026 Added with Zahir’s release.",
+"absorb": "Inflict 1-2 [Insanity]",
+"recipe": [],
+"src": "Hob Gang heist reward The Spicy Duneshaper Caper step 4 · Zahir"
+},
+"sand-sprite": {
+"slug": "sand-sprite",
+"pool": "Zahir",
+"name": "Sand Sprite",
+"rar": "Epic",
+"types": [
+"Pet"
+],
+"tyraw": "Epic · Pet · Mineral",
+"gold": 8,
+"stats": {
+"Damage": "5–9",
+"Cooldown": "4.5s",
+"Accuracy": "75%"
+},
+"eff": "On hit:\nInflict 1 [Blind]\nActivate absorbed items:\nNo [Type Charm] absorbed yet\nOn shop entered:\nAbsorb 1 [Star] [Type Charm] (0/1)\nPer [Blind] on opponent:\nGain +1% faster attacks",
+"lvl": "On hit:\n20% → 60% chance to activate absorbed items",
+"lvladd": "+3 [Damage] · +15% [Crit Chance] · +15% [Crit Damage] · +10% [Accuracy]",
+"cells": [
+[
+2,
+1
+]
+],
+"stars": [
+[
+1,
+1
+]
+],
+"other": [],
+"cap": "1×1 · 1 star slot",
+"tail": "Balance history\nv5.0 June 1, 2026 Added with Zahir’s release.",
+"absorb": "",
+"recipe": [],
+"src": ""
+},
+"bag-of-bargains": {
+"slug": "bag-of-bargains",
+"pool": "Zahir",
+"name": "Bag of Bargains",
+"rar": "Unique",
+"types": [
+"Bag"
+],
+"tyraw": "Unique · Bag",
+"gold": 10,
+"stats": {},
+"eff": "On [Melee][Ranged][Pet] inside hit:\n20% chance to inflict 3 [Burn] during [Dawn][Day]\n20% chance to inflict 3 [Poison] during [Dusk][Night]\nOn 4 shops entered (4 left):\nGet 1 Bargain",
+"lvl": "When time of day changes:\n+5% → 100% chance to steal 3 [Health] per item inside",
+"lvladd": "",
+"cells": [
+[
+1,
+1
+],
+[
+1,
+2
+],
+[
+2,
+1
+],
+[
+2,
+2
+],
+[
+3,
+1
+],
+[
+3,
+2
+]
+],
+"stars": [],
+"other": [],
+"cap": "2×3 · 6 star slots",
+"tail": "Balance history\nv5.1.0 June 15, 2026 Level Bonus\nWhen time of day changes:\n% chance to gain 1 [Haste] → steal 3 [Health] per item inside\nv5.0 June 1, 2026 Added with Zahir’s release.",
+"absorb": "",
+"recipe": [],
+"src": ""
+},
+"canopic-jar": {
+"slug": "canopic-jar",
+"pool": "Zahir",
+"name": "Canopic Jar",
+"rar": "Unique",
+"types": [
+"Accessory"
+],
+"tyraw": "Unique · Accessory",
+"gold": 10,
+"stats": {
+"Cooldown": "4s"
+},
+"eff": "Every 4 seconds:\nActivate absorbed items:\nNo [Type Charm] absorbed yet\nHealth below 50%:\nSteal 15 [Max Health] per second for 20 seconds\nInflict 2 [Curse] per second for 20 seconds\nOn shop entered:\nAbsorb 1 [Star] [Type Charm]",
+"lvl": "Every 4 seconds:\n5% → 100% chance to activate absorbed items",
+"lvladd": "",
+"cells": [
+[
+2,
+1
+],
+[
+3,
+1
+]
+],
+"stars": [
+[
+1,
+1
+]
+],
+"other": [],
+"cap": "1×2 · 1 star slot",
+"tail": "Balance history\nv7.2.0 October 30, 2026 Health below 50%:\nSteal 10 → 15 [Max Health] per second for 20 seconds\nv7.0.0 September 28, 2026 Health below 50%:\nGain 15 [Regeneration] → Steal 10 [Max Health] per second for 20 seconds\nInflict 2 [Curse] per second for 10 → 20 seconds\nv5.1.2 June 22, 2026 mentioned in patch notes\nCanopic Jar\nv5.0 June 1, 2026 Added with Zahir’s release.\nCanopic Jar Unique · Accessory\n10[Gold] [Cooldown]Cooldown 4s\nEvery 4 seconds:\nActivate absorbed items:\nNo [Type Charm] absorbed yet\nHealth below 50%:\nSteal 15 [Max Health] per second for 20 seconds\nInflict 2 [Curse] per second for 20 seconds\nOn shop entered:\nAbsorb 1 [Star] [Type Charm]\nLevel bonus Lv 2–15\nEvery 4 seconds:\n5% → 100% chance to activate absorbed items",
+"absorb": "",
+"recipe": [],
+"src": ""
+},
+"dustwind-turban": {
+"slug": "dustwind-turban",
+"pool": "Zahir",
+"name": "Dustwind Turban",
+"rar": "Unique",
+"types": [
+"Armor"
+],
+"tyraw": "Unique · Armor",
+"gold": 10,
+"stats": {
+"Cooldown": "3.8s"
+},
+"eff": "Start of [Dawn]:\nGain 65 [Armor]\nReduce [Stun] duration by 40%\nEvery 3.8 seconds:\nSteal 4 [Buff]\nEvery 6 [Buff] stolen:\nGain 20 [Armor]\nInflict 1 [Curse] and 1 [Slow]\nNext activation requires 1 more [Buff]",
+"lvl": "Every 3.8 seconds:\n5% → 100% chance to steal 4 [Buff]",
+"lvladd": "",
+"cells": [
+[
+1,
+1
+],
+[
+1,
+2
+],
+[
+2,
+1
+],
+[
+2,
+2
+]
+],
+"stars": [],
+"other": [],
+"cap": "2×2",
+"tail": "Balance history\nv7.0.0 September 28, 2026 Every 3.8 seconds:\nSteal 3 → 4 [Buff]\nLevel Bonus\nEvery 3.8 seconds:\n% chance to steal 3 → 4 [Buff]\nv5.1.0 June 15, 2026 Every 3.8 seconds:\nSteal 4 → 3 [Buff]\nEvery 5 → 6 [Buff] stolen:\nLevel Bonus\nEvery 3.8 seconds:\n% chance to inflict 1 [Curse] and 1 [Chill] → steal 3 [Buff]\nv5.0.2 June 4, 2026 Every 6 → 5 [Buff] stolen\nv5.0 June 1, 2026 Added with Zahir’s release.",
+"absorb": "",
+"recipe": [],
+"src": ""
+},
+"magic-carpet": {
+"slug": "magic-carpet",
+"pool": "Zahir",
+"name": "Magic Carpet",
+"rar": "Unique",
+"types": [
+"Accessory"
+],
+"tyraw": "Unique · Accessory",
+"gold": 10,
+"stats": {
+"Cooldown": "5s"
+},
+"eff": "Start of [Dawn]:\nGain 12 [Armor] per [Star] [Melee][Ranged][Pet]\nOn [Star] [Melee][Ranged][Pet] hit:\n50% chance to gain 5 [Haste] for 3 seconds\nEvery 5 seconds:\n[Star] [Melee][Ranged][Pet] gains +10% faster attacks",
+"lvl": "When time of day changes:\n5% → 100% chance to gain 1 [Dodge] per [Star] [Melee][Ranged][Pet]",
+"lvladd": "",
+"cells": [
+[
+2,
+1
+],
+[
+2,
+2
+],
+[
+2,
+3
+],
+[
+3,
+1
+],
+[
+3,
+2
+],
+[
+3,
+3
+]
+],
+"stars": [
+[
+1,
+1
+],
+[
+1,
+2
+],
+[
+1,
+3
+],
+[
+4,
+1
+],
+[
+4,
+2
+],
+[
+4,
+3
+]
+],
+"other": [],
+"cap": "3×2 · 6 star slots",
+"tail": "Balance history\nv7.2.0 October 30, 2026 Start of [Dawn]:\nGain 0 → 12 [Armor] per [Star] [Melee][Ranged][Pet]\nv6.0.0 July 27, 2026 On [Star] [Melee][Ranged][Pet] hit:\n50% chance to gain 5 [Haste] for 4 → 3 seconds\nv5.2.0 July 15, 2026 On [Star] [Melee][Ranged][Pet] hit:\n50% chance to gain 5 [Haste] for 3 → 4 seconds\nv5.1.2 June 22, 2026 mentioned in patch notes\nMagic Carpet\nv5.1.1 June 18, 2026 mentioned in patch notes\nMultiple item fixes, including Vampire's Scepter (health steal no longer sticks around permanently), Magic Carpet, and Reinforced Mining Bag.\n[Zahir] Magic Carpet: Hit condition is now correctly limited to starred items\nv5.0 June 1, 2026 Added with Zahir’s release.\nMagic Carpet Unique · Accessory\n10[Gold] [Cooldown]Cooldown 5s\nStart of [Dawn]:\nGain 12 [Armor] per [Star] [Melee][Ranged][Pet]\nOn [Star] [Melee][Ranged][Pet] hit:\n50% chance to gain 5 [Haste] for 3 seconds\nEvery 5 seconds:\n[Star] [Melee][Ranged][Pet] gains +10% faster attacks\nLevel bonus Lv 2–15\nWhen time of day changes:\n5% → 100% chance to gain 1 [Dodge] per [Star] [Melee][Ranged][Pet]\nVampire's Scepter Mythic · Ranged Weapon\n22[Gold] [Damage]Damage 52–62\n[Cooldown]Cooldown 4.3s\n[Accuracy]Accuracy 60%\n[Stamina]Stamina cost 2.8\nOn attack:\nUse 8 [Mana] to steal 32 [Health]\nOn hit:\nGain 4 [Mana]\nIncrease [Health] steal by 8\nOn [Star] [Melee][Ranged] hit:\n50% chance to increase [Health] steal by 6\nLevel bonus Lv 5–15\nWhen using [Mana]:\n30% → 90% chance to steal 32 [Health]\nCraft: Staff of Wisdom + Amethyst Pendant\nReinforced Mining Bag Unique · Bag\n10[Gold] When time of day changes:\nAdd +1 more throw to [Type Mineral] inside\nOn [Type Mineral] inside critical hit:\nThat [Type Mineral] gains +1 [Damage]\nOn shop entered:\nIf there is a [Type Tool] inside:\nGo Mining (Surface)\nLevel bonus Lv 2–15\nWhen time of day changes:\n+5% → 100% chance to gain 4 [Armor] per item inside",
+"absorb": "",
+"recipe": [],
+"src": ""
+},
+"mysterious-lamp": {
+"slug": "mysterious-lamp",
+"pool": "Zahir",
+"name": "Mysterious Lamp",
+"rar": "Unique",
+"types": [
+"Accessory"
+],
+"tyraw": "Unique · Accessory",
+"gold": 10,
+"stats": {},
+"eff": "Start of [Dawn][Day][Dusk][Night]:\nGain 10 [Max Health] and 3 [Resist]\nOn shop entered (1 left):\nWish for 1 item of same type as [Star] [Melee][Ranged][Pet][Type Accessory]\nThis requires 1 more shop entered\nUses remaining: 3\nThis item sells for 0 [Gold]",
+"lvl": "Start of [Dawn][Day][Dusk][Night]:\n5% → 100% chance to gain 50 [Max Health] and 5 [Resist]",
+"lvladd": "",
+"cells": [
+[
+1,
+1
+],
+[
+1,
+2
+]
+],
+"stars": [
+[
+1,
+3
+]
+],
+"other": [],
+"cap": "2×1 · 1 star slot",
+"tail": "What it makes\nCreates\nGod-King Khopesh\nApophian Saif\nUnholy Sword\nFlaming Sword\nAmethyst Blade\nNeptune's Wrath\nCorruptor's Wisdom\nVampire's Scepter\nInfernal Tide\nPolyphemus' Bane\nEmperor Cobra\nMimic\nLava Golem\nLeviathan\nDoomsday Oarfish\nInstant Eternity\nInfinity Essence\nBook of Everlasting Flame\nHag's Cauldron\nBalance history\nv6.1.0 August 6, 2026 Start of [Dawn][Day][Dusk][Night]:\nGain 50 → 10 [Max Health] and 5 → 3 [Resist]\nLevel Bonus\nStart of [Dawn][Day][Dusk][Night]:\nGain 100 → 50 [Max Health] and 10 → 5 [Resist]\nv6.0.0 July 27, 2026 Start of [Dawn]:\nGain 10 → 50 [Max Health] and 5 [Resist]\nOn shop entered → On 1 shops entered (1 left):\nWish for 1 item of same type as [Star] [Melee][Ranged][Pet][Type Accessory]\nThis requires 1 more shops entered\nLevel Bonus\nStart of [Dawn]:\n% chance to gain 10 → 100 [Max Health] and 5 → 10 [Resist]\nv5.2.0 July 15, 2026 Start of [Dawn][Day][Dusk][Night]:\nGain 40 → 10 [Max Health] and 5 [Resist]\n*Level Bonus*\nStart of [Dawn][Day][Dusk][Night]:\n% chance to gain 40 → 10 [Max Health] and 5 [Resist]\nv5.1.2 June 22, 2026 mentioned in patch notes\n[Zahir] Mysterious Lamp properly gains [Resist] now\nv5.1.0 June 15, 2026 Start of [Dawn][Day][Dusk][Night]:\nGain 50 → 40 [Max Health] and 5 [Resist]\nWishes:\nAdded Amethyst Blade, Polyphemus' Bane, and Doomsday Oarfish as possible rewards\nLevel Bonus\nStart of [Dawn][Day][Dusk][Night]:\n% chance to gain 50 → 40 [Max Health] and 5 [Resist]\nv5.0 June 1, 2026 Added with Zahir’s release.\nMysterious Lamp Unique · Accessory\n10[Gold] Start of [Dawn][Day][Dusk][Night]:\nGain 10 [Max Health] and 3 [Resist]\nOn shop entered (1 left):\nWish for 1 item of same type as [Star] [Melee][Ranged][Pet][Type Accessory]\nThis requires 1 more shop entered\nUses remaining: 3\nThis item sells for 0 [Gold]\nLevel bonus Lv 2–15\nStart of [Dawn][Day][Dusk][Night]:\n5% → 100% chance to gain 50 [Max Health] and 5 [Resist]\nAmethyst Blade Mythic · Melee Weapon\n16[Gold] [Damage]Damage 10–17\n[Cooldown]Cooldown 2.2s\n[Accuracy]Accuracy 75%\n[Stamina]Stamina cost 1.45\n[Crit Chance]Crit chance 10%\nOn hit:\nGain +1 [Damage] and 3 [Mana]\nUse 5 [Mana] to:\nGain 3 [Lifesteal]\nRemove 3 [Empower]\nLevel bonus Lv 5–15\nOn hit:\n30% → 90% chance to gain +2 [Damage] and 1 [Mana]\nCraft: Fine Sword + Amethyst Pendant\nAmethyst Rare · Accessory\n4[Gold] [Cooldown]Cooldown 4s\nEvery 4 seconds:\nGain 1 [Regeneration]\nLevel bonus Lv 2–15\nEvery 4 seconds:\n5% → 100% chance to gain 1 [Regeneration]\nPolyphemus' Bane Mythic · Ranged Weapon\n16[Gold] [Damage]Damage 12–16\n[Cooldown]Cooldown 3.2s\n[Accuracy]Accuracy 60%\n[Stamina]Stamina cost 2\n[Crit Chance]Crit chance 10%\nOn hit:\nInflict 1 [Blind]\nUse 20 [Blind] from opponent (once):\nInflict [Stun] for 5 seconds\nGain +30% [Crit Chance]\nOn critical hit:\nInflict 2 [Blind]\nLevel bonus Lv 5–15\nOn critical hit:\n30% → 90% chance to inflict 1 [Blind]\nDoomsday Oarfish Mythic · Abyssal · Fish · Pet\n14[Gold] [Damage]Damage 28–46\n[Cooldown]Cooldown 3.3s\n[Accuracy]Accuracy 75%\nStart of [Dawn]:\nHits steal 20 [Max Health]\nStart of [Day]:\nHits also inflict 10 [Curse]\nStart of [Dusk]:\nHits also steal 10 [Buff]\nStart of [Night]:\nHits also gain +25 [Damage]\nLevel bonus Lv 5–15\nWhen time of day changes:\n30% → 90% chance to gain +20% faster attacks",
+"absorb": "",
+"recipe": [],
+"src": ""
+},
+"sandbinder-shackles": {
+"slug": "sandbinder-shackles",
+"pool": "Zahir",
+"name": "Sandbinder Shackles",
+"rar": "Unique",
+"types": [
+"Armor"
+],
+"tyraw": "Unique · Armor",
+"gold": 10,
+"stats": {
+"Cooldown": "3.2s"
+},
+"eff": "On [Star] [Type Mineral] inflicts [Debuff]:\n45% chance this inflicts 3 more [Debuff]\nOn shop entered:\nFind a special rock!\n[Star] [Type Mineral] can now be thrown multiple times",
+"lvl": "Every 3.2 seconds:\n5% → 100% chance [Star] [Type Mineral] gains +10% faster activations",
+"lvladd": "",
+"cells": [
+[
+1,
+2
+],
+[
+1,
+3
+]
+],
+"stars": [
+[
+1,
+1
+],
+[
+1,
+4
+],
+[
+2,
+2
+],
+[
+2,
+3
+]
+],
+"other": [],
+"cap": "2×1 · 4 star slots",
+"tail": "What it makes\nCreates\nRock\nCrystal Shard\nLava Rock\nBalance history\nv7.2.0 October 30, 2026 On [Star] [Type Mineral] inflicting [Debuff]:\n35% → 45% chance this inflicts 3 more [Debuff]\nLevel Bonus\nEvery 3.2 seconds:\n% chance [Star] [Type Mineral] gains +5% → +10% faster activations\nv7.0.0 September 28, 2026 Level Bonus\nOn [Star] [Type Mineral] critical hit → Every 3.2 seconds:\n% chance [Star] [Type Mineral] gains +10% → +5% faster activations\nv5.2.0 July 15, 2026 mentioned in patch notes\n[Zahir] Sandbinder Shackles: Fixed that the Stun inflicted by the Star Item could be unintentionally extended to 3 seconds.\nv5.0.2 June 4, 2026 mentioned in patch notes\n[Zahir] Sandbinder Shackles was inflicting extra [Debuff] when temporary [Debuff] wore off when it shouldn’t have\nv5.0 June 1, 2026 Added with Zahir’s release.\nSandbinder Shackles Unique · Armor\n10[Gold] [Cooldown]Cooldown 3.2s\nOn [Star] [Type Mineral] inflicts [Debuff]:\n45% chance this inflicts 3 more [Debuff]\nOn shop entered:\nFind a special rock!\n[Star] [Type Mineral] can now be thrown multiple times\nLevel bonus Lv 2–15\nEvery 3.2 seconds:\n5% → 100% chance [Star] [Type Mineral] gains +10% faster activations",
+"absorb": "",
+"recipe": [],
+"src": ""
+},
+"scorpion-king": {
+"slug": "scorpion-king",
+"pool": "Zahir",
+"name": "Scorpion King",
+"rar": "Unique",
+"types": [
+"Pet"
+],
+"tyraw": "Unique · Pet",
+"gold": 10,
+"stats": {
+"Damage": "3–6",
+"Cooldown": "2.2s",
+"Accuracy": "75%"
+},
+"eff": "On hit:\nInflict 3 [Poison]\nInflict 2 [Poison] during [Dusk][Night]\nInflict 2 [Slow] during [Dusk][Night]\nOn critical hit:\nActivate [Poison]\nPer [Poison] on opponent:\nGain +1% [Crit Chance]",
+"lvl": "On critical hit:\n30% → 90% chance to activate [Poison]",
+"lvladd": "+4 [Damage] · +15% [Crit Chance] · +15% [Crit Damage] · +10% [Accuracy]",
+"cells": [
+[
+1,
+2
+],
+[
+2,
+1
+],
+[
+2,
+2
+]
+],
+"stars": [],
+"other": [],
+"cap": "2×2",
+"tail": "Balance history\nv5.0 June 1, 2026 Added with Zahir’s release.",
+"absorb": "",
+"recipe": [],
+"src": ""
+},
+"swift-sunrise-spear": {
+"slug": "swift-sunrise-spear",
+"pool": "Zahir",
+"name": "Swift Sunrise Spear",
+"rar": "Unique",
+"types": [
+"Ranged Weapon"
+],
+"tyraw": "Unique · Ranged Weapon",
+"gold": 10,
+"stats": {
+"Damage": "12–20",
+"Cooldown": "2.9s",
+"Accuracy": "60%",
+"Stamina cost": "1"
+},
+"eff": "Start of [Dawn]:\nShorten [Dawn] by 5 seconds\nExtend [Day] by 10 seconds\nDuring [Day]:\nGain +25% [Crit Chance] and +50% faster attacks\nOn hit:\nInflict 3 [Burn]\nInflict another 3 [Burn] during [Day]",
+"lvl": "On hit:\n30% → 90% chance to inflict 3 [Burn] and another 3 [Burn] during [Day]",
+"lvladd": "+4 [Damage] · +15% [Crit Chance] · +15% [Crit Damage] · +10% [Accuracy]",
+"cells": [
+[
+1,
+1
+],
+[
+2,
+1
+],
+[
+3,
+1
+],
+[
+4,
+1
+]
+],
+"stars": [],
+"other": [],
+"cap": "1×4",
+"tail": "Balance history\nv6.1.0 August 6, 2026 Start of [Dawn]:\nShorten [Dawn] by 5 seconds\nExtend [Day] by 5 → 10 seconds\nLevel Bonus\nOn hit:\n% chance to inflict 2 → 3 [Burn] and another 0 → 3 [Burn] during [Day]\nv5.1.0 June 15, 2026\n[Cooldown]: 3.4 → 2.9\n[Damage]: 12-23 → 12-20\n[Stamina]: 1.1 → 1.0\nv5.0 June 1, 2026 Added with Zahir’s release.",
+"absorb": "",
+"recipe": [],
+"src": ""
+},
+"twilight-scarab": {
+"slug": "twilight-scarab",
+"pool": "Zahir",
+"name": "Twilight Scarab",
+"rar": "Unique",
+"types": [
+"Pet"
+],
+"tyraw": "Unique · Pet",
+"gold": 10,
+"stats": {
+"Damage": "12–17",
+"Cooldown": "3.6s",
+"Accuracy": "75%"
+},
+"eff": "Start of [Dawn]:\nShorten [Dawn] and [Day] by 4 seconds per [Star] Moon Scarab\nExtend [Day] by 6 seconds per [Star] Sun Scarab\nOn this and [Star] [Pet] hit:\nGain 1 [Luck]\nInflict 2 [Burn] during [Day]\nInflict 2 [Poison] during [Dusk][Night]\nOn this and [Star] [Pet] critical hit:\nThis and [Star] [Pet] gain +4% faster attacks",
+"lvl": "On hit:\n30% → 90% chance to steal 2 [Luck]",
+"lvladd": "+4 [Damage] · +15% [Crit Chance] · +15% [Crit Damage] · +10% [Accuracy]",
+"cells": [
+[
+2,
+2
+],
+[
+3,
+2
+]
+],
+"stars": [
+[
+1,
+1
+],
+[
+1,
+3
+],
+[
+3,
+1
+],
+[
+3,
+3
+],
+[
+4,
+1
+],
+[
+4,
+3
+]
+],
+"other": [],
+"cap": "1×2 · 6 star slots",
+"tail": "Balance history\nv6.0.0 July 27, 2026 On this and [Star] [Pet] critical hit:\nThis and [Star] [Pet] gain +6% → +4% faster attacks\nv5.0.1 June 2, 2026 mentioned in patch notes\n[Zahir] Twilight Scarab - added missing activation signal\nv5.0 June 1, 2026 Added with Zahir’s release.\nTwilight Scarab Unique · Pet\n10[Gold] [Damage]Damage 12–17\n[Cooldown]Cooldown 3.6s\n[Accuracy]Accuracy 75%\nStart of [Dawn]:\nShorten [Dawn] and [Day] by 4 seconds per [Star] Moon Scarab\nExtend [Day] by 6 seconds per [Star] Sun Scarab\nOn this and [Star] [Pet] hit:\nGain 1 [Luck]\nInflict 2 [Burn] during [Day]\nInflict 2 [Poison] during [Dusk][Night]\nOn this and [Star] [Pet] critical hit:\nThis and [Star] [Pet] gain +4% faster attacks\nLevel bonus Lv 5–15\nOn hit:\n30% → 90% chance to steal 2 [Luck]",
+"absorb": "",
+"recipe": [],
+"src": ""
+},
+"crystal-ball": {
+"slug": "crystal-ball",
+"pool": "Zahir",
+"name": "Crystal Ball",
+"rar": "Rare",
+"types": [
+"Accessory"
+],
+"tyraw": "Rare · Accessory · Charm",
+"gold": 4,
+"stats": {},
+"eff": "Start of [Dawn]:\nGain 1 [Dodge]",
+"lvl": "When time of day changes:\n5% → 100% chance to heal for 8 [Health]",
+"lvladd": "",
+"cells": [
+[
+1,
+1
+]
+],
+"stars": [],
+"other": [],
+"cap": "1×1",
+"tail": "Where to get it\nTaken from opponents by\nIt Fell Off A Sleigh\nMagnetronic Retrieval Rod\nBalance history\nv5.0.2 June 4, 2026 Absorb\nInflict 5 [Blind] for 3 seconds → Inflict 2 [Blind] for 5 seconds\nv5.0 June 1, 2026 Added with Zahir’s release.",
+"absorb": "Inflict 2 [Blind] for 5 seconds",
+"recipe": [
+"Glass Sphere",
+"Silver Sand"
+],
+"src": "Taken from opponents by It Fell Off A Sleigh Magnetronic Retrieval Rod"
+},
+"silver-scarab": {
+"slug": "silver-scarab",
+"pool": "Zahir",
+"name": "Silver Scarab",
+"rar": "Rare",
+"types": [
+"Pet"
+],
+"tyraw": "Rare · Pet · Charm",
+"gold": 5,
+"stats": {
+"Damage": "5–8",
+"Cooldown": "4s",
+"Accuracy": "75%"
+},
+"eff": "On hit:\nRemove 1 [Luck]\n50% chance to inflict 1 [Curse]",
+"lvl": "On hit:\n15% → 45% chance to gain 1 [Luck]",
+"lvladd": "+2 [Damage] · +15% [Crit Chance] · +15% [Crit Damage] · +10% [Accuracy]",
+"cells": [
+[
+1,
+1
+]
+],
+"stars": [],
+"other": [],
+"cap": "1×1",
+"tail": "Where to get it\nCreated by\nGenie of Mystical Menageries\nBalance history\nv7.2.0 October 30, 2026\n[Damage]: 3-7 → 5-8\nv5.0.1 June 2, 2026 mentioned in patch notes\n[Zahir] Silver Scarab bumped up [Accuracy] from 60% to 75% as expected\nv5.0 June 1, 2026 Added with Zahir’s release.\nSilver Scarab Rare · Pet · Charm\n5[Gold] [Damage]Damage 5–8\n[Cooldown]Cooldown 4s\n[Accuracy]Accuracy 75%\nOn hit:\nRemove 1 [Luck]\n50% chance to inflict 1 [Curse]\nLevel bonus Lv 5–15\nOn hit:\n15% → 45% chance to gain 1 [Luck]\nAbsorb effect\n❖ Steal 1 [Luck]\nCraft: Bronze Beetle + Silver Sand",
+"absorb": "Steal 1 [Luck]",
+"recipe": [
+"Bronze Beetle",
+"Silver Sand"
+],
+"src": "Created by Genie of Mystical Menageries"
+},
+"short-shamshir": {
+"slug": "short-shamshir",
+"pool": "Zahir",
+"name": "Short Shamshir",
+"rar": "Rare",
+"types": [
+"Melee Weapon"
+],
+"tyraw": "Rare · Melee Weapon",
+"gold": 6,
+"stats": {
+"Damage": "8–12",
+"Cooldown": "2.5s",
+"Accuracy": "75%",
+"Stamina cost": "1.3"
+},
+"eff": "On hit:\nGain 1 [Haste]",
+"lvl": "On hit:\n15% → 45% chance to gain 1 [Haste]",
+"lvladd": "+2 [Damage] · +15% [Crit Chance] · +15% [Crit Damage] · +10% [Accuracy]",
+"cells": [
+[
+1,
+1
+],
+[
+2,
+1
+],
+[
+3,
+1
+]
+],
+"stars": [],
+"other": [],
+"cap": "1×3",
+"tail": "Where to get it\nTaken from opponents by\nIt Fell Off A Sleigh\nMagnetronic Retrieval Rod\nBalance history\nv7.2.0 October 30, 2026\n[Damage]: 6-11 → 8-12\nv5.0 June 1, 2026 Added with Zahir’s release.",
+"absorb": "",
+"recipe": [
+"Jambiya",
+"Jambiya"
+],
+"src": "Taken from opponents by It Fell Off A Sleigh Magnetronic Retrieval Rod"
+},
+"stolen-moment": {
+"slug": "stolen-moment",
+"pool": "Zahir",
+"name": "Stolen Moment",
+"rar": "Epic",
+"types": [
+"Accessory"
+],
+"tyraw": "Epic · Accessory · Charm",
+"gold": 7,
+"stats": {},
+"eff": "Start of [Dawn]:\nGain 2 [Dodge]\nShorten [Dawn] and [Day] by 0.75 seconds per [Star] [Melee][Type Armor]\nExtend [Day] by 1 seconds per [Star] [Pet][Ranged]",
+"lvl": "When time of day changes:\n5% → 100% chance to heal for 16 [Health]",
+"lvladd": "",
+"cells": [
+[
+2,
+1
+]
+],
+"stars": [
+[
+1,
+1
+]
+],
+"other": [],
+"cap": "1×1 · 1 star slot",
+"tail": "Balance history\nv5.1.0 June 15, 2026 When time of day changes → Start of [Dawn]:\nGain 1 → 2 [Dodge]\nv5.0 June 1, 2026 Added with Zahir’s release.",
+"absorb": "20% chance to inflict [Stun] for 0.75 seconds",
+"recipe": [
+"Crystal Ball",
+"Golden Gravel"
+],
+"src": ""
+},
+"glimmering-yatagan": {
+"slug": "glimmering-yatagan",
+"pool": "Zahir",
+"name": "Glimmering Yatagan",
+"rar": "Epic",
+"types": [
+"Melee Weapon"
+],
+"tyraw": "Epic · Melee Weapon",
+"gold": 8,
+"stats": {
+"Damage": "10–14",
+"Cooldown": "2.8s",
+"Accuracy": "75%",
+"Stamina cost": "1.55"
+},
+"eff": "On hit:\nGain 2 [Haste]",
+"lvl": "On hit:\n20% → 60% chance to gain 1 [Haste]",
+"lvladd": "+3 [Damage] · +15% [Crit Chance] · +15% [Crit Damage] · +10% [Accuracy]",
+"cells": [
+[
+1,
+1
+],
+[
+2,
+1
+],
+[
+3,
+1
+]
+],
+"stars": [],
+"other": [],
+"cap": "1×3",
+"tail": "Where to get it\nTaken from opponents by\nIt Fell Off A Sleigh\nMagnetronic Retrieval Rod\nBalance history\nv5.0 June 1, 2026 Added with Zahir’s release.",
+"absorb": "",
+"recipe": [
+"Short Shamshir",
+"Silver Sand"
+],
+"src": "Taken from opponents by It Fell Off A Sleigh Magnetronic Retrieval Rod"
+},
+"gold-scarab": {
+"slug": "gold-scarab",
+"pool": "Zahir",
+"name": "Gold Scarab",
+"rar": "Epic",
+"types": [
+"Pet"
+],
+"tyraw": "Epic · Pet · Charm",
+"gold": 8,
+"stats": {
+"Damage": "7–11",
+"Cooldown": "4s",
+"Accuracy": "75%"
+},
+"eff": "On hit:\nSteal 1 [Luck] and inflict 1 [Blind]",
+"lvl": "On hit:\n20% → 60% chance to gain 1 [Luck]",
+"lvladd": "+3 [Damage] · +15% [Crit Chance] · +15% [Crit Damage] · +10% [Accuracy]",
+"cells": [
+[
+1,
+1
+]
+],
+"stars": [],
+"other": [],
+"cap": "1×1",
+"tail": "Where to get it\nDug up with\nGold Attuned Shovel\nBalance history\nv7.2.0 October 30, 2026\n[Damage]: 5-9 → 7-11\nv5.0 June 1, 2026 Added with Zahir’s release.",
+"absorb": "Steal 1 [Luck] and inflict 1 [Blind]",
+"recipe": [
+"Silver Scarab",
+"Golden Gravel"
+],
+"src": "Dug up with Gold Attuned Shovel"
+},
+"reflective-facemask": {
+"slug": "reflective-facemask",
+"pool": "Zahir",
+"name": "Reflective Facemask",
+"rar": "Epic",
+"types": [
+"Armor"
+],
+"tyraw": "Epic · Armor",
+"gold": 9,
+"stats": {},
+"eff": "Start of [Dawn]:\nGain 50 [Armor]\nReduce [Stun] duration by 30%\nReduce [Crit Damage] taken by 25%\nWhen critically hit ([Melee][Ranged][Pet]):\nInflict 2 [Curse]",
+"lvl": "Start of [Dawn]:\nGain 3 → 60 [Armor]",
+"lvladd": "",
+"cells": [
+[
+1,
+1
+],
+[
+1,
+2
+],
+[
+2,
+1
+],
+[
+2,
+2
+]
+],
+"stars": [],
+"other": [],
+"cap": "2×2",
+"tail": "Where to get it\nTaken from opponents by\nIt Fell Off A Sleigh\nMagnetronic Retrieval Rod\nBalance history\nv5.0 June 1, 2026 Added with Zahir’s release.",
+"absorb": "",
+"recipe": [
+"Skull Cap",
+"Silver Sand",
+"Silver Sand"
+],
+"src": "Taken from opponents by It Fell Off A Sleigh Magnetronic Retrieval Rod"
+},
+"aeonglass": {
+"slug": "aeonglass",
+"pool": "Zahir",
+"name": "Aeonglass",
+"rar": "Legendary",
+"types": [
+"Accessory"
+],
+"tyraw": "Legendary · Accessory",
+"gold": 12,
+"stats": {},
+"eff": "Start of [Dawn]:\nGain 3 [Dodge]\nShorten [Dawn] and [Day] by 1.5 seconds per [Star] [Melee][Type Armor]\nExtend [Day] by 2 seconds per [Star] [Pet][Ranged]",
+"lvl": "When time of day changes:\n5% → 100% chance to [Stun] for 0.5 seconds",
+"lvladd": "",
+"cells": [
+[
+2,
+1
+],
+[
+3,
+1
+]
+],
+"stars": [
+[
+1,
+1
+],
+[
+4,
+1
+]
+],
+"other": [],
+"cap": "1×2 · 2 star slots",
+"tail": "Balance history\nv7.0.0 September 28, 2026 Level Bonus\nWhen time of day changes:\n% chance to stun for 0.75 → 0.5 seconds\nv5.1.0 June 15, 2026 When time of day changes → Start of [Dawn]:\nGain 1 → 3 [Dodge]\nv5.0 June 1, 2026 Added with Zahir’s release.",
+"absorb": "",
+"recipe": [
+"Stolen Moment",
+"Diamond Dust"
+],
+"src": ""
+},
+"glass-sprite": {
+"slug": "glass-sprite",
+"pool": "Zahir",
+"name": "Glass Sprite",
+"rar": "Legendary",
+"types": [
+"Pet"
+],
+"tyraw": "Legendary · Pet · Mineral",
+"gold": 12,
+"stats": {
+"Damage": "7–11",
+"Cooldown": "4.2s",
+"Accuracy": "75%"
+},
+"eff": "On hit:\nInflict 1 [Blind]\nInflict 3 [Burn] during [Day]\nActivate absorbed items:\nNo [Type Charm] absorbed yet\nOn shop entered:\nAbsorb 1 [Star] [Type Charm] (0/1)\nPer [Blind] on opponent:\nGain +1% faster attacks",
+"lvl": "On hit:\n25% → 75% chance to activate absorbed items",
+"lvladd": "+3 [Damage] · +15% [Crit Chance] · +15% [Crit Damage] · +10% [Accuracy]",
+"cells": [
+[
+2,
+1
+]
+],
+"stars": [
+[
+1,
+1
+]
+],
+"other": [],
+"cap": "1×1 · 1 star slot",
+"tail": "Balance history\nv5.0.2 June 4, 2026\n[Cooldown]: 4.8 → 4.2\nv5.0 June 1, 2026 Added with Zahir’s release.",
+"absorb": "",
+"recipe": [
+"Sand Sprite",
+"Lava Rock"
+],
+"src": ""
+},
+"runed-scimitar": {
+"slug": "runed-scimitar",
+"pool": "Zahir",
+"name": "Runed Scimitar",
+"rar": "Legendary",
+"types": [
+"Melee Weapon"
+],
+"tyraw": "Legendary · Melee Weapon",
+"gold": 12,
+"stats": {
+"Damage": "19–27",
+"Cooldown": "3s",
+"Accuracy": "75%",
+"Stamina cost": "1.8"
+},
+"eff": "On hit:\nGain 2 [Haste]\nActivate absorbed items:\nNo [Type Charm] absorbed yet\nOn shop entered:\nAbsorb 1 [Star] [Type Charm] (0/2)",
+"lvl": "On hit:\n25% → 75% chance to activate absorbed items",
+"lvladd": "+3 [Damage] · +15% [Crit Chance] · +15% [Crit Damage] · +10% [Accuracy]",
+"cells": [
+[
+2,
+1
+],
+[
+3,
+1
+],
+[
+4,
+1
+],
+[
+5,
+1
+]
+],
+"stars": [
+[
+1,
+1
+]
+],
+"other": [],
+"cap": "1×4 · 1 star slot",
+"tail": "Balance history\nv5.0 June 1, 2026 Added with Zahir’s release.",
+"absorb": "",
+"recipe": [
+"Glimmering Yatagan",
+"Engraved Was"
+],
+"src": ""
+},
+"sand-golem": {
+"slug": "sand-golem",
+"pool": "Zahir",
+"name": "Sand Golem",
+"rar": "Legendary",
+"types": [
+"Golem"
+],
+"tyraw": "Legendary · Golem · Mineral · Pet",
+"gold": 14,
+"stats": {
+"Damage": "17–29",
+"Cooldown": "3s",
+"Accuracy": "75%"
+},
+"eff": "Start of [Dawn]:\n[Star] [Type Mineral] gains +50% faster activations\nOn hit:\nInflict 3 [Blind] and 2 [Insanity]\nActivate absorbed items:\nNo [Type Charm] absorbed yet\nOn shop entered:\nAbsorb 1 [Star] [Type Charm] (0/2)\n[Star] [Type Mineral] can now be thrown multiple times",
+"lvl": "On hit:\n25% → 75% chance to activate absorbed items",
+"lvladd": "+3 [Damage] · +15% [Crit Chance] · +15% [Crit Damage] · +10% [Accuracy]",
+"cells": [
+[
+1,
+2
+],
+[
+1,
+3
+],
+[
+2,
+2
+],
+[
+2,
+3
+]
+],
+"stars": [
+[
+1,
+1
+]
+],
+"other": [],
+"cap": "2×2 · 1 star slot",
+"tail": "Balance history\nv8.0.0 November 20, 2026\nRecipe: Stone Golem + Sand Sprite → Boulder + Sand Sprite\nv5.1.0 June 15, 2026 Start of [Dawn]:\n[Star] [Type Mineral] gains +75% → +50% faster activations\nOn hit:\nInflict 3 [Blind] and 3 → 2 [Insanity]\nv5.0.2 June 4, 2026 Start of [Dawn]:\n[Star] [Type Mineral] gains +100% → +75% faster attacks\nv5.0 June 1, 2026 Added with Zahir’s release.\nStone Golem Epic · Golem · Mineral · Pet\n12[Gold] [Damage]Damage 12–20\n[Cooldown]Cooldown 3s\n[Accuracy]Accuracy 75%\nOn hit:\nRemove 30 [Armor]\n[Star] [Type Mineral] can now be thrown multiple times\nLevel bonus Lv 5–15\nOn hit:\n20% → 60% chance to [Disable] an enemy item for 1.5 seconds\nCraft: Boulder + Boulder\nSand Sprite Epic · Pet · Mineral\n8[Gold] [Damage]Damage 5–9\n[Cooldown]Cooldown 4.5s\n[Accuracy]Accuracy 75%\nOn hit:\nInflict 1 [Blind]\nActivate absorbed items:\nNo [Type Charm] absorbed yet\nOn shop entered:\nAbsorb 1 [Star] [Type Charm] (0/1)\nPer [Blind] on opponent:\nGain +1% faster attacks\nLevel bonus Lv 5–15\nOn hit:\n20% → 60% chance to activate absorbed items\nBoulder Rare · Mineral · Ranged Weapon\n6[Gold] [Damage]Damage 28–37\n[Cooldown]Cooldown 5s\n[Accuracy]Accuracy 60%\n[Potion]Uses 1\nOn hit:\nRemove 30 [Armor]\nCan only be thrown once per battle\nLevel bonus Lv 5–15\nOn hit:\n15% → 45% chance to [Disable] an enemy item for 1.5 seconds\nCraft: Rock + Rock + Rock",
+"absorb": "",
+"recipe": [
+"Boulder",
+"Sand Sprite"
+],
+"src": ""
+},
+"shifting-visage": {
+"slug": "shifting-visage",
+"pool": "Zahir",
+"name": "Shifting Visage",
+"rar": "Legendary",
+"types": [
+"Armor"
+],
+"tyraw": "Legendary · Armor",
+"gold": 14,
+"stats": {},
+"eff": "Start of [Dawn]:\nGain 60 [Armor]\nReduce [Stun] duration by 40%\nReduce [Crit Damage] taken by 30%\nWhen hit ([Melee][Ranged][Pet]):\n50% chance to inflict 2 [Insanity] during [Day]\n50% chance to inflict 2 [Slow] during [Dusk][Night]\nWhen critically hit ([Melee][Ranged][Pet]):\nInflict 2 [Curse]",
+"lvl": "Start of [Dawn]:\nGain 4 → 80 [Armor]",
+"lvladd": "",
+"cells": [
+[
+1,
+1
+],
+[
+1,
+2
+],
+[
+2,
+1
+],
+[
+2,
+2
+]
+],
+"stars": [],
+"other": [],
+"cap": "2×2",
+"tail": "Balance history\nv5.1.2 June 22, 2026 mentioned in patch notes\nShifting Visage\nv5.0 June 1, 2026 Added with Zahir’s release.\nShifting Visage Legendary · Armor\n14[Gold] Start of [Dawn]:\nGain 60 [Armor]\nReduce [Stun] duration by 40%\nReduce [Crit Damage] taken by 30%\nWhen hit ([Melee][Ranged][Pet]):\n50% chance to inflict 2 [Insanity] during [Day]\n50% chance to inflict 2 [Slow] during [Dusk][Night]\nWhen critically hit ([Melee][Ranged][Pet]):\nInflict 2 [Curse]\nLevel bonus Lv 2–15\nStart of [Dawn]:\nGain 4 → 80 [Armor]\nCraft: Reflective Facemask + Diamond Dust",
+"absorb": "",
+"recipe": [
+"Reflective Facemask",
+"Diamond Dust"
+],
+"src": ""
+},
+"moon-scarab": {
+"slug": "moon-scarab",
+"pool": "Zahir",
+"name": "Moon Scarab",
+"rar": "Legendary",
+"types": [
+"Pet"
+],
+"tyraw": "Legendary · Pet · Charm",
+"gold": 16,
+"stats": {
+"Damage": "7–9",
+"Cooldown": "4s",
+"Accuracy": "75%"
+},
+"eff": "On hit:\nSteal 2 [Buff]\nInflict 4 [Poison] and 4 [Slow] during [Dusk][Night]",
+"lvl": "On hit:\n25% → 75% chance to inflict 2 [Poison] and 1 [Slow]",
+"lvladd": "+3 [Damage] · +15% [Crit Chance] · +15% [Crit Damage] · +10% [Accuracy]",
+"cells": [
+[
+1,
+1
+],
+[
+2,
+1
+]
+],
+"stars": [],
+"other": [],
+"cap": "1×2",
+"tail": "Balance history\nv5.0 June 1, 2026 Added with Zahir’s release.",
+"absorb": "Inflict 2 [Poison] and 2 [Slow]",
+"recipe": [
+"Gold Scarab",
+"Magic Essence"
+],
+"src": ""
+},
+"sun-scarab": {
+"slug": "sun-scarab",
+"pool": "Zahir",
+"name": "Sun Scarab",
+"rar": "Legendary",
+"types": [
+"Pet"
+],
+"tyraw": "Legendary · Pet · Charm",
+"gold": 16,
+"stats": {
+"Damage": "12–17",
+"Cooldown": "4s",
+"Accuracy": "75%"
+},
+"eff": "On hit:\nGain 2 [Regeneration]\nSteal 2 [Luck]\nInflict 1 [Blind] and 3 [Burn] during [Day]",
+"lvl": "On hit:\n25% → 75% chance to inflict 1 [Blind] and 1 [Burn]",
+"lvladd": "+3 [Damage] · +15% [Crit Chance] · +15% [Crit Damage] · +10% [Accuracy]",
+"cells": [
+[
+1,
+1
+],
+[
+2,
+1
+]
+],
+"stars": [],
+"other": [],
+"cap": "1×2",
+"tail": "Balance history\nv5.0.2 June 4, 2026 On hit:\nGain 0 → 2 [Regeneration]\nSteal 2 [Luck]\n(Gain 2 [Regeneration] → Inflict 1 [Blind]) and inflict 2 → 3 [Burn] during [Day]\nv5.0 June 1, 2026 Added with Zahir’s release.",
+"absorb": "Gain 2 [Regeneration] and inflict 2 [Burn]",
+"recipe": [
+"Gold Scarab",
+"Life Essence"
+],
+"src": ""
+},
+"melange": {
+"slug": "melange",
+"pool": "Zahir",
+"name": "Melange",
+"rar": "Mythic",
+"types": [
+"Food"
+],
+"tyraw": "Mythic · Food · Ingredient · Charm",
+"gold": 18,
+"stats": {
+"Cooldown": "3.2s"
+},
+"eff": "Every 3.2 seconds:\nGain 1 [Luck] or 1 [Haste] per [Star] [Type Food][Pet][Ranged]\nInflict 1 [Blind] or 1 [Insanity] per [Star] [Type Food][Melee][Type Armor]\nYour [Fatigue] starts 1 second sooner\n+10% faster for every [Star] [Type Food] of another type",
+"lvl": "Every 3.2 seconds:\n5% → 100% chance to gain 4 [Buff] and inflict 4 [Debuff]",
+"lvladd": "",
+"cells": [
+[
+4,
+2
+]
+],
+"stars": [
+[
+1,
+2
+],
+[
+2,
+1
+],
+[
+2,
+3
+],
+[
+3,
+2
+]
+],
+"other": [],
+"cap": "1×1 · 4 star slots",
+"tail": "Balance history\nv5.1.1 June 18, 2026 mentioned in patch notes\n[Zahir] Melange: now 50/50 [Blind] vs [Insanity] (was 33/66)\nv5.0 June 1, 2026 Added with Zahir’s release.\nMelange Mythic · Food · Ingredient · Charm\n18[Gold] [Cooldown]Cooldown 3.2s\nEvery 3.2 seconds:\nGain 1 [Luck] or 1 [Haste] per [Star] [Type Food][Pet][Ranged]\nInflict 1 [Blind] or 1 [Insanity] per [Star] [Type Food][Melee][Type Armor]\nYour [Fatigue] starts 1 second sooner\n+10% faster for every [Star] [Type Food] of another type\nLevel bonus Lv 2–15\nEvery 3.2 seconds:\n5% → 100% chance to gain 4 [Buff] and inflict 4 [Debuff]\nAbsorb effect\n❖ Gain 4 [Buff] and inflict 4 [Debuff]\nCraft: Spice + Golden Gravel + Diamond Dust",
+"absorb": "Gain 4 [Buff] and inflict 4 [Debuff]",
+"recipe": [
+"Spice",
+"Golden Gravel",
+"Diamond Dust"
+],
+"src": ""
+},
+"apophian-saif": {
+"slug": "apophian-saif",
+"pool": "Zahir",
+"name": "Apophian Saif",
+"rar": "Mythic",
+"types": [
+"Melee Weapon"
+],
+"tyraw": "Mythic · Melee Weapon",
+"gold": 20,
+"stats": {
+"Damage": "36–46",
+"Cooldown": "3.1s",
+"Accuracy": "75%",
+"Stamina cost": "2"
+},
+"eff": "During [Dusk] and [Night]:\nGain +50% faster attacks\nInflict 3 [Slow] on hit\nOn hit:\nGain 2 [Haste] and inflict 2 [Poison]\nActivate absorbed items:\nNo [Type Charm] absorbed yet\nOn shop entered:\nAbsorb 1 [Star] [Type Charm] (0/2)",
+"lvl": "On hit:\n30% → 90% chance to activate absorbed items",
+"lvladd": "+4 [Damage] · +15% [Crit Chance] · +15% [Crit Damage] · +10% [Accuracy]",
+"cells": [
+[
+1,
+1
+],
+[
+1,
+2
+],
+[
+2,
+1
+],
+[
+3,
+1
+],
+[
+4,
+1
+]
+],
+"stars": [
+[
+1,
+3
+]
+],
+"other": [],
+"cap": "2×4 · 1 star slot",
+"tail": "Where to get it\nCreated by\nMysterious Lamp\nBalance history\nv6.0.0 July 27, 2026\n[Cooldown]: 2.7 → 3.1\n[Stamina]: 1.75 → 2.0\n[Damage]: 23-30 → 36-46\nv6.0.0 July 27, 2026 mentioned in patch notes\nApophian Saif and God-King Khopesh are now searchable as standard [Type Charm] absorbers\nv5.1.2 June 22, 2026 mentioned in patch notes\nApophian Saif\nv5.0 June 1, 2026 Added with Zahir’s release.\nApophian Saif Mythic · Melee Weapon\n20[Gold] [Damage]Damage 36–46\n[Cooldown]Cooldown 3.1s\n[Accuracy]Accuracy 75%\n[Stamina]Stamina cost 2\nDuring [Dusk] and [Night]:\nGain +50% faster attacks\nInflict 3 [Slow] on hit\nOn hit:\nGain 2 [Haste] and inflict 2 [Poison]\nActivate absorbed items:\nNo [Type Charm] absorbed yet\nOn shop entered:\nAbsorb 1 [Star] [Type Charm] (0/2)\nLevel bonus Lv 5–15\nOn hit:\n30% → 90% chance to activate absorbed items\nCraft: Runed Scimitar + Serpent's Tongue\nGod-King Khopesh Mythic · Melee Weapon · Skull\n26[Gold] [Damage]Damage 26–34\n[Cooldown]Cooldown 3.1s\n[Accuracy]Accuracy 75%\n[Stamina]Stamina cost 0.65\nDuring [Day]:\nGain +50% [Crit Chance]\nInflict 6 [Burn] on hit\nOn hit:\nGain 2 [Haste] and 2 [Regeneration]\nActivate absorbed items:\nNo [Type Charm] absorbed yet\nOn shop entered:\nAbsorb 1 [Star] [Type Charm] (0/2)\nLevel bonus Lv 5–15\nOn hit:\n30% → 90% chance to activate absorbed items\nCraft: Runed Scimitar + Heavenly Skull",
+"absorb": "",
+"recipe": [
+"Runed Scimitar",
+"Serpent's Tongue"
+],
+"src": "Created by Mysterious Lamp"
+},
+"instant-eternity": {
+"slug": "instant-eternity",
+"pool": "Zahir",
+"name": "Instant Eternity",
+"rar": "Mythic",
+"types": [
+"Accessory"
+],
+"tyraw": "Mythic · Accessory",
+"gold": 20,
+"stats": {},
+"eff": "Start of [Dawn]:\nGain 4 [Dodge]\nShorten [Dawn] and [Day] by 1.5 seconds per [Star] [Melee][Type Armor]\nExtend [Day] by 2 seconds per [Star] [Pet][Ranged]\nWhen time of day changes:\nGain 10 [Haste] for 5 seconds\nWhen [Star] item activates:\n20% chance to inflict 1 [Insanity]",
+"lvl": "When time of day changes:\n5% → 100% chance to [Stun] for 0.75 seconds",
+"lvladd": "",
+"cells": [
+[
+2,
+2
+],
+[
+3,
+2
+]
+],
+"stars": [
+[
+1,
+1
+],
+[
+1,
+3
+],
+[
+4,
+1
+],
+[
+4,
+3
+]
+],
+"other": [],
+"cap": "1×2 · 4 star slots",
+"tail": "Where to get it\nCreated by\nMysterious Lamp\nBalance history\nv7.0.0 September 28, 2026 Level Bonus\nWhen time of day changes:\n% chance to stun for 1.0 → 0.75 seconds\nv5.1.0 June 15, 2026 When time of day changes → Start of [Dawn]:\nGain 1 → 4 [Dodge]\nWhen time of day changes:\nGain 15 → 10 [Haste] for 5 seconds\nv5.0 June 1, 2026 Added with Zahir’s release.",
+"absorb": "",
+"recipe": [
+"Aeonglass",
+"Speed Essence"
+],
+"src": "Created by Mysterious Lamp"
+},
+"god-king-khopesh": {
+"slug": "god-king-khopesh",
+"pool": "Zahir",
+"name": "God-King Khopesh",
+"rar": "Mythic",
+"types": [
+"Melee Weapon"
+],
+"tyraw": "Mythic · Melee Weapon · Skull",
+"gold": 26,
+"stats": {
+"Damage": "26–34",
+"Cooldown": "3.1s",
+"Accuracy": "75%",
+"Stamina cost": "0.65"
+},
+"eff": "During [Day]:\nGain +50% [Crit Chance]\nInflict 6 [Burn] on hit\nOn hit:\nGain 2 [Haste] and 2 [Regeneration]\nActivate absorbed items:\nNo [Type Charm] absorbed yet\nOn shop entered:\nAbsorb 1 [Star] [Type Charm] (0/2)",
+"lvl": "On hit:\n30% → 90% chance to activate absorbed items",
+"lvladd": "+4 [Damage] · +15% [Crit Chance] · +15% [Crit Damage] · +10% [Accuracy]",
+"cells": [
+[
+2,
+1
+],
+[
+3,
+1
+],
+[
+3,
+2
+],
+[
+4,
+2
+],
+[
+5,
+2
+]
+],
+"stars": [
+[
+1,
+1
+]
+],
+"other": [],
+"cap": "2×4 · 1 star slot",
+"tail": "Where to get it\nCreated by\nMysterious Lamp\nBalance history\nv6.0.0 July 27, 2026 mentioned in patch notes\nApophian Saif and God-King Khopesh are now searchable as standard [Type Charm] absorbers\nv5.1.0 June 15, 2026 mentioned in patch notes\nGod-King Khopesh: Tweaked item's art style\nv5.0.2 June 4, 2026 During [Day]:\nGain +50% [Crit Chance]\nInflict 3 → 6 [Burn] on hit\nv5.0 June 1, 2026 Added with Zahir’s release.\nApophian Saif Mythic · Melee Weapon\n20[Gold] [Damage]Damage 36–46\n[Cooldown]Cooldown 3.1s\n[Accuracy]Accuracy 75%\n[Stamina]Stamina cost 2\nDuring [Dusk] and [Night]:\nGain +50% faster attacks\nInflict 3 [Slow] on hit\nOn hit:\nGain 2 [Haste] and inflict 2 [Poison]\nActivate absorbed items:\nNo [Type Charm] absorbed yet\nOn shop entered:\nAbsorb 1 [Star] [Type Charm] (0/2)\nLevel bonus Lv 5–15\nOn hit:\n30% → 90% chance to activate absorbed items\nCraft: Runed Scimitar + Serpent's Tongue\nGod-King Khopesh Mythic · Melee Weapon · Skull\n26[Gold] [Damage]Damage 26–34\n[Cooldown]Cooldown 3.1s\n[Accuracy]Accuracy 75%\n[Stamina]Stamina cost 0.65\nDuring [Day]:\nGain +50% [Crit Chance]\nInflict 6 [Burn] on hit\nOn hit:\nGain 2 [Haste] and 2 [Regeneration]\nActivate absorbed items:\nNo [Type Charm] absorbed yet\nOn shop entered:\nAbsorb 1 [Star] [Type Charm] (0/2)\nLevel bonus Lv 5–15\nOn hit:\n30% → 90% chance to activate absorbed items\nCraft: Runed Scimitar + Heavenly Skull",
+"absorb": "",
+"recipe": [
+"Runed Scimitar",
+"Heavenly Skull"
+],
+"src": "Created by Mysterious Lamp"
+},
+"emperor-cobra": {
+"slug": "emperor-cobra",
+"pool": "Zahir",
+"name": "Emperor Cobra",
+"rar": "Mythic",
+"types": [
+"Pet"
+],
+"tyraw": "Mythic · Pet",
+"gold": 27,
+"stats": {
+"Damage": "14–20",
+"Cooldown": "2.8s",
+"Accuracy": "75%"
+},
+"eff": "On hit:\nSteal 1 [Luck] and 1 [Regeneration]\nInflict 3 [Poison]\nInflict 3 [Burn] during [Day]\nWhen hit ([Melee][Ranged][Pet]):\n20% chance to trigger an extra attack",
+"lvl": "On hit:\n30% → 90% chance to inflict 1 [Burn] and 1 [Poison]",
+"lvladd": "+4 [Damage] · +15% [Crit Chance] · +15% [Crit Damage] · +10% [Accuracy]",
+"cells": [
+[
+1,
+2
+],
+[
+1,
+3
+],
+[
+2,
+1
+],
+[
+2,
+2
+],
+[
+2,
+3
+]
+],
+"stars": [],
+"other": [],
+"cap": "3×2",
+"tail": "Where to get it\nCreated by\nMysterious Lamp\nBalance history\nv5.1.0 June 15, 2026 mentioned in patch notes\nEmperor Cobra: Changed art to better align with cell placements\nv5.0.2 June 4, 2026 On hit:\nSteal 1 [Luck] and 1 [Regeneration]\nInflict 1 → 0 [Burn] and 1 → 3 [Poison]\nInflict 2 → 3 [Burn] during [Day]\nv5.0 June 1, 2026 Added with Zahir’s release.\nEmperor Cobra Mythic · Pet\n27[Gold] [Damage]Damage 14–20\n[Cooldown]Cooldown 2.8s\n[Accuracy]Accuracy 75%\nOn hit:\nSteal 1 [Luck] and 1 [Regeneration]\nInflict 3 [Poison]\nInflict 3 [Burn] during [Day]\nWhen hit ([Melee][Ranged][Pet]):\n20% chance to trigger an extra attack\nLevel bonus Lv 5–15\nOn hit:\n30% → 90% chance to inflict 1 [Burn] and 1 [Poison]\nCraft: Boomslang + Sun Scarab",
+"absorb": "",
+"recipe": [
+"Boomslang",
+"Sun Scarab"
+],
+"src": "Created by Mysterious Lamp"
+},
+"duneshaper-jazerant": {
+"slug": "duneshaper-jazerant",
+"pool": "Zahir",
+"name": "Duneshaper Jazerant",
+"rar": "Mythic",
+"types": [
+"Armor"
+],
+"tyraw": "Mythic · Armor",
+"gold": 30,
+"stats": {},
+"eff": "Start of [Dawn]:\nGain 130 [Armor] and 10 [Resist]\nReduce [Damage] taken by 30%\nDuring [Dusk][Night]:\nReduce [Damage] taken by 40% instead\nWhen time of day changes:\nGain 12 [Armor] per [Star] item\nSteal 2 [Buff] per [Star] item\nInflict 2 [Poison] and 2 [Slow] per [Star] item",
+"lvl": "Start of [Dawn]:\nGain 2 → 48 [Armor] per [Star] item",
+"lvladd": "",
+"cells": [
+[
+1,
+2
+],
+[
+1,
+3
+],
+[
+2,
+2
+],
+[
+2,
+3
+],
+[
+3,
+2
+],
+[
+3,
+3
+]
+],
+"stars": [
+[
+1,
+1
+],
+[
+1,
+4
+],
+[
+4,
+2
+],
+[
+4,
+3
+]
+],
+"other": [],
+"cap": "2×3 · 4 star slots",
+"tail": "Balance history\nv6.1.1 August 11, 2026 Start of [Dawn]:\nGain 90 → 130 [Armor] and 10 [Resist]\nLevel Bonus\nStart of [Dawn]:\nGain 40 → 48 [Armor] per [Star] item\nv5.1.2 June 22, 2026 mentioned in patch notes\nDuneshaper Jazerant\nv5.0 June 1, 2026 Added with Zahir’s release.\nDuneshaper Jazerant Mythic · Armor\n30[Gold] Start of [Dawn]:\nGain 130 [Armor] and 10 [Resist]\nReduce [Damage] taken by 30%\nDuring [Dusk][Night]:\nReduce [Damage] taken by 40% instead\nWhen time of day changes:\nGain 12 [Armor] per [Star] item\nSteal 2 [Buff] per [Star] item\nInflict 2 [Poison] and 2 [Slow] per [Star] item\nLevel bonus Lv 2–15\nStart of [Dawn]:\nGain 2 → 48 [Armor] per [Star] item\nCraft: Platemail + Moon Scarab",
+"absorb": "",
+"recipe": [
+"Platemail",
+"Moon Scarab"
+],
+"src": ""
+},
+"bargain-of-blinding-fortunes": {
+"slug": "bargain-of-blinding-fortunes",
+"pool": "Zahir",
+"name": "Bargain of Blinding Fortunes",
+"rar": "Special",
+"types": [
+"Accessory"
+],
+"tyraw": "Special · Accessory · Bargain",
+"gold": null,
+"stats": {},
+"eff": "Start of [Dawn]:\nOpponent gains 3 [Luck]\nWhen hit ([Melee][Ranged][Pet]):\n20–40% to inflict 3 [Blind] for 3 seconds\nBargain improves with Bag of Bargains level",
+"cells": [
+[
+1,
+1
+],
+[
+2,
+1
+]
+],
+"stars": [],
+"other": [],
+"cap": "1×2",
+"tail": "Balance history\nv5.0 June 1, 2026 Added with Zahir’s release.",
+"absorb": "",
+"recipe": [],
+"src": ""
+},
+"bargain-of-borrowed-time": {
+"slug": "bargain-of-borrowed-time",
+"pool": "Zahir",
+"name": "Bargain of Borrowed Time",
+"rar": "Special",
+"types": [
+"Accessory"
+],
+"tyraw": "Special · Accessory · Bargain",
+"gold": null,
+"stats": {},
+"eff": "Opponent [Fatigue] starts 2 seconds later\nDuring [Day]:\n[Star] items activate +30–50% faster\nBargain improves with Bag of Bargains level",
+"cells": [
+[
+1,
+2
+],
+[
+2,
+2
+]
+],
+"stars": [
+[
+2,
+1
+],
+[
+2,
+3
+]
+],
+"other": [],
+"cap": "1×2 · 2 star slots",
+"tail": "Balance history\nv5.0 June 1, 2026 Added with Zahir’s release.",
+"absorb": "",
+"recipe": [],
+"src": ""
+},
+"bargain-of-exhausting-strength": {
+"slug": "bargain-of-exhausting-strength",
+"pool": "Zahir",
+"name": "Bargain of Exhausting Strength",
+"rar": "Special",
+"types": [
+"Accessory"
+],
+"tyraw": "Special · Accessory · Bargain",
+"gold": null,
+"stats": {
+"Cooldown": "3.5s"
+},
+"eff": "When time of day changes:\nOpponent gains 5 [Empower] for 3–1 seconds\nEvery 3.5 seconds:\nDrain 1.5 [Stamina]\nBargain improves with Bag of Bargains level",
+"cells": [
+[
+1,
+1
+],
+[
+2,
+1
+]
+],
+"stars": [],
+"other": [],
+"cap": "1×2",
+"tail": "Balance history\nv5.0 June 1, 2026 Added with Zahir’s release.",
+"absorb": "",
+"recipe": [],
+"src": ""
+},
+"bargain-of-fleeting-shelter": {
+"slug": "bargain-of-fleeting-shelter",
+"pool": "Zahir",
+"name": "Bargain of Fleeting Shelter",
+"rar": "Special",
+"types": [
+"Accessory"
+],
+"tyraw": "Special · Accessory · Bargain",
+"gold": null,
+"stats": {},
+"eff": "Start of [Dawn]:\nOpponent gains 60–20 [Armor]\nWhen time of day changes:\n[Star] [Melee][Ranged][Pet] gains +6 [Damage]\nBargain improves with Bag of Bargains level",
+"cells": [
+[
+1,
+2
+],
+[
+2,
+2
+]
+],
+"stars": [
+[
+2,
+1
+],
+[
+2,
+3
+],
+[
+3,
+2
+]
+],
+"other": [],
+"cap": "1×2 · 3 star slots",
+"tail": "Balance history\nv5.0 June 1, 2026 Added with Zahir’s release.",
+"absorb": "",
+"recipe": [],
+"src": ""
+},
+"bargain-of-hollow-retribution": {
+"slug": "bargain-of-hollow-retribution",
+"pool": "Zahir",
+"name": "Bargain of Hollow Retribution",
+"rar": "Special",
+"types": [
+"Accessory"
+],
+"tyraw": "Special · Accessory · Bargain",
+"gold": null,
+"stats": {},
+"eff": "Start of [Dawn]:\nOpponent gains 1 [Thorns]\nOn [Star] [Melee][Ranged][Pet] hit:\n40–80% chance to steal 5 [Health]\nBargain improves with Bag of Bargains level",
+"cells": [
+[
+1,
+2
+],
+[
+2,
+2
+]
+],
+"stars": [
+[
+2,
+1
+],
+[
+2,
+3
+],
+[
+3,
+2
+]
+],
+"other": [],
+"cap": "1×2 · 3 star slots",
+"tail": "Balance history\nv5.1.0 June 15, 2026 On [Star] [Melee][Ranged] hit: → Add [Pet]\n% chance to steal 5 [Health]\nv5.0 June 1, 2026 Added with Zahir’s release.",
+"absorb": "",
+"recipe": [],
+"src": ""
+},
+"bargain-of-maddening-recovery": {
+"slug": "bargain-of-maddening-recovery",
+"pool": "Zahir",
+"name": "Bargain of Maddening Recovery",
+"rar": "Special",
+"types": [
+"Accessory"
+],
+"tyraw": "Special · Accessory · Bargain",
+"gold": null,
+"stats": {},
+"eff": "Start of [Dawn]:\nOpponent gains 1 [Regeneration]\nOn opponent [Regeneration] activation:\n60–100% chance to inflict 3 [Insanity]\nBargain improves with Bag of Bargains level",
+"cells": [
+[
+1,
+1
+],
+[
+2,
+1
+]
+],
+"stars": [],
+"other": [],
+"cap": "1×2",
+"tail": "Balance history\nv5.0 June 1, 2026 Added with Zahir’s release.",
+"absorb": "",
+"recipe": [],
+"src": ""
+},
+"bargain-of-meager-sips": {
+"slug": "bargain-of-meager-sips",
+"pool": "Zahir",
+"name": "Bargain of Meager Sips",
+"rar": "Special",
+"types": [
+"Accessory"
+],
+"tyraw": "Special · Accessory · Bargain",
+"gold": null,
+"stats": {},
+"eff": "Start of [Dawn]:\n80–40% chance opponent gains 2 [Mana]\nOn shop entered:\nGet 1 Silver Sand\nBargain improves with Bag of Bargains level",
+"cells": [
+[
+1,
+1
+],
+[
+2,
+1
+]
+],
+"stars": [],
+"other": [],
+"cap": "1×2",
+"tail": "What it makes\nCreates\nSilver Sand\nBalance history\nv5.0 June 1, 2026 Added with Zahir’s release.",
+"absorb": "",
+"recipe": [],
+"src": ""
+},
+"bargain-of-restless-vigor": {
+"slug": "bargain-of-restless-vigor",
+"pool": "Zahir",
+"name": "Bargain of Restless Vigor",
+"rar": "Special",
+"types": [
+"Accessory"
+],
+"tyraw": "Special · Accessory · Bargain",
+"gold": null,
+"stats": {},
+"eff": "Start of [Dawn]:\nIncrease opponent's maximum [Stamina] by 3–1\nWhen hit ([Melee][Ranged]):\n40% chance to [Disable] attacking [Melee][Ranged] for 1 second\nBargain improves with Bag of Bargains level",
+"cells": [
+[
+1,
+1
+],
+[
+2,
+1
+]
+],
+"stars": [],
+"other": [],
+"cap": "1×2",
+"tail": "Balance history\nv5.0 June 1, 2026 Added with Zahir’s release.",
+"absorb": "",
+"recipe": [],
+"src": ""
+},
+"bargain-of-searing-salves": {
+"slug": "bargain-of-searing-salves",
+"pool": "Zahir",
+"name": "Bargain of Searing Salves",
+"rar": "Special",
+"types": [
+"Accessory"
+],
+"tyraw": "Special · Accessory · Bargain",
+"gold": null,
+"stats": {
+"Cooldown": "2s"
+},
+"eff": "Every 2 seconds during [Dawn]:\nCleanse 2 [Debuff] on opponent\nOn [Star] [Melee][Ranged][Pet] hit during [Day]:\n40–80% chance to inflict 3 [Burn]\nBargain improves with Bag of Bargains level",
+"cells": [
+[
+1,
+2
+],
+[
+2,
+2
+]
+],
+"stars": [
+[
+2,
+1
+],
+[
+2,
+3
+]
+],
+"other": [],
+"cap": "1×2 · 2 star slots",
+"tail": "Balance history\nv5.0 June 1, 2026 Added with Zahir’s release.",
+"absorb": "",
+"recipe": [],
+"src": ""
+},
+"bargain-of-shared-sorcery": {
+"slug": "bargain-of-shared-sorcery",
+"pool": "Zahir",
+"name": "Bargain of Shared Sorcery",
+"rar": "Special",
+"types": [
+"Accessory"
+],
+"tyraw": "Special · Accessory · Bargain",
+"gold": null,
+"stats": {
+"Cooldown": "4s"
+},
+"eff": "Every 4 seconds:\nBoth players gain 1 [Mana]\n40–80% chance to gain 10 [Resist]\nBargain improves with Bag of Bargains level",
+"cells": [
+[
+1,
+1
+],
+[
+2,
+1
+]
+],
+"stars": [],
+"other": [],
+"cap": "1×2",
+"tail": "Balance history\nv5.1.0 June 15, 2026 mentioned in patch notes\nBargain of Shared Sorcery: Corrected [Resist] icon color\nv5.0 June 1, 2026 Added with Zahir’s release.\nBargain of Shared Sorcery Special · Accessory · Bargain\n[Cooldown]Cooldown 4s\nEvery 4 seconds:\nBoth players gain 1 [Mana]\n40–80% chance to gain 10 [Resist]\nBargain improves with Bag of Bargains level",
+"absorb": "",
+"recipe": [],
+"src": ""
+},
+"bargain-of-stumbling-speed": {
+"slug": "bargain-of-stumbling-speed",
+"pool": "Zahir",
+"name": "Bargain of Stumbling Speed",
+"rar": "Special",
+"types": [
+"Accessory"
+],
+"tyraw": "Special · Accessory · Bargain",
+"gold": null,
+"stats": {},
+"eff": "Start of [Dawn]:\nOpponent gains 10 [Haste] for 5–3 seconds\nWhen effect ends:\nInflict [Stun] for 2 seconds\nBargain improves with Bag of Bargains level",
+"cells": [
+[
+1,
+1
+],
+[
+2,
+1
+]
+],
+"stars": [],
+"other": [],
+"cap": "1×2",
+"tail": "Balance history\nv5.0 June 1, 2026 Added with Zahir’s release.",
+"absorb": "",
+"recipe": [],
+"src": ""
+},
+"bargain-of-surfeited-feasts": {
+"slug": "bargain-of-surfeited-feasts",
+"pool": "Zahir",
+"name": "Bargain of Surfeited Feasts",
+"rar": "Special",
+"types": [
+"Accessory"
+],
+"tyraw": "Special · Accessory · Bargain",
+"gold": null,
+"stats": {},
+"eff": "Start of [Dawn]:\nOpponent gains 60–20 [Max Health]\nWhen time of day changes:\n[Poison] on your opponent triggers 0.2 seconds faster\nBargain improves with Bag of Bargains level",
+"cells": [
+[
+1,
+1
+],
+[
+2,
+1
+]
+],
+"stars": [],
+"other": [],
+"cap": "1×2",
+"tail": "Balance history\nv5.0 June 1, 2026 Added with Zahir’s release.",
+"absorb": "",
+"recipe": [],
+"src": ""
+},
+"bargain-of-tainted-transfusion": {
+"slug": "bargain-of-tainted-transfusion",
+"pool": "Zahir",
+"name": "Bargain of Tainted Transfusion",
+"rar": "Special",
+"types": [
+"Accessory"
+],
+"tyraw": "Special · Accessory · Bargain",
+"gold": null,
+"stats": {},
+"eff": "Start of [Dawn]:\nOpponent gains 2 [Lifesteal]\nWhen hit ([Melee]):\n20–40% to gain 1 [Thorns]\nWhen hit ([Ranged]):\n20–40% to inflict 3 [Curse]\nBargain improves with Bag of Bargains level",
+"cells": [
+[
+1,
+1
+],
+[
+2,
+1
+]
+],
+"stars": [],
+"other": [],
+"cap": "1×2",
+"tail": "Balance history\nv5.0 June 1, 2026 Added with Zahir’s release.",
+"absorb": "",
+"recipe": [],
+"src": ""
 }
 }

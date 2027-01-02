@@ -103,7 +103,7 @@ struct Fight{
  bool S_noInv(int w,int i){return s[w].inv[i].empty()&&!s[w].b->c[i].inside&&!s[w].b->c[i].trawl&&s[1-w].b->bo[BO_SILENT]<=0;} // nobody is listening
  void run(int w,int i,const vector<Act>&A){if(depth>8||over)return;depth++;Side&S=s[w];
   for(size_t z=0;z<A.size();z++){const Act&a=A[z];float v=0;if(a.op>=2&&a.op!=19&&a.op!=24){v=U(a.lo,a.hi);if(a.sk)v*=scl(w,i,a);}
-   if(a.op>1&&a.op!=19&&a.op!=21&&a.op!=53&&a.op!=54&&a.op!=59&&a.op!=61&&a.op!=62)fired=true;
+   if(a.op>1&&a.op!=19&&a.op!=21&&a.op!=53&&a.op!=54&&a.op!=59&&a.op!=61&&a.op!=62&&a.op!=65)fired=true;
    switch(a.op){
    case 0:if(g.u()*100>=a.lo)z+=(int)a.a;break;
    case 1:{int o=(a.b&1)?1-w:w;if((a.b&2)&&S.x[i].hits>=5000){z+=(int)a.a;break;}if(s[o].r[a.res]>=a.lo){if(a.b&2)S.x[i].hits+=5000;lose(o,a.res,a.lo);}else z+=(int)a.a;break;}
@@ -136,6 +136,12 @@ struct Fight{
    case 61:if(++S.x[i].kc<(int)a.lo)z=A.size();else S.x[i].kc=0;break; // every N-th time
    case 62:if(debTot(w)<a.lo)z=A.size();break; // only with this many debuffs on you
    case 63:{const CI&c=S.b->c[i];int k=(int)a.lo;for(int j=0;j<c.nl&&k>0;j++){int q=c.l[j];if((IT[S.b->c[q].it].tm&128)&&S.x[q].uses<=0){S.x[q].uses=1;k--;}}break;} // one use back to an empty potion
+   case 65:if(!((int)a.lo&curPh))z+=(int)a.a;break; // only at this time of day
+   case 66:{int k=(int)a.a;if(k==2)phT[2]+=v,phT[3]+=v;else{float d=min(v,phT[1]-.5f);phT[1]-=d;phT[2]-=d;phT[3]-=d;if(k==1){d=min(v,phT[2]-phT[1]-.5f);phT[2]-=d;phT[3]-=d;}}break;} // the clock: dawn and day shorter, or day longer
+   case 67:if(hitBy>=0)s[1-w].x[hitBy].disT=max(s[1-w].x[hitBy].disT,T)+v*(s[1-w].b->c[hitBy].bol?.5f:1);break; // disable the attacker
+   case 68:S.fatEarly+=v;break;
+   case 69:S.x[i].asB-=v;break;
+   case 70:s[1-w].poiP=max(1.f,s[1-w].poiP-v);break;
    case 30:if(a.a>0){const CI&c=S.b->c[i];for(int j=0;j<c.nl;j++){const Item&t=IT[S.b->c[c.l[j]].it];if(!t.ab.empty())run(w,c.l[j],t.ab);}}else run(w,i,IT[S.b->c[i].it].ab);break;
    case 31:consume(w,i);break;
    case 33:q.push_back({T+1,w,i,5,HASTE,1,nullptr,59});break;
@@ -202,12 +208,13 @@ struct Fight{
    for(auto&t:it.tr){if(t.t==THIT)run(w,i,t.a);else if(t.t==TCRIT&&crit)run(w,i,t.a);else if(t.t==TAFTERHITS&&x.hits==(int)t.p[0])run(w,i,t.a);else if((t.t==TSTARHIT||(t.t==TSTARCRIT&&crit))&&t.p[1]>0)run(w,i,t.a);}
    for(auto&z:S.inv[i]){for(auto&t:IT[S.b->c[z.first].it].tr){if((t.t==TSTARHIT||(t.t==TSTARCRIT&&crit))&&match((int)t.p[0],it.tm)){int h=curHit;curHit=i;trig(w,z.first,t.a);curHit=h;}else if(crit&&t.t==TCONSUME&&t.p[0]==3)consume(w,z.first);}}
    if(crit&&S.b->hero==7)for(int j=0;j<S.b->n;j++)if(S.x[j].uses>0)for(auto&t:IT[S.b->c[j].it].tr)if(t.t==TCONSUME&&t.p[0]==5){consume(w,j);break;}
-   if(S.b->c[i].inside){if(S.b->hero==1&&g.u()<.6f)gain(w,HASTE,1,i);if(S.b->hero==4&&g.u()<.4f)gain(w,MHP,insideFood[w],i);if(S.b->hero==10&&(it.tm&(1<<14))&&g.u()<.2f)gain(w,ARMOR,2*partsIn[w],i);}
+   if(S.b->c[i].inside){if(S.b->hero==1&&g.u()<.6f)gain(w,HASTE,1,i);if(S.b->hero==4&&g.u()<.4f)gain(w,MHP,insideFood[w],i);if(S.b->hero==10&&(it.tm&(1<<14))&&g.u()<.2f)gain(w,ARMOR,2*partsIn[w],i);if(S.b->hero==11&&g.u()<.2f)inflict(w,curPh<4?BURN:POISON,3,i);}
    depth--;return true;}
  float insideFood[2],partsIn[2];int curHit=-1,hitBy=-1;
  void activated(int w,int i){Side&S=s[w];const Item&it=IT[S.b->c[i].it];if(s[1-w].b->bo[BO_SILENT]>0&&!(it.tm&8)&&g.u()*100<s[1-w].b->bo[BO_SILENT])inflict(1-w,SLOW,1,-1);if(S.b->c[i].trawl&&g.u()<.3f){int r[4]={HASTE,LUCK,REGEN,MANA};gain(w,r[g.i(4)],1,i);}if(S.b->c[i].inside){int h=S.b->hero;if(h==6&&(it.tm&4096)&&g.u()<.5f)gain(w,MHP,3,i);if(h==2&&g.u()<.35f)gain(w,MANA,1,i);else if(h==5&&g.u()<.4f)gain(w,ARMOR,2,i);else if(h==3&&(it.tm&2048)&&g.u()<.25f){float d=hurt(1-w,2,false,i);heal(w,d,i);}}
    for(auto&z:S.inv[i])for(auto&t:IT[S.b->c[z.first].it].tr)if(t.t==TSTARACT&&match((int)t.p[0],it.tm))trig(w,z.first,t.a);}
- void phase(int m){for(int w=0;w<2;w++){const float*b=s[w].b->bo;if(m>1&&b[BO_EDGES]>0)for(int i=0;i<s[w].b->n;i++)if(IT[s[w].b->c[i].it].tm&3)s[w].x[i].cdB+=b[BO_EDGES];if(b[BO_FLASH]>0)for(int v=0;v<2;v++){float n=m>=4?50:25;if(m==1||m==4)gain(v,HASTE,n,-1,10);else{s[v].r[SLOW]+=n;q.push_back({T+10,v,-1,1,SLOW,n,nullptr,0});}}}if(m>1)for(int w=0;w<2;w++){const Board&q=*s[w].b;heal(w,q.lvHeal,-1);s[w].srec+=q.lvRec;gain(w,MHP,q.lvMhp,-1);gain(w,HASTE,q.lvHaste,-1);gain(w,LUCK,q.lvLuck,-1);gain(w,ARMOR,q.lvArmor,-1);gain(w,MANA,q.lvMana,-1);}if(m>1)for(int w=0;w<2;w++)if(s[w].b->hero==7)for(int i=0;i<s[w].b->n;i++)if((s[w].b->c[i].inside&1)&&s[w].x[i].u0>0&&(IT[s[w].b->c[i].it].tm&((1<<24)|128)))s[w].x[i].uses++;int o=g.n()>>40&1;for(int ps=0;ps<2;ps++)for(int k=0;k<2;k++){int w=k^o;Side&S=s[w];for(int i=0;i<S.b->n;i++)for(auto&t:IT[S.b->c[i].it].tr)if(t.t==TPHASE&&((int)t.p[0]&m)){bool gn=t.a.empty()||(t.a[0].op!=3);if(gn==(ps==0))run(w,i,t.a);}}}
+ int curPh=1;float phT[4]={0,10,20,30}; // when day, dusk and night start; items can move them
+ void phase(int m){curPh=m;for(int w=0;w<2;w++){const float*b=s[w].b->bo;if(m>1&&b[BO_EDGES]>0)for(int i=0;i<s[w].b->n;i++)if(IT[s[w].b->c[i].it].tm&3)s[w].x[i].cdB+=b[BO_EDGES];if(b[BO_FLASH]>0)for(int v=0;v<2;v++){float n=m>=4?50:25;if(m==1||m==4)gain(v,HASTE,n,-1,10);else{s[v].r[SLOW]+=n;q.push_back({T+10,v,-1,1,SLOW,n,nullptr,0});}}}if(m>1)for(int w=0;w<2;w++){const Board&q=*s[w].b;heal(w,q.lvHeal,-1);s[w].srec+=q.lvRec;gain(w,MHP,q.lvMhp,-1);gain(w,HASTE,q.lvHaste,-1);gain(w,LUCK,q.lvLuck,-1);gain(w,ARMOR,q.lvArmor,-1);gain(w,MANA,q.lvMana,-1);}if(m>1)for(int w=0;w<2;w++)if(s[w].b->hero==7)for(int i=0;i<s[w].b->n;i++)if((s[w].b->c[i].inside&1)&&s[w].x[i].u0>0&&(IT[s[w].b->c[i].it].tm&((1<<24)|128)))s[w].x[i].uses++;int o=g.n()>>40&1;for(int ps=0;ps<2;ps++)for(int k=0;k<2;k++){int w=k^o;Side&S=s[w];for(int i=0;i<S.b->n;i++)for(auto&t:IT[S.b->c[i].it].tr)if(t.t==TPHASE&&((int)t.p[0]&m)){bool gn=t.a.empty()||(t.a[0].op!=3);if(gn==(ps==0))run(w,i,t.a);}}}
  // returns score for side 0 in [0,1]+margin
  float go(const Board&A,const Board&B,float hp,unsigned long long seed,float*len=nullptr){g=Rng(seed);T=0;q.clear();depth=0;curBlock=0;over=false;memset(dotD,0,sizeof dotD);
   for(int w=0;w<2;w++){Side&S=s[w];S.b=w?&B:&A;memset(S.r,0,sizeof S.r);memset(S.gained,0,sizeof S.gained);memset(S.infl,0,sizeof S.infl);memset(S.dealt,0,sizeof S.dealt);S.r[HP]=S.r[MHP]=S.b->hp0>0?S.b->hp0:hp;S.r[STAM]=S.b->stamMax;S.dr=S.cdr=0;S.invT=S.stunT=-1;S.srec=1;S.drT=-1;S.drV=0;S.cn.clear();S.noDecay=false;S.bleedP=3;S.tBleed=0;S.poiP=2;S.tPoi=0;S.dbAcc=0;S.regBusy=false;S.fatEarly=0;S.wq=-1;S.metab=S.trans=0;insideFood[w]=partsIn[w]=0;S.srec+=S.b->bo[BO_ENDUR]+S.b->hRec;st[w]={};
@@ -218,11 +225,11 @@ struct Fight{
   }
   for(int w=0;w<2;w++){const Board&q=*s[w].b;gain(w,ARMOR,q.dArmor,-1);gain(w,LUCK,q.dLuck,-1);gain(w,MHP,q.dMhp,-1);inflict(w,BLIND,q.dBlind,-1);}
   for(int w=0;w<2;w++)for(int i=0;i<s[w].b->n;i++){int q=0;auto look=[&](int it){for(auto&t:IT[it].tr)if(t.t==TPASSIVE||t.t==TWHILE)for(auto&a:t.a)if(a.op==9)q|=1<<a.res;};look(s[w].b->c[i].it);for(auto&z:s[w].inv[i])if(z.second)look(s[w].b->c[z.first].it);s[w].x[i].pas=q;}
-  phase(1);
+  phT[1]=10;phT[2]=20;phT[3]=30;phase(1);
   const float dt=.1f;int step=0;int nextPh=1;float fat=0;
   while(!over&&T<75){if(step%5==0)rec();step++;T=step*dt;
    for(size_t z=0;z<q.size();){if(q[z].t<=T+1e-4){Sched e=q[z];q[z]=q.back();q.pop_back();Side&S=s[e.who];if(e.kind==1)S.r[e.a]=max(0.f,S.r[e.a]-e.v);else if(e.kind==2){RT&x=S.x[e.it];(e.a==1?x.ccB:e.a==2?x.cdB:e.a==4?x.asB:e.a==0?x.dB:x.acB)-=e.v;}else if(e.kind==3)S.srec-=e.v;else if(e.kind==7)S.drV=max(0.f,S.drV-e.v);else if(e.kind==6){activated(e.who,e.it);if(over)break;}else if(e.kind==4){if(e.left>0){run1(e.who,e.it,*e.act);e.t+=1;e.left--;q.push_back(e);}}else if(e.kind==5){if(e.left>0){gain(0,HASTE,1,-1);gain(1,HASTE,1,-1);e.t+=1;e.left--;q.push_back(e);}}}else z++;}
-   if(nextPh<4&&T>=nextPh*10-1e-3){phase(1<<nextPh);nextPh++;}
+   if(nextPh<4&&T>=phT[nextPh]-1e-3){phase(1<<nextPh);nextPh++;}
    for(int ww=0;ww<2&&!over;ww++){if(!ww)ordB=g.n()>>40&1;int w=ordB?ww:1-ww;Side&S=s[w];Side&O=s[1-w];
     S.r[STAM]=min(S.b->stamMax,S.r[STAM]+S.srec*dt);
     bool stunned=T<S.stunT;float hs=S.r[HASTE],sl=S.r[SLOW];

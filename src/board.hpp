@@ -56,8 +56,8 @@ inline bool compileBoard(const Build&b,Board&o){
   for(auto&z:q.s){int y=p.y+z.first,x=p.x+z.second;if(y<0||x<0||y>=GH||x>=GW)continue;int k=g[y][x];if(k<0){c.empt+=bg[y][x]>=0;continue;}if(k==i)continue;bool d=false;for(int j=0;j<c.nl;j++)d|=c.l[j]==k;if(!d&&c.nl<24)c.l[c.nl++]=k;}}
  for(int i=0;i<o.n;i++)if(IT[o.c[i].it].k.rfind("fur-boots",0)==0)for(int j=0;j<o.c[i].nl;j++)o.c[o.c[i].l[j]].warm=true;
  return true;}
-const char*const HERO[]={"","Nymphedora","Chana","Mycella","Pepper","Ronan","Morrow","Sage","Harkon","Dorf","Tink"};
-inline int heroId(const string&h){for(int i=1;i<11;i++)if(h==HERO[i])return i;return 0;}
+const char*const HERO[]={"","Nymphedora","Chana","Mycella","Pepper","Ronan","Morrow","Sage","Harkon","Dorf","Tink","Zahir"};
+inline int heroId(const string&h){for(int i=1;i<12;i++)if(h==HERO[i])return i;return 0;}
 inline string norm(const string&s){string o;for(char c:s)if(isalnum((unsigned char)c))o+=tolower(c);return o;}
 struct Named{string name,kind,patch;Build b;};
 #ifndef __wasm__
