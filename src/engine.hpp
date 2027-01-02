@@ -170,7 +170,7 @@ struct Fight{
  void kat(int w,int j){if(over||depth>5||!isKat(w,j))return;RT&x=s[w].x[j];if(T<x.disT)return;if(++x.kc>=x.kn){x.kc=0;x.kn=max(1,x.kn-1);attack(w,j,true);}}
  size_t orSkipAt;int orSkipN;int ordB=0;
  void run1(int w,int i,const Act&a){float v=U(a.lo,a.hi);if(a.sk)v*=scl(w,i,a);if(a.op==2)gain(w,a.res,v,i);else if(a.op==3)inflict(w,a.res,v,i);else if(a.op==6){if(a.res==DEBUFF)removeRand(w,POISON,INSAN,v);else s[w].r[a.res]=max(0.f,s[w].r[a.res]-v);}else if(a.op==4)lose(1-w,a.res,v);}
- void dot(int w,int res,int src=-1){Side&S=s[w];float k=S.r[res];if(k<=0)return;hurt(w,k,res==BLEED,src>=0?src:-1,true);dotD[1-w][res-POISON]+=k;if(res==BURN){if(!S.noDecay)S.r[BURN]=max(0.f,S.r[BURN]-1);if(S.any>>TBURNACT&1)for(int i=0;i<S.b->n;i++)for(auto&t:IT[S.b->c[i].it].tr)if(t.t==TBURNACT)run(w,i,t.a);}}
+ void dot(int w,int res,int src=-1){Side&S=s[w];float k=S.r[res];if(k<=0)return;{float d=hurt(w,k,res==BLEED,src>=0?src:-1,true);dotD[1-w][res-POISON]+=d;} /* as dealt: insanity makes it more, invulnerability stops it */if(res==BURN){if(!S.noDecay)S.r[BURN]=max(0.f,S.r[BURN]-1);if(S.any>>TBURNACT&1)for(int i=0;i<S.b->n;i++)for(auto&t:IT[S.b->c[i].it].tr)if(t.t==TBURNACT)run(w,i,t.a);}}
  float dotD[2][8];vector<float>*trace=nullptr;
  void rec(){if(!trace)return;trace->push_back(T);for(int w=0;w<2;w++){Side&S=s[w];trace->push_back(max(0.f,S.r[HP]));trace->push_back(S.r[MHP]);for(int r:{ARMOR,MANA,EMP,HASTE,LUCK,REGEN,THORN,POISON,BLEED,BURN,SLOW,BLIND,CURSE,INSAN})trace->push_back(roundf(S.r[r]));}}
  void regen(int w){Side&S=s[w];if(S.r[REGEN]<=0)return;heal(w,S.r[REGEN],-1);if(depth<4&&(S.any>>TREGENACT&1))for(int i=0;i<S.b->n;i++)for(auto&t:IT[S.b->c[i].it].tr)if(t.t==TREGENACT)run(w,i,t.a);}

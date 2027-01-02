@@ -67,7 +67,13 @@ Round 20, 24.5 s, Crow's Mycella lost (`data/fights.txt`, fight8). Tink's 43 ite
 - A random debuff or buff (cleanse, steal, transfer, remove) is a random STACK, not a random type. This also closed three gaps in the rekatha fight. Three other numbers moved just outside their range and are listed as known gaps.
 - Veiled Sporecap Cape grows by 16 max health per starred Fungus per shop, not 16 in total: 4 starred after 11 shops gives exactly the 2278 on screen. Board text: `veiled-sporecap-cape*11`. Without a number it counts as 6 shops.
 - Round 20 base health is 1417.5, as interpolated. All six boons were identified from the official art.
-- Open: Tink's haste (46, simulated 23). ASSUMED: gears and Clockwork do not speed up bombs that say "after 12 seconds"; a Rustjaw Shredder has eaten 6 parts; what Mycella's items had absorbed (mostly Fleshcaps).
+- Open: Tink's haste (46, simulated 23). ASSUMED: gears and Clockwork do not speed up bombs that say "after 12 seconds"; a Rustjaw Shredder has eaten 6 parts.
+
+## Learnt from the fight against Papujin (Mycella)
+Round 21, 24.1 s, Crow's Mycella lost (fight9). Item cards showed what Crow's items had absorbed; the user says every item of Papujin's was full of Mindcaps.
+- Called before any change: insanity 202 (real 197), poison 87 (90), length 23.5 s (24.1), the winner wins 98%. 45 of 46 numbers are in range.
+- The statistics page counts poison, burn and bleed as dealt, so insanity raises them (937 real, 952 simulated). The simulator's own count left insanity out; outcomes were never affected.
+- The Cape after 12 shops gave 888 health, exactly 4 x (30 + 12 x 16). Round 21 base health is 1530.
 
 ## Assumptions (not published anywhere I found)
 - Fatigue: 2 damage at 30s, growing 27% a tick, fits three real fights up to 36.7s. Growth after that, and the share of max health it uses for very large health pools, are guesses (`Par.fatG`, `Par.fatPct`).
