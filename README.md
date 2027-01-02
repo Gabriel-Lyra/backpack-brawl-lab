@@ -62,6 +62,13 @@ Taught by the user with Gaebel's Dorf board (`data/fights.txt`, fight7: 8163 arm
 - OPEN: does the Fortress Ring's "5% less damage for 3 seconds" add up? Both fit. The real board ended on full health, the simulated one on 30 to 60%, so it is still underrated.
 - Plans and evolved opponents were searched before this rule existed.
 
+## Learnt from the fight against I Am Your Father (Tink)
+Round 20, 24.5 s, Crow's Mycella lost (`data/fights.txt`, fight8). Tink's 43 items were added from the official item pages.
+- A random debuff or buff (cleanse, steal, transfer, remove) is a random STACK, not a random type. This also closed three gaps in the rekatha fight. Three other numbers moved just outside their range and are listed as known gaps.
+- Veiled Sporecap Cape grows by 16 max health per starred Fungus per shop, not 16 in total: 4 starred after 11 shops gives exactly the 2278 on screen. Board text: `veiled-sporecap-cape*11`. Without a number it counts as 6 shops.
+- Round 20 base health is 1417.5, as interpolated. All six boons were identified from the official art.
+- Open: Tink's haste (46, simulated 23). ASSUMED: gears and Clockwork do not speed up bombs that say "after 12 seconds"; a Rustjaw Shredder has eaten 6 parts; what Mycella's items had absorbed (mostly Fleshcaps).
+
 ## Assumptions (not published anywhere I found)
 - Fatigue: 2 damage at 30s, growing 27% a tick, fits three real fights up to 36.7s. Growth after that, and the share of max health it uses for very large health pools, are guesses (`Par.fatG`, `Par.fatPct`).
 - Luck/Blind curve: starts at 2% a stack and levels off at 50% (`luckK`, `luckCap`).

@@ -37,7 +37,7 @@ inline vector<Frame> frames(const Shot&S){vector<Frame>o;float u=S.w/1080.f,cell
 inline int plainTurn(int it,int r){auto S=[&](int k){auto q=SH[it][k];sort(q.c.begin(),q.c.end());sort(q.s.begin(),q.s.end());return q;};auto b=S(r);for(int k=0;k<r;k++){auto a=S(k);if(a.c==b.c&&a.s==b.s)return k;}return r;}
 struct Reader{int hero=0;
  // other heroes' Unique items cannot be bought
- bool never(int it)const{return hero&&IT[it].pool>0&&IT[it].pool<9&&IT[it].pool!=hero&&IT[it].rar==5;}
+ bool never(int it)const{return hero&&IT[it].pool>0&&IT[it].pool!=hero&&IT[it].rar==5;}
 vector<Icon>ic;vector<array<Tmpl,4>>up;
  void init(const unsigned char*b,size_t n){ic=loadIcons(b,n);up.resize(ic.size());for(size_t i=0;i<ic.size();i++)for(int r=0;r<4;r++)up[i][r]=turn(ic[i],r*90);}
  static const int PAD=3;
@@ -55,7 +55,7 @@ vector<Icon>ic;vector<array<Tmpl,4>>up;
  // which pixels are hidden by the items found
  vector<char> cover(const Img&I,const vector<Found>&F){vector<char>m(I.w*I.h,0);int P=IP();for(auto&f:F)for(size_t i=0;i<ic.size();i++)if(ic[i].it==f.it){const Tmpl&t=up[i][f.rot];for(int k=0;k<t.n;k++)for(int dy=-1;dy<=1;dy++)for(int dx=-1;dx<=1;dx++){int x=f.c*P+PAD+t.x[k]+dx,y=f.r*P+PAD+t.y[k]+dy;if(x>=0&&y>=0&&x<I.w&&y<I.h)m[y*I.w+x]=1;}}return m;}
  // class items give the hero away (0 if there are none)
- int heroOf(const vector<Found>&F){int n[9]={};for(auto&f:F)if(IT[f.it].pool>0&&IT[f.it].pool<9&&f.s>.6f)n[IT[f.it].pool]++;int b=0;for(int i=1;i<9;i++)if(n[i]>n[b])b=i;return n[b]>1?b:0;}
+ int heroOf(const vector<Found>&F){int n[16]={};for(auto&f:F)if(IT[f.it].pool>0&&IT[f.it].pool<16&&f.s>.6f)n[IT[f.it].pool]++;int b=0;for(int i=1;i<16;i++)if(n[i]>n[b])b=i;return n[b]>1?b:0;}
  // hue of the visible pixels, cell by cell (bags sit in shadow, so brightness says little), plus how well the seams line up
  vector<Found> bags(const Img&I,const vector<Found>&F){auto m=cover(I,F);int hero=this->hero?this->hero:heroOf(F);int P=IP();vector<Found>A;vector<float>w;for(size_t i=0;i<ic.size();i++)if(IT[ic[i].it].bag)for(int r=0;r<4;r++){const Tmpl&t=up[i][r];int H=(t.h+P/2)/P,W=(t.w+P/2)/P;for(int y=0;y+H<=GH;y++)for(int x=0;x+W<=GW;x++){float a[6][6][7]={};for(int k=0;k<t.n;k++){int X=x*P+PAD+t.x[k],Y=y*P+PAD+t.y[k];if(m[Y*I.w+X])continue;const float*c=I.at(X,Y);if(c[0]+c[1]+c[2]>330)continue;float*q=a[min(5,t.y[k]/P)][min(5,t.x[k]/P)];for(int z=0;z<3;z++){q[z]+=c[z];q[3+z]+=t.raw[k*3+z];}q[6]++;}
     float hue=0,n=0;for(auto&z:SH[ic[i].it][r].c){float*q=a[z.first][z.second];if(q[6]<6)continue;float si=q[0]+q[1]+q[2]+1,st=q[3]+q[4]+q[5]+1,d=0;for(int k=0;k<3;k++){float v=q[k]/si-q[3+k]/st;d+=v*v;}float u=min(1.f,q[6]/40);hue+=u*max(-1.f,1-sqrtf(d)/.055f);n+=u;}

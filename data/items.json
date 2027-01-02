@@ -28764,5 +28764,2195 @@
 "absorb": "",
 "recipe": [],
 "src": ""
+},
+"scrap-metal": {
+"slug": "scrap-metal",
+"pool": "Tink",
+"name": "Scrap Metal",
+"rar": "Common",
+"types": [
+"Part"
+],
+"tyraw": "Common · Part · Accessory",
+"gold": 1,
+"stats": {},
+"eff": "Start of [Dawn]:\nGain 7 [Armor]",
+"lvl": "Start of [Dawn]:\n5% → 100% chance to gain 7 [Armor]",
+"lvladd": "",
+"cells": [
+[
+1,
+1
+]
+],
+"stars": [],
+"other": [],
+"cap": "1×1",
+"tail": "Where to get it\nHob Gang heist reward\nI Saw What You Did step 3 · Tink\nBalance history\nv5.2.0 July 15, 2026 Start of [Dawn]:\nGain 4 → 7 [Armor]\n*Level Bonus*\nWhen time of day changes → Start of [Dawn]:\n% chance to gain 2 → 7 [Armor]\nv0.36 May 21, 2025\nNow slightly less likely to spawn, relative to other Parts\nv0.25.0 November 11, 2024\nNew Recipe: Scrap Metal + Scrap metal = Iron Bar\nv0.22 September 27, 2024\nGain 3 → 4 [Armor]\nv0.14 July 3, 2024 Added with Tink’s release.\nScrap Metal Common · Part · Accessory\n1[Gold] Start of [Dawn]:\nGain 7 [Armor]\nLevel bonus Lv 2–15\nStart of [Dawn]:\n5% → 100% chance to gain 7 [Armor]\nIron Bar Common · Part · Accessory\n3[Gold] When [Star] item activates:\n25% chance to gain 6 [Armor]\nLevel bonus Lv 2–15\nWhen this activates:\n5% → 100% chance to gain 6 [Armor]",
+"absorb": "",
+"recipe": [],
+"src": "Hob Gang heist reward I Saw What You Did step 3 · Tink"
+},
+"gear": {
+"slug": "gear",
+"pool": "Tink",
+"name": "Gear",
+"rar": "Common",
+"types": [
+"Part"
+],
+"tyraw": "Common · Part · Accessory",
+"gold": 2,
+"stats": {},
+"eff": "Start of [Dawn]:\n[Star] items gain +4% faster activations",
+"lvl": "When time of day changes:\n5% → 100% chance [Star] items gain +2% faster activations",
+"lvladd": "",
+"cells": [
+[
+2,
+1
+]
+],
+"stars": [
+[
+1,
+1
+]
+],
+"other": [],
+"cap": "1×1 · 1 star slot",
+"tail": "Where to get it\nTaken from opponents by\nGrab Bag\nBalance history\nv0.16 July 17, 2024\n[Star] Items are 5% → 4% faster\nv0.14 July 3, 2024 Added with Tink’s release.",
+"absorb": "",
+"recipe": [],
+"src": "Taken from opponents by Grab Bag"
+},
+"spring": {
+"slug": "spring",
+"pool": "Tink",
+"name": "Spring",
+"rar": "Common",
+"types": [
+"Part"
+],
+"tyraw": "Common · Part · Accessory",
+"gold": 2,
+"stats": {},
+"eff": "Start of [Dawn]:\n[Star] [Melee][Type Tool] gains +1 [Damage]",
+"lvl": "When time of day changes:\n5% → 100% chance for [Star] [Melee][Type Tool] to gain +1 [Damage]",
+"lvladd": "",
+"cells": [
+[
+2,
+1
+]
+],
+"stars": [
+[
+1,
+1
+]
+],
+"other": [],
+"cap": "1×1 · 1 star slot",
+"tail": "Where to get it\nTaken from opponents by\nGrab Bag\nBalance history\nv7.2.0 October 30, 2026\n[Star]: 0 → 1\nStart of [Dawn]:\nGain 2 [Haste] → [Star] [Melee][Type Tool] gains +1 [Damage]\nLevel Bonus\nWhen time of day changes:\n% chance to gain 1 [Haste] → % chance [Star] [Melee][Type Tool] gains +1 [Damage]\nv4.0.0 March 26, 2026 mentioned in patch notes Theme: Spring is in the air and nature calls! This season, plant your roots, tend your garden, and watch your backpack blossom.\nv0.35 April 28, 2025 Level bonus:\n% chance to gain 4 → 2 [Haste]\nv0.14 July 3, 2024 Added with Tink’s release.\nSpring Common · Part · Accessory\n2[Gold] Start of [Dawn]:\n[Star] [Melee][Type Tool] gains +1 [Damage]\nLevel bonus Lv 2–15\nWhen time of day changes:\n5% → 100% chance for [Star] [Melee][Type Tool] to gain +1 [Damage]",
+"absorb": "",
+"recipe": [],
+"src": "Taken from opponents by Grab Bag"
+},
+"steel-bolts": {
+"slug": "steel-bolts",
+"pool": "Tink",
+"name": "Steel Bolts",
+"rar": "Common",
+"types": [
+"Part"
+],
+"tyraw": "Common · Part · Accessory",
+"gold": 2,
+"stats": {},
+"eff": "Start of [Dawn]:\nGain 1 [Regeneration]",
+"lvl": "When time of day changes:\n5% → 100% chance to heal for 4 [Health]",
+"lvladd": "",
+"cells": [
+[
+1,
+1
+]
+],
+"stars": [],
+"other": [],
+"cap": "1×1",
+"tail": "Where to get it\nTaken from opponents by\nGrab Bag\nBalance history\nv5.0 May 29, 2026 All bolts now have 100% baseline accuracy. They can still miss if something is giving them negative accuracy (eg: [Blind], Morning Fog), but in general: they’re only used when the crossbow already hit, so these will also hit.\nv5.0 May 29, 2026 All bolts now have 100% baseline accuracy. They can still miss if something is giving them negative accuracy (eg: [Blind], Morning Fog), but in general: they’re only used when the crossbow already hit, so these will also hit.\nv0.34.2 April 15, 2025 mentioned in patch notes\nBolts stayed darkened after gaining charges\nv0.33.0 March 20, 2025 mentioned in patch notes\nBolts will no longer light up stars on Morrow’s Rope and Nym’s Quivers\nv0.14 July 3, 2024 Added with Tink’s release.\nMorning Fog Boon\nDuring [Dawn]:\nReduce [Accuracy] of all [Melee][Ranged][Pet] by 35/50/65%\nSteel Bolts Common · Part · Accessory\n2[Gold] Start of [Dawn]:\nGain 1 [Regeneration]\nLevel bonus Lv 2–15\nWhen time of day changes:\n5% → 100% chance to heal for 4 [Health]",
+"absorb": "",
+"recipe": [],
+"src": "Taken from opponents by Grab Bag"
+},
+"spanner": {
+"slug": "spanner",
+"pool": "Tink",
+"name": "Spanner",
+"rar": "Common",
+"types": [
+"Tool"
+],
+"tyraw": "Common · Tool · Melee Weapon",
+"gold": 3,
+"stats": {
+"Damage": "3–5",
+"Cooldown": "2.1s",
+"Accuracy": "75%",
+"Stamina cost": "0.9"
+},
+"eff": "On hit:\nGain 3 [Armor] per [Star] Part\nOn shop entered:\n10% chance to get 1 Part",
+"lvl": "On hit:\n10% → 30% chance to gain 3 [Armor] per [Star] Part",
+"lvladd": "+2 [Damage] · +15% [Crit Chance] · +15% [Crit Damage] · +10% [Accuracy]",
+"cells": [
+[
+2,
+1
+],
+[
+3,
+1
+]
+],
+"stars": [
+[
+1,
+1
+]
+],
+"other": [],
+"cap": "1×2 · 1 star slot",
+"tail": "Where to get it\nTaken from opponents by\nGrab Bag\nBalance history\nv6.2.0 August 28, 2026\n[Star]: 2 → 1\nOn hit:\n50% → 100% chance to gain 2 → 3 [Armor] per [Star] Part\nLevel Bonus\nOn hit:\n% chance to gain 4 [Armor] → 3 [Armor] per [Star] Part\nv5.0 May 29, 2026\n[Accuracy]: 80 % → 75 %\nv0.38 July 15, 2025 On shop entered:\n20 → 10% chance to get 1 Part\nv0.30.0 January 23, 2025 Level Bonus:\nOn hit:\n10% chance to heal for 5/10/15 [Health] → 10/20/30% chance to gain 5 [Armor]\nv0.25.0 November 11, 2024\nAdded [Star] pattern\nStart of combat: Gain 5 max health → On hit: 50% chance to gain 2 [Armor] per [Star] Part\nv0.15 July 10, 2024\n25% → 20% chance to get 1 Part\nv0.14 July 3, 2024 Added with Tink’s release.",
+"absorb": "",
+"recipe": [],
+"src": "Taken from opponents by Grab Bag"
+},
+"toolbox": {
+"slug": "toolbox",
+"pool": "Tink",
+"name": "Toolbox",
+"rar": "Rare",
+"types": [
+"Bag"
+],
+"tyraw": "Rare · Bag",
+"gold": 4,
+"stats": {},
+"eff": "On shop entered:\n+50% chance per [Type Tool] inside to:\nGet 1 Part",
+"lvl": "When time of day changes:\n5% → 100% chance to gain 12 [Max Health]",
+"lvladd": "",
+"cells": [
+[
+1,
+1
+],
+[
+1,
+2
+]
+],
+"stars": [],
+"other": [],
+"cap": "2×1 · 2 star slots",
+"tail": "Balance history\nv7.0.0 September 28, 2026\nRarity: Epic → Rare\nPrice: 8 → 4 [Gold]\nOn shop entered:\nGet 1 → 0 Part\n20% → +50% chance per [Type Tool] inside to get 1 [Type Tool] → get 1 Part\nv5.1.2 June 22, 2026 mentioned in patch notes\n[Tink] Toolbox correctly takes credit in the shop log\nv0.36 May 21, 2025\nCrafted tools have been removed from this item\nUpdated with all shop tools from all heroes\nv0.19 August 20, 2024\n50% chance to get 1 Tool → 20% chance per tool inside to get 1 Tool\nv0.14 July 3, 2024 Added with Tink’s release.\nToolbox Rare · Bag\n4[Gold] On shop entered:\n+50% chance per [Type Tool] inside to:\nGet 1 Part\nLevel bonus Lv 2–15\nWhen time of day changes:\n5% → 100% chance to gain 12 [Max Health]",
+"absorb": "",
+"recipe": [],
+"src": ""
+},
+"pliers": {
+"slug": "pliers",
+"pool": "Tink",
+"name": "Pliers",
+"rar": "Rare",
+"types": [
+"Tool"
+],
+"tyraw": "Rare · Tool · Melee Weapon",
+"gold": 5,
+"stats": {
+"Damage": "4–7",
+"Cooldown": "2.2s",
+"Accuracy": "75%",
+"Stamina cost": "1.2"
+},
+"eff": "On hit:\nRemove 1 [Thorns]\nInflict 1 [Bleed] per [Star] Part\nOn shop entered:\n20% chance to get 1 Part",
+"lvl": "On hit:\n15% → 45% chance to remove 1 [Buff]",
+"lvladd": "+2 [Damage] · +15% [Crit Chance] · +15% [Crit Damage] · +10% [Accuracy]",
+"cells": [
+[
+1,
+2
+],
+[
+2,
+2
+]
+],
+"stars": [
+[
+1,
+1
+],
+[
+1,
+3
+]
+],
+"other": [],
+"cap": "1×2 · 2 star slots",
+"tail": "Where to get it\nHob Gang heist reward\nI Saw What You Did step 2 · Tink\nBalance history\nv6.2.0 August 28, 2026\n[Star]: 3 → 2\nOn hit:\n50% → 100% chance to inflict 1 [Bleed] per [Star] Part\nv5.0 May 29, 2026\n[Accuracy]: 80 % → 75 %\nv0.38 July 15, 2025 2 → 3 [Star]\nOn shop entered:\n40 → 20% chance to get 1 Part\nv0.33.0 March 20, 2025\n(add) Recipe: Wooden Sword + Spring\nv0.26.1 November 30, 2024\nFixed tooltip incorrectly displaying the chance to inflict [Bleed] on hit as 40%\n(Is actually 50%)\nv0.26.0 November 28, 2024\nCooldown: 2.0 → 2.2\nStamina cost: 1.08 → 1.2\nOn hit: 25% → 50% chance to: Inflict 1 [Bleed] per [Star] Part\nOn shop entered: 25% → 40% chance to: Get 1 Part\nv0.25.0 November 11, 2024\nChanged [Star] pattern\nStart of combat: Gain +5% speed per [Star] Part → On hit: 50% chance to: Inflict 1 [Bleed] per [Star] Part\nv0.24 October 24, 2024\nRarity Common → Rare\nPrice 4 → 5 [Gold]\nv0.22 September 27, 2024\nAdded: On Hit: Remove 1 [Thorns]\nCooldown 2.5 → 2.0s [Cooldown]\nv0.14 July 3, 2024 Added with Tink’s release.\nWooden Sword Common · Melee Weapon\n3[Gold] [Damage]Damage 3–5\n[Cooldown]Cooldown 2s\n[Accuracy]Accuracy 75%\n[Stamina]Stamina cost 1\nLevel bonus Lv 5–15\nOn hit:\n10% → 30% chance to gain 1 [Stamina]\nSpring Common · Part · Accessory\n2[Gold] Start of [Dawn]:\n[Star] [Melee][Type Tool] gains +1 [Damage]\nLevel bonus Lv 2–15\nWhen time of day changes:\n5% → 100% chance for [Star] [Melee][Type Tool] to gain +1 [Damage]",
+"absorb": "",
+"recipe": [
+"Wooden Sword",
+"Spring"
+],
+"src": "Hob Gang heist reward I Saw What You Did step 2 · Tink"
+},
+"screwsmacker": {
+"slug": "screwsmacker",
+"pool": "Tink",
+"name": "Screwsmacker",
+"rar": "Rare",
+"types": [
+"Tool"
+],
+"tyraw": "Rare · Tool · Melee Weapon",
+"gold": 5,
+"stats": {
+"Damage": "2–6",
+"Cooldown": "2.1s",
+"Accuracy": "75%",
+"Stamina cost": "1.05"
+},
+"eff": "On hit:\nRemove 1 [Buff]\nOn shop entered:\n20% chance to get 1 Part",
+"lvl": "On hit:\n15% → 45% chance to remove 1 [Buff]",
+"lvladd": "+2 [Damage] · +15% [Crit Chance] · +15% [Crit Damage] · +10% [Accuracy]",
+"cells": [
+[
+1,
+1
+],
+[
+2,
+1
+]
+],
+"stars": [],
+"other": [],
+"cap": "1×2",
+"tail": "Where to get it\nTaken from opponents by\nIt Fell Off A Sleigh\nMagnetronic Retrieval Rod\nHob Gang heist reward\nI Saw What You Did step 3 · Tink\nBalance history\nv7.0.0 September 28, 2026\n[Cooldown]: 2.4 → 2.1\n[Stamina]: 1.2 → 1.05\n[Damage]: 4-8 → 2-6\nStart of [Dawn]:\nGain +10% → +0% faster attacks per [Star] Part\nv5.0 May 29, 2026\n[Accuracy]: 85 % → 75 %\nv0.38 July 15, 2025 On shop entered:\n40 → 20% chance to get 1 Part\nv0.26.0 November 28, 2024\nDamage: 3-7 → 4-8\nCooldown: 1.9 → 2.4\nStamina cost: 0.8 → 1.2\nv0.25.0 November 11, 2024\nAdded [Star] pattern\nCooldown [Cooldown] 1.7 → 1.9s\nAdded: Start of combat: Gain +10% speed per [Star] Part\nv0.22 September 27, 2024\nDamage 3-6 → 3-7 [Damage]\nv0.15 July 10, 2024\n50% → 40% chance to get 1 Part\nv0.14 July 3, 2024 Added with Tink’s release.",
+"absorb": "",
+"recipe": [],
+"src": "Taken from opponents by It Fell Off A Sleigh Magnetronic Retrieval Rod Hob Gang heist reward I Saw What You Did step 3 · Tink"
+},
+"clockwork": {
+"slug": "clockwork",
+"pool": "Tink",
+"name": "Clockwork",
+"rar": "Rare",
+"types": [
+"Part"
+],
+"tyraw": "Rare · Part · Accessory",
+"gold": 6,
+"stats": {},
+"eff": "Start of [Dawn][Day][Dusk][Night]:\n[Star] items gain +60% faster activations for 1 second",
+"lvl": "When time of day changes:\n5% → 100% chance [Star] items gain +60% faster activations for 1 second",
+"lvladd": "",
+"cells": [
+[
+2,
+2
+]
+],
+"stars": [
+[
+1,
+1
+],
+[
+1,
+3
+]
+],
+"other": [],
+"cap": "1×1 · 2 star slots",
+"tail": "Where to get it\nTaken from opponents by\nIt Fell Off A Sleigh\nMagnetronic Retrieval Rod\nBalance history\nv4.0.2 April 7, 2026\nPrice: 8 → 6 [Gold]\nStart of [Dawn], [Day], [Dusk], [Night]:\n[Star] items gain +80% → +60% faster activations for 1 second\n*Level Bonus*\nWhen time of day changes:\n[Star] items gain +40% → +60% faster activations for 1 second\nv4.0.0 March 26, 2026 Start of [Dawn] → Start of [Dawn],[Day],[Dusk],[Night]:\n[Star] items gain +8% faster activations → [Star] items gain +80% faster activations for 1 second\nLevel Bonus (Replaced)\nStart of [Dawn],[Day],[Dusk],[Night]:\n% chance [Star] items gain +40% faster activations for 1 second\nv0.16 July 17, 2024\n[Star] Items are 10% → 8% faster\nv0.15 July 10, 2024\nSpeed Increase 15% → 10%\nRemoved 2 [Star]\nv0.14 July 3, 2024 Added with Tink’s release.",
+"absorb": "",
+"recipe": [],
+"src": "Taken from opponents by It Fell Off A Sleigh Magnetronic Retrieval Rod"
+},
+"arcane-core": {
+"slug": "arcane-core",
+"pool": "Tink",
+"name": "Arcane Core",
+"rar": "Epic",
+"types": [
+"Part"
+],
+"tyraw": "Epic · Part · Accessory",
+"gold": 8,
+"stats": {
+"Cooldown": "4.2s"
+},
+"eff": "Every 4.2 seconds:\nGain 2 [Mana] per [Star] [Melee][Ranged][Pet]\n[Star] [Melee][Ranged][Pet] gains +5% faster attacks",
+"lvl": "Every 4.2 seconds:\n5% → 100% chance to gain 2 [Mana] per [Star] [Melee][Ranged][Pet]",
+"lvladd": "",
+"cells": [
+[
+1,
+3
+]
+],
+"stars": [
+[
+1,
+1
+],
+[
+1,
+2
+],
+[
+1,
+4
+],
+[
+1,
+5
+]
+],
+"other": [],
+"cap": "1×1 · 4 star slots",
+"tail": "Where to get it\nTaken from opponents by\nIt Fell Off A Sleigh\nMagnetronic Retrieval Rod\nHob Gang heist reward\nThe Scrapyard Scam step 4 · Tink\nBalance history\nv4.0.0 March 26, 2026\nPrice: 11 → 8 [Gold]\nEvery 4.2 seconds:\nGain 1 → 2 [Mana] per [Star] [Melee][Ranged][Pet]\n[Star] [Melee][Ranged][Pet] gains +5% faster attacks\nOn [Star] [Melee][Ranged][Pet] hit:\n25% → 0% chance to gain 2 → 0 [Mana]\nv0.38 July 15, 2025 On [Star] [Melee][Ranged][Pet] hit:\n50% → 25% chance to gain 2 [Mana]\nv0.37 June 18, 2025 (Remove) Start of [Dawn]:\nGain 6 [Mana]\nEvery 4.6 → 4.2 seconds:\nGain 3 [Mana] → Gain 1 [Mana] per [Star] [Melee][Ranged][Pet]\n[Star] [Melee][Ranged][Pet] gain +5% faster attacks\n(Add) On [Star] [Melee][Ranged][Pet] hit:\n50% chance to gain 2 [Mana]\nv0.30.0 January 23, 2025 Every 4.6 seconds:\nUse 16 → 0 [Mana] (meaning the effect just happens for free)\n[Star] [Melee][Ranged] → [Melee][Ranged][Pet] gains +5% faster attacks\nv0.14 July 3, 2024 Added with Tink’s release.",
+"absorb": "",
+"recipe": [],
+"src": "Taken from opponents by It Fell Off A Sleigh Magnetronic Retrieval Rod Hob Gang heist reward The Scrapyard Scam step 4 · Tink"
+},
+"elemental-core": {
+"slug": "elemental-core",
+"pool": "Tink",
+"name": "Elemental Core",
+"rar": "Legendary",
+"types": [
+"Part"
+],
+"tyraw": "Legendary · Part · Accessory",
+"gold": 10,
+"stats": {
+"Cooldown": "4.6s"
+},
+"eff": "Start of [Dawn]:\nGain 30 [Armor]\nEvery 4.6 seconds:\nInflict 1 [Burn], 1 [Slow], 1 [Poison]\nOn [Star] [Melee][Ranged][Pet] hit:\n45% chance to:\nUse 1 [Mana] to inflict 1 [Burn], 1 [Slow], 1 [Poison]",
+"lvl": "Every 4.6 seconds:\n5% → 100% chance to inflict 1 [Burn], 1 [Slow], 1 [Poison]",
+"lvladd": "",
+"cells": [
+[
+2,
+2
+]
+],
+"stars": [
+[
+1,
+2
+],
+[
+2,
+1
+],
+[
+2,
+3
+],
+[
+3,
+2
+]
+],
+"other": [],
+"cap": "1×1 · 4 star slots",
+"tail": "Where to get it\nHob Gang heist reward\nI Saw What You Did step 4 · Tink\nBalance history\nv7.0.0 September 28, 2026\nPrice: 12 → 10 [Gold]\nOn [Star] [Melee][Ranged][Pet] hit:\n60% → 45% chance to inflict [Debuff]s\nv0.38 July 15, 2025 On [Star] [Melee][Ranged][Pet] hit:\n100 → 60% chance to use 2 → 1 [Mana] to inflict 1 [Burn], 1 [Chill], 1 [Poison]\nv0.37 June 18, 2025 On [Star] [Melee][Ranged][Pet] hit:\n(Remove) 50% chance to inflict 1 [Burn], 1 [Chill], or 1 [Poison]\n(Add) Use 2 [Mana] to inflict 1 [Burn], 1 [Chill], and 1 [Poison]\nv0.30.0 January 23, 2025 Every 4.6 seconds:\nGain 6 [Armor] → Inflict 1 [Burn], 1 [Chill], and 1 [Poison]\nOn [Star] [Melee][Ranged] → [Melee][Ranged][Pet] hit:\n50% chance to inflict 1 [Burn], 1 [Chill], or 1 [Poison]\nv0.16 July 17, 2024\nRemoved 4 [Star]\nv0.14 July 3, 2024 Added with Tink’s release.",
+"absorb": "",
+"recipe": [],
+"src": "Hob Gang heist reward I Saw What You Did step 4 · Tink"
+},
+"big-clockwork-bomb": {
+"slug": "big-clockwork-bomb",
+"pool": "Tink",
+"name": "Big Clockwork Bomb",
+"rar": "Unique",
+"types": [
+"Bomb"
+],
+"tyraw": "Unique · Bomb · Accessory",
+"gold": 10,
+"stats": {
+"Cooldown": "12s"
+},
+"eff": "Start of [Dawn]:\nReduce [Cooldown] by 0.5 seconds per [Star] Bomb\nEvery 12 seconds:\nInflict 10 [Burn]\nUse 2 [Mana] to inflict 8 [Burn]\nUse 3 [Mana] to inflict 6 [Burn]\nUse 4 [Mana] to inflict [Stun] for 1 second",
+"lvl": "When this explodes:\n5% → 100% chance to explode a second time",
+"lvladd": "",
+"cells": [
+[
+2,
+2
+],
+[
+3,
+1
+],
+[
+3,
+2
+],
+[
+4,
+1
+],
+[
+4,
+2
+]
+],
+"stars": [
+[
+1,
+1
+],
+[
+1,
+2
+],
+[
+1,
+3
+],
+[
+2,
+1
+],
+[
+2,
+3
+]
+],
+"other": [],
+"cap": "2×3 · 5 star slots",
+"tail": "Balance history\nv3.0.2 February 3, 2026 mentioned in patch notes\nBig Clockwork Bomb fixed the opportunity to activate an extra time. Will not spend mana to stun an already stunned opponent.\nv3.0.0 January 30, 2026 When time of day changes: → Start of [Dawn]:\nReduce [Cooldown] by 0.5 seconds per [Star] Bomb\nEvery 12 seconds:\nInflict 14 → 10 [Burn]\nUse 2 [Mana] to inflict 12 → 8 [Burn]\nUse 3 [Mana] to inflict 10 → 6 [Burn]\nUse 4 [Mana] to inflict [Stun] for 1 second\nLevel Bonus\nEvery 12 seconds → When this explodes:\n% chance to inflict 2 [Burn] per [Star] Bomb → explode a second time\nv2.2.0 January 11, 2026 When time of day changes:\nReduce [Cooldown] by 0.5 seconds per [Star] Boomer → [Star] Bomb\nLevel Bonus\nEvery 12 seconds:\n% chance to inflict 2 [Burn] per [Star] Boomer → [Star] Bomb\nv2.2.0 January 10, 2026 mentioned in patch notes\nFixed Big Clockwork Bomb level up bonus not working\nv2.1 December 4, 2025 Every 12 seconds:\nInflict 14 [Burn] (was: 20)\nUse 2 [Mana] to inflict 12 [Burn] (was: 8)\nUse 3 [Mana] to inflict 10 [Burn] (was: 6)\nv1.0.3 October 9, 2025 Every 12 seconds:\nInflict 20 [Burn] (was: 24)\nUse 4 [Mana] to inflict [Stun] for 1.0s (was: inflict 4 [Burn])\nv0.37 June 18, 2025 Reworked\n(Added)When time of day changes:\nReduce [Cooldown] by 0.5 second per [Star] Boomer\nEvery 10.2 seconds → 12 seconds:\n(Removed) Deal 42 [Damage]\nInflict 6 [Burn] per [Star] Clockwork → Inflict 24 [Burn]\n(Added) Use 2 [Mana] to inflict 8 [Burn]\n(Added) Use 3 [Mana] to inflict 6 [Burn]\n(Added) Use 4 [Mana] to inflict 4 [Burn]\n(Removed) On shop entered:\n25% chance to get 1 Clockwork\nv0.31 February 19, 2025 (New) On shop entered:\n25% chance to get 1 Clockwork\nv0.27 December 11, 2024\nCooldown 12.6→10.2 [Cooldown] seconds\nInflict 4→6 [Burn] per [Star] Clockwork\nv0.15 July 10, 2024 mentioned in patch notes\nFixed issue with Big Clockwork Bomb, Boomer, and Ice Age Boomer ignoring armor\nv0.14 July 3, 2024 Added with Tink’s release.\nBig Clockwork Bomb Unique · Bomb · Accessory\n10[Gold] [Cooldown]Cooldown 12s\nStart of [Dawn]:\nReduce [Cooldown] by 0.5 seconds per [Star] Bomb\nEvery 12 seconds:\nInflict 10 [Burn]\nUse 2 [Mana] to inflict 8 [Burn]\nUse 3 [Mana] to inflict 6 [Burn]\nUse 4 [Mana] to inflict [Stun] for 1 second\nLevel bonus Lv 2–15\nWhen this explodes:\n5% → 100% chance to explode a second time\nClockwork Rare · Part · Accessory\n6[Gold] Start of [Dawn][Day][Dusk][Night]:\n[Star] items gain +60% faster activations for 1 second\nLevel bonus Lv 2–15\nWhen time of day changes:\n5% → 100% chance [Star] items gain +60% faster activations for 1 second\nBoomer Epic · Bomb · Accessory\n9[Gold] After 12 seconds:\nDeal 31 [Damage]\nInflict 17 [Burn]\nLevel bonus Lv 2–15\nAfter 12 seconds:\n5% → 100% chance to explode a second time\nCraft: Clockwork + Spring + Scrap Metal\nIce Age Boomer Mythic · Bomb · Accessory\n18[Gold] After 12 seconds:\nDeal 51 [Damage]\nInflict 25 [Slow] and 19 [Burn]\nLevel bonus Lv 2–15\nAfter 12 seconds:\n5% → 100% chance to explode a second time\nCraft: Boomer + Frost Bolts",
+"absorb": "",
+"recipe": [],
+"src": ""
+},
+"core-reactor": {
+"slug": "core-reactor",
+"pool": "Tink",
+"name": "Core Reactor",
+"rar": "Unique",
+"types": [
+"Accessory"
+],
+"tyraw": "Unique · Accessory",
+"gold": 10,
+"stats": {
+"Cooldown": "3.8s"
+},
+"eff": "Every 3.8 seconds:\nGain 3 [Regeneration], 2 [Empower] and 2 [Stamina]\nOn every 5 [Star] [Type Tool] activations:\nThis goes +20% faster",
+"lvl": "On every 5 [Star] [Type Tool] activations:\n5% → 100% chance this goes +30% faster",
+"lvladd": "",
+"cells": [
+[
+2,
+2
+],
+[
+3,
+2
+],
+[
+4,
+2
+]
+],
+"stars": [
+[
+1,
+1
+],
+[
+1,
+2
+],
+[
+1,
+3
+],
+[
+2,
+1
+],
+[
+2,
+3
+],
+[
+3,
+1
+],
+[
+3,
+3
+],
+[
+4,
+1
+],
+[
+4,
+3
+],
+[
+5,
+1
+],
+[
+5,
+2
+],
+[
+5,
+3
+]
+],
+"other": [],
+"cap": "1×3 · 12 star slots",
+"tail": "Balance history\nv7.0.0 September 28, 2026\n[Cooldown]: 6.0 → 3.8\nOn every 5 [Star] [Type Tool] activations:\nThis goes +30% → +20% faster\nv6.2.0 August 28, 2026 Every 6 seconds:\nGain 2 → 3 [Regeneration], 2 [Empower], and 2 [Stamina]\nv5.2.1 July 19, 2026 *Level Bonus*\nOn every 5 [Star] [Type Tool] activations:\nThis goes +25% → +30% faster\nv5.2.0 July 15, 2026 On every 5 [Star] [Type Tool] activations:\nThis goes +25% → +30% faster\nv3.1.0 February 23, 2026 Every 8 → 6 seconds:\nGain 2 [Regeneration], 1 → 2 [Empower], and 0 → 2 [Stamina]\nLevel Bonus (new)\nOn [Star] [Type Tool] activation:\n% chance this goes +5% faster\nv3.0.0 January 30, 2026 Every 8 seconds:\nGain 2 [Regeneration] → and 1 [Empower]\nGain 10 → 0 [Empower] for 2.5 seconds\nv1.0.0 September 11, 2025\nNo longer does anything at [Dawn] (was: 20% faster per [Star] [Type Tool])\nNow goes 5% faster each activation of [Star] [Type Tool]\nv0.38 July 15, 2025 Every 8 seconds:\nGain 10 [Empower] for 2 → 2.5 seconds\n👀\nv0.37 June 18, 2025 (Add) Start of [Dawn]:\nThis goes 20% faster per [Star] [Type Tool]\nEvery 8 seconds:\nGain 2 [Regeneration]\nGain 5 [Empower] per [Star] [Type Tool] for 2 seconds → Gain 10 [Empower] for 2 seconds\n(Remove) On shop entered:\nGet 2 Parts\nv0.16 July 17, 2024\nCooldown 6 → 8s [Cooldown]\nGain 10 → 5 [Empower] for 1.5 → 2 seconds per [Star] Tool\nv0.15 July 10, 2024\nGain 2 → 10 [Empower] per [Star] Tool for 3 → 1.5 seconds\nv0.15 July 10, 2024 mentioned in patch notes\nFixed misc. issues with Core Reactor stars\nv0.14 July 3, 2024 Added with Tink’s release.\nCore Reactor Unique · Accessory\n10[Gold] [Cooldown]Cooldown 3.8s\nEvery 3.8 seconds:\nGain 3 [Regeneration], 2 [Empower] and 2 [Stamina]\nOn every 5 [Star] [Type Tool] activations:\nThis goes +20% faster\nLevel bonus Lv 2–15\nOn every 5 [Star] [Type Tool] activations:\n5% → 100% chance this goes +30% faster",
+"absorb": "",
+"recipe": [],
+"src": ""
+},
+"edge-calibrator": {
+"slug": "edge-calibrator",
+"pool": "Tink",
+"name": "Edge Calibrator",
+"rar": "Unique",
+"types": [
+"Tool"
+],
+"tyraw": "Unique · Tool · Pet",
+"gold": 10,
+"stats": {
+"Damage": "14–20",
+"Cooldown": "2.2s",
+"Accuracy": "75%"
+},
+"eff": "Start of [Dawn]:\n[Star] [Melee][Type Tool] gain +20% [Crit Chance]\nOn [Star] [Type Tool] hit:\n40% chance for this and all [Star] [Melee][Type Tool] to gain +2 [Damage]",
+"lvl": "When this gives +[Damage]:\n5% → 100% chance to inflict 3 [Bleed]",
+"lvladd": "",
+"cells": [
+[
+2,
+2
+],
+[
+2,
+4
+],
+[
+3,
+2
+],
+[
+3,
+3
+],
+[
+3,
+4
+]
+],
+"stars": [
+[
+1,
+2
+],
+[
+1,
+3
+],
+[
+1,
+4
+],
+[
+2,
+1
+],
+[
+2,
+5
+]
+],
+"other": [],
+"cap": "3×2 · 5 star slots",
+"tail": "Balance history\nv7.0.0 September 28, 2026\nType: Added [Type Tool]\n[Star] pattern adjusted\nv6.1.0 August 6, 2026\n[Damage]: 7-10 → 14-20\nv5.0 May 29, 2026 Start of [Dawn]:\n[Star] [Type Tool] → and [Melee] gain +20% [Crit Chance]\nOn [Star] [Type Tool] hit:\n40% chance for ( → this and) all [Star] [Type Tool] → and [Melee] to gain +2 [Damage]\nv3.0.2 February 3, 2026 mentioned in patch notes\nEdge Calibrator Level Bonus not completely transitioned from Weapon to Item style. Increased Bleed amount to match previous patch notes.\nv3.0.0 January 30, 2026 Level Bonus (new)\nWhen this gives +[Damage]:\n% chance to inflict 3 [Bleed]\nMoved from Weapon bonuses to Standard bonuses (no more bonus [Damage], [Accuracy], etc)\nv0.16 July 17, 2024\nChanged [Star] Weapons → [Star] Tools\nv0.15 July 10, 2024\n50% → 40% chance to give +2 [Damage]\nv0.14 July 3, 2024 Added with Tink’s release.\nEdge Calibrator Unique · Tool · Pet\n10[Gold] [Damage]Damage 14–20\n[Cooldown]Cooldown 2.2s\n[Accuracy]Accuracy 75%\nStart of [Dawn]:\n[Star] [Melee][Type Tool] gain +20% [Crit Chance]\nOn [Star] [Type Tool] hit:\n40% chance for this and all [Star] [Melee][Type Tool] to gain +2 [Damage]\nLevel bonus Lv 2–15\nWhen this gives +[Damage]:\n5% → 100% chance to inflict 3 [Bleed]",
+"absorb": "",
+"recipe": [],
+"src": ""
+},
+"mechanized-armor": {
+"slug": "mechanized-armor",
+"pool": "Tink",
+"name": "Mechanized Armor",
+"rar": "Unique",
+"types": [
+"Armor"
+],
+"tyraw": "Unique · Armor",
+"gold": 10,
+"stats": {
+"Cooldown": "3.6s"
+},
+"eff": "Start of [Dawn]:\nReduce [Damage] taken by 4% per [Star] Part\nEvery 3.6 seconds:\nGain 4 [Armor] per [Star] Part\nOn [Star] [Type Tool] hit:\n25% chance to gain 12 [Armor]",
+"lvl": "Every 3.6 seconds:\n5% → 100% chance to gain 8 [Armor] per [Star] Part",
+"lvladd": "",
+"cells": [
+[
+1,
+3
+],
+[
+1,
+4
+],
+[
+2,
+3
+],
+[
+2,
+4
+]
+],
+"stars": [
+[
+1,
+1
+],
+[
+1,
+2
+],
+[
+1,
+5
+],
+[
+1,
+6
+],
+[
+2,
+1
+],
+[
+2,
+2
+],
+[
+2,
+5
+],
+[
+2,
+6
+]
+],
+"other": [],
+"cap": "2×2 · 8 star slots",
+"tail": "Balance history\nv7.2.0 October 30, 2026 Level Bonus\nEvery 3.6 seconds:\n% chance to gain 6 → 8 [Armor] per [Star] Part\nv3.0.0 January 30, 2026 Start of [Dawn]:\nReduce [Damage] taken by 3% → 4% per [Star] Part\nEvery 3.6 seconds:\nGain 6 → 4 [Armor] per [Star] Part\nOn [Star] [Type Tool] hit:\n25% chance to gain 10 → 12 [Armor]\nv1.0.3 October 9, 2025\n[Star]s: 8 (was: 10)\nStart of [Dawn]:\nReduce [Damage] taken by 3% per [Star] Part (was: 2%)\nEvery 3.6 seconds:\nGain 6 [Armor] per [Star] Part\nv0.37 June 18, 2025 (Add) Start of [Dawn]:\nReduce [Damage] taken by 2% per [Star] Part\nhttps://tenor.com/view/hahaha-thats-all-folks-looney-tunes-the-end-gif-5945155\nv0.26.1 November 30, 2024\nChanged: Every 3.6 seconds: Gain 6 → 5 [Armor] per [Star] Part\n(Was unintentionally left unchanged)\nv0.26.0 November 28, 2024\nOn [Star] Tool hit: 25% chance to: Gain 12 → 10 [Armor]\nEvery 3 → 3.6 seconds: Gain 6 → 5 [Armor] per [Star] Part\nv0.21 September 17, 2024 New item — added to the game in this update.",
+"absorb": "",
+"recipe": [],
+"src": ""
+},
+"parts-satchel": {
+"slug": "parts-satchel",
+"pool": "Tink",
+"name": "Parts Satchel",
+"rar": "Unique",
+"types": [
+"Bag"
+],
+"tyraw": "Unique · Bag",
+"gold": 10,
+"stats": {},
+"eff": "On [Type Tool] inside hit:\n20% chance to gain 2 [Armor] per Part inside\nOn shop entered:\nIf there is a [Type Tool] inside:\nGet 1 Part",
+"lvl": "When time of day changes:\n+5% → 100% chance to gain 4 [Armor] per item inside",
+"lvladd": "",
+"cells": [
+[
+1,
+1
+],
+[
+1,
+2
+],
+[
+2,
+1
+],
+[
+2,
+2
+],
+[
+3,
+1
+],
+[
+3,
+2
+]
+],
+"stars": [],
+"other": [],
+"cap": "2×3 · 6 star slots",
+"tail": "Balance history\nv8.0.0 November 20, 2026 On shop entered:\nIf there is a Part → [Type Tool] inside:\nGet 1 Part\nv1.0.0 September 11, 2025\nLevel Bonus now gains 4 [Armor] instead of 1 [Haste] or 1 [Regeneration]\nv0.38 July 15, 2025 (Added) On [Type Tool] inside hit:\n20% chance to gain 2 [Armor] per Part inside\nOn shop entered:\n(Removed) 20% chance per [Type Tool] inside to get 1 Part\n(Added) If there is a Part inside:\nGet 1 Part\nv0.36 May 21, 2025 mentioned in patch notes\nParts Satchel now only spawns parts per [Type Tool] inside\nv0.35 April 28, 2025\nChance to spawn parts is now more regular\nv0.15 July 10, 2024\n25% → 20% chance to get 1 Part\nv0.14 July 3, 2024 Added with Tink’s release.\nParts Satchel Unique · Bag\n10[Gold] On [Type Tool] inside hit:\n20% chance to gain 2 [Armor] per Part inside\nOn shop entered:\nIf there is a [Type Tool] inside:\nGet 1 Part\nLevel bonus Lv 2–15\nWhen time of day changes:\n+5% → 100% chance to gain 4 [Armor] per item inside",
+"absorb": "",
+"recipe": [],
+"src": ""
+},
+"portable-siege-engine": {
+"slug": "portable-siege-engine",
+"pool": "Tink",
+"name": "Portable Siege Engine",
+"rar": "Unique",
+"types": [
+"Tool"
+],
+"tyraw": "Unique · Tool · Accessory",
+"gold": 10,
+"stats": {
+"Cooldown": "4s"
+},
+"eff": "Every 4 seconds:\n[Star] [Type Mineral] gains +4 [Damage]\n[Star] [Type Mineral] triggers an extra attack\nInflict 2 [Bleed] per [Star] Part\nOn shop entered:\nFind a special rock!",
+"lvl": "Every 4 seconds:\n5% → 100% chance this gains +8% faster activations",
+"lvladd": "",
+"cells": [
+[
+1,
+1
+],
+[
+1,
+2
+],
+[
+2,
+2
+]
+],
+"stars": [
+[
+1,
+3
+],
+[
+1,
+4
+],
+[
+1,
+5
+],
+[
+1,
+6
+],
+[
+2,
+3
+],
+[
+2,
+4
+],
+[
+2,
+5
+],
+[
+2,
+6
+]
+],
+"other": [],
+"cap": "2×2 · 8 star slots",
+"tail": "What it makes\nCreates\nRock\nCrystal Shard\nLava Rock\nBalance history\nv8.0.0 November 20, 2026\nType: [Type Accessory] → added [Type Tool]\nv5.0 May 29, 2026 On shop entered:\nFind 0 → 1 special rock!\nv2.1 December 4, 2025\n[Cooldown]: 4 seconds (was: 6)\nv1.0.0 September 11, 2025\nNow gives [Star] [Type Mineral] +4 [Damage] per volley (was: +2)\nv0.38 July 15, 2025 (Removed) Start of [Dawn]: This goes +15% faster per [Star] Part\nEvery 6 seconds:\n[Star] [Type Mineral] triggers an extra attack\n(Added) [Star] [Type Mineral] gains +2 [Damage]\n(Added) Inflict 2 [Bleed] per [Star] Part\nv0.37 June 18, 2025 (Add) Start of [Dawn]:\nThis goes +15% faster per [Star] Part\nEvery 6.2 → 6.0 seconds:\n[Star] [Type Mineral] triggers an extra attack\n(Remove) [Star] [Type Mineral] gains +2 [Damage]\n(Remove) Deal 3-7 [Damage] and inflict 2 [Bleed] per [Star] Part\n(Remove) This gains +8% faster activations\nv0.35 April 28, 2025\nChanged all instances of [Star] Rock to [Star] [Type Mineral]\nv0.31.4 February 26, 2025 mentioned in patch notes\nFixed Portable Siege Engine breaking if combined with Exhaustion Stone\nv0.27.1 December 13, 2024\nEvery 6.2 seconds:\n[Star] Rocks and Boulders gain +4 → 2 [Damage]\nAdded: Deal 3-7 [Damage] and inflict 2 [Bleed] per [Star] Part\nThis gains +10 → 8% faster activations\nRemoved: On shop entered: Get 1 Rock\nv0.27 December 11, 2024\nAdded: Every 6.2 seconds: Gain +10% faster activation\nAdded: Every 6.2 seconds: [Star] Rocks and Boulders gain +4 [Damage]\nAdded: On shop entered: Get 1 Rock\nv0.14 July 3, 2024 Added with Tink’s release.\nRock Common · Mineral · Ranged Weapon\n1[Gold] [Damage]Damage 3–6\n[Cooldown]Cooldown 4s\n[Accuracy]Accuracy 60%\n[Potion]Uses 1\nOn hit:\nRemove 5 [Armor]\nCan only be thrown once per battle\nLevel bonus Lv 5–15\nOn hit:\n10% → 30% chance to [Disable] an enemy item for 1 second\nPortable Siege Engine Unique · Tool · Accessory\n10[Gold] [Cooldown]Cooldown 4s\nEvery 4 seconds:\n[Star] [Type Mineral] gains +4 [Damage]\n[Star] [Type Mineral] triggers an extra attack\nInflict 2 [Bleed] per [Star] Part\nOn shop entered:\nFind a special rock!\nLevel bonus Lv 2–15\nEvery 4 seconds:\n5% → 100% chance this gains +8% faster activations\nExhaustion Stone Relic · Mineral · Accessory\n16[Gold] [Cooldown]Cooldown 3.3s\nStart of [Dawn]:\nOpponent [Fatigue] starts 2 seconds earlier per [Star] [Ranged]\nEvery 3.3 seconds:\nGain 3 [Armor] per [Star] [Ranged]\nLevel bonus Lv 1–10\nEvery 3.3 seconds:\n10% → 100% chance to gain 4 [Armor] per [Star] [Ranged]",
+"absorb": "",
+"recipe": [],
+"src": ""
+},
+"potion-mixer": {
+"slug": "potion-mixer",
+"pool": "Tink",
+"name": "Potion Mixer",
+"rar": "Unique",
+"types": [
+"Accessory"
+],
+"tyraw": "Unique · Accessory",
+"gold": 10,
+"stats": {},
+"eff": "On [Star] [Type Potion] consumed:\nGain 2 [Buff]\n25% chance to restore 1 use to 2 [Star] [Type Potion]\nOn shop entered:\nGet 1 [Type Potion]",
+"lvl": "On [Star] [Type Potion] consumed:\n5% → 100% chance to gain 3 [Buff]",
+"lvladd": "",
+"cells": [
+[
+3,
+2
+],
+[
+3,
+3
+],
+[
+4,
+2
+],
+[
+4,
+3
+]
+],
+"stars": [
+[
+1,
+1
+],
+[
+1,
+4
+],
+[
+2,
+1
+],
+[
+2,
+4
+],
+[
+3,
+1
+],
+[
+3,
+4
+],
+[
+4,
+1
+],
+[
+4,
+4
+],
+[
+5,
+1
+],
+[
+5,
+4
+],
+[
+6,
+1
+],
+[
+6,
+4
+]
+],
+"other": [],
+"cap": "2×2 · 12 star slots",
+"tail": "Balance history\nv7.1.1 October 13, 2026 mentioned in patch notes [Debuff] after 10 hits. Toadstool Targe, Potion Mixer and Axolotl Familiar\nPotion Mixer: Now activates every time properly instead of only when it restores a potion use\nv5.2.0 July 15, 2026 On [Star] [Type Potion] consumed:\n20% → 25% chance to restore 1 use to 2 [Star] [Type Potion]\n*Level Bonus*\nOn [Star] [Type Potion] consumed:\n% chance to gain 2 → 3 [Buff]\nv5.0 May 29, 2026 On [Star] [Type Potion] consumed:\nGain 0 → 2 [Buff]\nv3.1.0 February 23, 2026 On [Star] [Type Potion] consumed:\n30% → 20% chance to restore 1 use (to that → to 2) [Star] [Type Potion]s\nv3.0.0 January 30, 2026\n[Star]s: 6 → 12\nUpdated [Star] layout\nv2.2.0 January 11, 2026\nNo longer generates any common [Type Potion]\nv0.24 October 24, 2024\nOn shop entered: Get 1 Potion → Get 1 advanced Potion *(No Water Potion)*\nv0.14 July 3, 2024 Added with Tink’s release.\nToadstool Targe Epic · Armor · Fungus\n8[Gold] Start of [Dawn]:\nGain 30 [Armor]\nWhen hit ([Melee][Ranged][Pet]):\n35% chance to:\nBlock 10 [Damage]\nInflict 1 [Poison]\nLevel bonus Lv 2–15\nWhen blocking [Damage]:\n5% → 100% chance to block another 14 [Damage]\nCraft: Sturdy Targe + Rotcap\nPotion Mixer Unique · Accessory\n10[Gold] On [Star] [Type Potion] consumed:\nGain 2 [Buff]\n25% chance to restore 1 use to 2 [Star] [Type Potion]\nOn shop entered:\nGet 1 [Type Potion]\nLevel bonus Lv 2–15\nOn [Star] [Type Potion] consumed:\n5% → 100% chance to gain 3 [Buff]\nAxolotl Familiar Unique · Pet\n10[Gold] [Damage]Damage 12–19\n[Cooldown]Cooldown 2.5s\n[Accuracy]Accuracy 75%\nStart of [Dawn][Day][Dusk][Night]:\nGain 4 [Regeneration]\nWhen you heal:\nHeal another 2 [Health]\nOn shop entered:\nIncrease [Regeneration] gained by 2 permanently\nLevel bonus Lv 2–15\nWhen you heal:\n5% → 100% chance to heal another 8 [Health] instead\nWater Potion Common · Potion\n1[Gold] [Potion]Uses 1\n[Cooldown]Cooldown 0.4s\nHealth below 50% or 3 [Burn] on you:\nCleanse 3 [Burn]\nHeal for 6 [Health]\nLevel bonus Lv 2–15\nWhen consumed:\n5% → 100% chance to cleanse 1 [Burn] per second for 5 seconds",
+"absorb": "",
+"recipe": [],
+"src": ""
+},
+"rustjaw-shredder": {
+"slug": "rustjaw-shredder",
+"pool": "Tink",
+"name": "Rustjaw Shredder",
+"rar": "Unique",
+"types": [
+"Pet"
+],
+"tyraw": "Unique · Pet",
+"gold": 10,
+"stats": {
+"Damage": "6–16",
+"Cooldown": "4.2s",
+"Crit chance": "10%",
+"Accuracy": "75%"
+},
+"eff": "Start of [Dawn]:\nGain 25 [Armor] per absorbed Part\nGain +15% faster attacks per absorbed Part\nOn hit:\nInflict 3 [Bleed]\nOn shop entered:\nGet 1 Part\nAbsorb 2 [Star] Parts\n^ No Parts absorbed yet",
+"lvl": "When absorbing parts:\n30% → 90% chance to count that part twice",
+"lvladd": "+4 [Damage] · +15% [Crit Chance] · +15% [Crit Damage] · +10% [Accuracy]",
+"cells": [
+[
+1,
+2
+],
+[
+1,
+3
+],
+[
+2,
+2
+],
+[
+2,
+3
+]
+],
+"stars": [
+[
+2,
+1
+],
+[
+2,
+4
+]
+],
+"other": [],
+"cap": "2×2 · 2 star slots",
+"tail": "Balance history\nv8.0.0 November 20, 2026\n[Cooldown]: 4.6 → 4.2\nv7.0.0 September 28, 2026 Start of [Dawn]:\nGain 20 → 25 [Armor] per absorbed Part\nv3.1.0 February 23, 2026\nType: [Pet]\n[Damage]: 6-16\n[Cooldown]: 4.6\n[Crit Chance]: 10%\n[Stamina]: 0\n[Crit Damage]: 100%\n[Accuracy]: 75%\n[Star]s: 2\nStart of [Dawn]:\nGain 20 [Armor] per Part absorbed\nGain +15% faster attacks per Part absorbed\nOn hit:\nInflict 3 [Bleed]\nOn shop entered:\nGet 1 part *(up to and including Cores)*\nAbsorb 2 [Star] Parts\nLevel Bonus\nConvert to Pet levels (Accuracy, CritChance, etc)\nWhen absorbing parts:\n30/60/90% chance to count that part twice\nv1.0.0 September 11, 2025\n[Cooldown]: 3.2s (was: 3.8)\nv0.37 June 18, 2025 Stars: 9 → 4\nEvery 3.8 seconds:\n(Remove) [Star] [Melee][Ranged][Pet] gains 5% faster attacks per [Star] Part\n(Add) [Star] [Type Tool] gains +5% [Crit Chance] and +5% faster attacks\nOn shop entered:\nDestroy 2 random [Star] Parts\nGet 1 part → 2 common parts for each part destroyed\nv0.37 June 18, 2025 mentioned in patch notes\nRustjaw Shredder: 9 → 4 stars\nv0.34 April 10, 2025 On shop entered:\nGain 1 extra Gold → Part for each Part destroyed\nv0.31 February 19, 2025 Every 3.8 seconds:\n[Star][Melee][Ranged] → [Star][Melee][Ranged][Pet] gain 5% faster attacks per [Star] Part\nOn shop entered:\n(New) Gain 1 [Gold] for each part destroyed\nv0.22 September 27, 2024\nCooldown 4.6 → 3.8s [Cooldown]\nv0.21 September 17, 2024 New item — added to the game in this update.\nRustjaw Shredder Unique · Pet\n10[Gold] [Damage]Damage 6–16\n[Cooldown]Cooldown 4.2s\n[Crit Chance]Crit chance 10%\n[Accuracy]Accuracy 75%\nStart of [Dawn]:\nGain 25 [Armor] per absorbed Part\nGain +15% faster attacks per absorbed Part\nOn hit:\nInflict 3 [Bleed]\nOn shop entered:\nGet 1 Part\nAbsorb 2 [Star] Parts\n^ No Parts absorbed yet\nLevel bonus Lv 5–15\nWhen absorbing parts:\n30% → 90% chance to count that part twice",
+"absorb": "",
+"recipe": [],
+"src": ""
+},
+"sprint-bot": {
+"slug": "sprint-bot",
+"pool": "Tink",
+"name": "Sprint Bot",
+"rar": "Unique",
+"types": [
+"Pet"
+],
+"tyraw": "Unique · Pet",
+"gold": 10,
+"stats": {
+"Damage": "10–14",
+"Cooldown": "2.6s",
+"Accuracy": "75%"
+},
+"eff": "Start of [Dawn]:\nReduce [Damage] taken by 3% per [Star] Part\nOn hit:\nGain 3 [Haste]",
+"lvl": "On hit:\n30% → 90% chance to gain 2 [Haste]",
+"lvladd": "+4 [Damage] · +15% [Crit Chance] · +15% [Crit Damage] · +10% [Accuracy]",
+"cells": [
+[
+1,
+2
+],
+[
+1,
+3
+],
+[
+2,
+2
+],
+[
+2,
+3
+]
+],
+"stars": [
+[
+2,
+1
+],
+[
+2,
+4
+],
+[
+3,
+2
+],
+[
+3,
+3
+],
+[
+4,
+2
+],
+[
+4,
+3
+]
+],
+"other": [],
+"cap": "2×2 · 6 star slots",
+"tail": "Balance history\nv6.1.0 August 6, 2026\n[Damage]: 5-7 → 10-14\n[Cooldown]: 2.4 → 2.6\nv3.0.0 January 30, 2026 Level Bonus\nOn hit:\n% chance to gain 1 → 2 [Haste]\nv2.1 December 4, 2025 On hit:\nGain 3 [Haste] (was: 4)\nv1.0.3 October 9, 2025 Start of [Dawn]:\nReduce [Damage] taken by 3% per [Star] Part (was: 4%)\nv1.0.0 September 11, 2025\n[Star]s: 6 (was: 8)\nReduces damage taken by 4% per [Star] Part (was: 5%)\nv0.38 July 15, 2025\nDamage reduction moved to Start of [Dawn]\nv0.37 June 18, 2025 (Remove) Start of [Dawn]:\nGain 2 [Haste] per [Star] Part\nOn hit:\nGain 1 → 4 [Haste]\nReduce [Damage] taken by 5% per [Star] Part for 2 seconds\n(Remove) When hit ([Melee][Ranged][Pet]):\n20% chance to:\nCleanse 4 [Burn]\nReduce [Damage] taken by 40% for 2 seconds\nv0.36 May 21, 2025 On hit:\n50% → 100% chance to gain 2 → 1 [Haste]\nv0.16 July 17, 2024\nRemoved 2 [Star]\nv0.15 July 10, 2024\nCooldown 2.1s → 2.4s\nWhen hit (any) 25% → 20% to reduce [Damage] taken by 50% → 40%\nv0.14 July 3, 2024 Added with Tink’s release.",
+"absorb": "",
+"recipe": [],
+"src": ""
+},
+"regenerating-shield": {
+"slug": "regenerating-shield",
+"pool": "Tink",
+"name": "Regenerating Shield",
+"rar": "Rare",
+"types": [
+"Armor"
+],
+"tyraw": "Rare · Armor",
+"gold": 4,
+"stats": {
+"Cooldown": "3.2s"
+},
+"eff": "Start of [Dawn]:\nGain 14 [Armor]\nEvery 3.2 seconds:\nGain 9 [Armor]\nWhen hit ([Melee][Ranged][Pet]):\n40% chance to block 4 [Damage]",
+"lvl": "When blocking damage:\n5% → 100% chance to block another 7 [Damage]",
+"lvladd": "",
+"cells": [
+[
+1,
+1
+],
+[
+1,
+2
+],
+[
+2,
+1
+],
+[
+2,
+2
+]
+],
+"stars": [],
+"other": [],
+"cap": "2×2",
+"tail": "Balance history\nv7.2.0 October 30, 2026\n[Cooldown]: 2.8 → 3.2\nv6.0.0 July 27, 2026\nPrice: 11 → 5 [Gold]\nRecipe: Wooden Buckler + (Gear + Bolts) → (2x Scrap Metal)\nStart of [Dawn]:\nGain 1 → 0 [Regeneration]\nGain 0 → 14 [Armor]\nEvery 2.8 seconds:\nGain 9 [Armor]\nv4.0.0 March 26, 2026 Start of [Dawn]:\nGain 0 → 1 [Regeneration]\nLevel Bonus\nWhen blocking [Damage]:\n% chance to block an additional 4 → 7 [Damage]\nv0.15 July 10, 2024\nGain 6 → 9 [Armor]\nv0.14 July 3, 2024 Added with Tink’s release.\nWooden Buckler Common · Armor\n2[Gold] Start of [Dawn]:\nGain 10 [Armor]\nWhen hit ([Melee][Ranged][Pet]):\n30% chance to block 2 [Damage]\nLevel bonus Lv 2–15\nWhen blocking [Damage]:\n5% → 100% chance to block another 3 [Damage]\nGear Common · Part · Accessory\n2[Gold] Start of [Dawn]:\n[Star] items gain +4% faster activations\nLevel bonus Lv 2–15\nWhen time of day changes:\n5% → 100% chance [Star] items gain +2% faster activations\nSteel Bolts Common · Part · Accessory\n2[Gold] Start of [Dawn]:\nGain 1 [Regeneration]\nLevel bonus Lv 2–15\nWhen time of day changes:\n5% → 100% chance to heal for 4 [Health]\nScrap Metal Common · Part · Accessory\n1[Gold] Start of [Dawn]:\nGain 7 [Armor]\nLevel bonus Lv 2–15\nStart of [Dawn]:\n5% → 100% chance to gain 7 [Armor]",
+"absorb": "",
+"recipe": [
+"Wooden Buckler",
+"Scrap Metal",
+"Scrap Metal"
+],
+"src": ""
+},
+"superior-bolts": {
+"slug": "superior-bolts",
+"pool": "Tink",
+"name": "Superior Bolts",
+"rar": "Rare",
+"types": [
+"Part"
+],
+"tyraw": "Rare · Part · Accessory",
+"gold": 4,
+"stats": {},
+"eff": "Start of [Dawn]:\nGain 2 [Regeneration]",
+"lvl": "When time of day changes:\n5% → 100% chance to gain 2 [Regeneration]",
+"lvladd": "",
+"cells": [
+[
+1,
+1
+]
+],
+"stars": [],
+"other": [],
+"cap": "1×1",
+"tail": "Where to get it\nTaken from opponents by\nIt Fell Off A Sleigh\nMagnetronic Retrieval Rod\nHob Gang heist reward\nThe Scrapyard Scam step 1 · Tink\nBalance history\nv4.0.2 April 7, 2026\nPrice: 5 → 4 [Gold]\nv0.14 July 3, 2024 Added with Tink’s release.",
+"absorb": "",
+"recipe": [
+"Steel Bolts",
+"Steel Bolts"
+],
+"src": "Taken from opponents by It Fell Off A Sleigh Magnetronic Retrieval Rod Hob Gang heist reward The Scrapyard Scam step 1 · Tink"
+},
+"superior-gear": {
+"slug": "superior-gear",
+"pool": "Tink",
+"name": "Superior Gear",
+"rar": "Rare",
+"types": [
+"Part"
+],
+"tyraw": "Rare · Part · Accessory",
+"gold": 4,
+"stats": {},
+"eff": "Start of [Dawn]:\n[Star] items gain +6% faster activations",
+"lvl": "When time of day changes:\n5% → 100% chance [Star] items gain +3% faster activations",
+"lvladd": "",
+"cells": [
+[
+2,
+1
+]
+],
+"stars": [
+[
+1,
+1
+],
+[
+3,
+1
+]
+],
+"other": [],
+"cap": "1×1 · 2 star slots",
+"tail": "Where to get it\nTaken from opponents by\nIt Fell Off A Sleigh\nMagnetronic Retrieval Rod\nHob Gang heist reward\nThe Scrapyard Scam step 3 · Tink\nBalance history\nv4.0.2 April 7, 2026\nPrice: 5 → 4 [Gold]\nv0.24 October 24, 2024\n[Star] pattern tweaked to fit the crafting tree\nv0.16 July 17, 2024\n[Star] Items are 8% → 6% faster\nv0.15 July 10, 2024\n[Star] Items are 10% → 8% faster\nv0.14 July 3, 2024 Added with Tink’s release.",
+"absorb": "",
+"recipe": [
+"Gear",
+"Gear"
+],
+"src": "Taken from opponents by It Fell Off A Sleigh Magnetronic Retrieval Rod Hob Gang heist reward The Scrapyard Scam step 3 · Tink"
+},
+"superior-spring": {
+"slug": "superior-spring",
+"pool": "Tink",
+"name": "Superior Spring",
+"rar": "Rare",
+"types": [
+"Part"
+],
+"tyraw": "Rare · Part · Accessory",
+"gold": 4,
+"stats": {},
+"eff": "Start of [Dawn]:\n[Star] [Melee][Type Tool] gains +2 [Damage]",
+"lvl": "When time of day changes:\n5% → 100% chance for [Star] [Melee][Type Tool] to gain +2 [Damage]",
+"lvladd": "",
+"cells": [
+[
+2,
+1
+]
+],
+"stars": [
+[
+1,
+1
+],
+[
+3,
+1
+]
+],
+"other": [],
+"cap": "1×1 · 2 star slots",
+"tail": "Where to get it\nTaken from opponents by\nIt Fell Off A Sleigh\nMagnetronic Retrieval Rod\nHob Gang heist reward\nI Saw What You Did step 1 · Tink\nBalance history\nv7.2.0 October 30, 2026\n[Star]: 0 → 2\nStart of [Dawn]:\nGain 4 [Haste] → [Star] [Melee][Type Tool] gains +2 [Damage]\nLevel Bonus\nWhen time of day changes:\n% chance to gain 2 [Haste] → % chance [Star] [Melee][Type Tool] gains +2 [Damage]\nv4.0.2 April 7, 2026\nPrice: 5 → 4 [Gold]\nv0.35 April 28, 2025 Level bonus:\n% chance to gain 6 → 3 [Haste]\nv0.14 July 3, 2024 Added with Tink’s release.",
+"absorb": "",
+"recipe": [
+"Spring",
+"Spring"
+],
+"src": "Taken from opponents by It Fell Off A Sleigh Magnetronic Retrieval Rod Hob Gang heist reward I Saw What You Did step 1 · Tink"
+},
+"crowbar": {
+"slug": "crowbar",
+"pool": "Tink",
+"name": "Crowbar",
+"rar": "Rare",
+"types": [
+"Tool"
+],
+"tyraw": "Rare · Tool · Melee Weapon",
+"gold": 6,
+"stats": {
+"Damage": "8–11",
+"Cooldown": "2.7s",
+"Accuracy": "75%",
+"Stamina cost": "1.5"
+},
+"eff": "On hit:\nGain 3 [Armor] per [Star] Part\n30% chance to inflict [Stun] for 0.6 seconds\nOn shop entered:\n45% chance to get 1 Part",
+"lvl": "On hit:\n15% → 45% chance to gain 3 [Armor] per [Star] Part",
+"lvladd": "+2 [Damage] · +15% [Crit Chance] · +15% [Crit Damage] · +10% [Accuracy]",
+"cells": [
+[
+1,
+2
+],
+[
+2,
+2
+],
+[
+3,
+2
+]
+],
+"stars": [
+[
+1,
+1
+],
+[
+2,
+1
+]
+],
+"other": [],
+"cap": "1×3 · 2 star slots",
+"tail": "Where to get it\nTaken from opponents by\nIt Fell Off A Sleigh\nMagnetronic Retrieval Rod\nHob Gang heist reward\nThe Scrapyard Scam step 2 · Tink\nBalance history\nv6.2.0 August 28, 2026\n[Star]: 4 → 2\nOn hit:\n60% → 100% chance to gain 3 [Armor] per [Star] Part\nLevel Bonus\nOn hit:\n% chance to gain 6 [Armor] → 3 [Armor] per [Star] Part\nv5.0 May 29, 2026\n[Accuracy]: 85 % → 75 %\nv4.0.2 April 7, 2026\nPrice: 5 → 6 [Gold]\nv1.0.3 October 9, 2025 On shop entered:\n45% chance to spawn a basic part (was: 30% chance)\nv0.38 July 15, 2025 On hit:\n50 → 60% chance to gain 3 [Armor] per [Star] Part\n25 → 30% chance to inflict [Stun] for 0.5 → 0.6 second\nOn shop entered:\n40 → 30% chance to get 1 Part\nv0.25.0 November 11, 2024\nDamage [Damage] 6-9 → 8-11\nStart of combat: Gain +1 [Damage] per [Star] Part → On hit: 50% chance to gain 3 [Armor] per [Star] Part\nv0.22 September 27, 2024\nDamage 5-9 → 6-9 [Damage]\n10% → 25% Chance to stun.\nv0.15.2 July 11, 2024 mentioned in patch notes\nFixed tooltip positioning for very large tooltips (like Crowbar).\nv0.15 July 10, 2024\n50% → 40% chance to get 1 Part\nv0.15 July 10, 2024 mentioned in patch notes\nFixed tooltips for Crowbar and Runesmith Goniometer which showed the wrong % chance to stun.\nv0.14 July 3, 2024 Added with Tink’s release.\nCrowbar Rare · Tool · Melee Weapon\n6[Gold] [Damage]Damage 8–11\n[Cooldown]Cooldown 2.7s\n[Accuracy]Accuracy 75%\n[Stamina]Stamina cost 1.5\nOn hit:\nGain 3 [Armor] per [Star] Part\n30% chance to inflict [Stun] for 0.6 seconds\nOn shop entered:\n45% chance to get 1 Part\nLevel bonus Lv 5–15\nOn hit:\n15% → 45% chance to gain 3 [Armor] per [Star] Part\nCraft: Spanner + Spanner\nRunesmith Goniometer Epic · Tool · Melee Weapon\n10[Gold] [Damage]Damage 18–28\n[Cooldown]Cooldown 3.2s\n[Accuracy]Accuracy 75%\n[Stamina]Stamina cost 1.7\nOn hit:\nGain 3 [Armor] per [Star] Part\nUse 3 [Mana] to gain 1 [Empower], 1 [Regeneration], 1 [Luck]\nOn shop entered:\n75% chance to get 1 Part\nLevel bonus Lv 5–15\nOn hit:\n20% → 60% chance to gain 10 [Armor]\nCraft: Crowbar + Superior Bolts",
+"absorb": "",
+"recipe": [
+"Spanner",
+"Spanner"
+],
+"src": "Taken from opponents by It Fell Off A Sleigh Magnetronic Retrieval Rod Hob Gang heist reward The Scrapyard Scam step 2 · Tink"
+},
+"goblin-gizmo": {
+"slug": "goblin-gizmo",
+"pool": "Tink",
+"name": "Goblin Gizmo",
+"rar": "Rare",
+"types": [
+"Part"
+],
+"tyraw": "Rare · Part · Charm · Accessory",
+"gold": 6,
+"stats": {},
+"eff": "Start of [Dawn]:\nGain 6 [Mana]\nWhile equipped:\n+5% chance to get items on sale",
+"lvl": "When time of day changes:\n5% → 100% chance to gain 2 [Haste] and 1 [Regeneration]",
+"lvladd": "",
+"cells": [
+[
+1,
+1
+]
+],
+"stars": [],
+"other": [],
+"cap": "1×1",
+"tail": "Balance history\nv5.0 May 29, 2026 mentioned in patch notes\nShop abilities like Sale Chance increase of Goblin Gizmo do not work\nv4.0.0 March 26, 2026 Start of [Dawn]:\nGain 0 → 6 [Mana]\nv4.0.0 March 26, 2026 mentioned in patch notes Banned item: Goblin Gizmo\nv0.19 August 20, 2024\n+10% → +5% chance to get items on sale\nv0.14 July 3, 2024 Added with Tink’s release.\nGoblin Gizmo Rare · Part · Charm · Accessory\n6[Gold] Start of [Dawn]:\nGain 6 [Mana]\nWhile equipped:\n+5% chance to get items on sale\nLevel bonus Lv 2–15\nWhen time of day changes:\n5% → 100% chance to gain 2 [Haste] and 1 [Regeneration]\nAbsorb effect\n❖ Gain 1 [Haste] and 1 [Regeneration]\nCraft: Gear + Steel Bolts + Spring",
+"absorb": "Gain 1 [Haste] and 1 [Regeneration]",
+"recipe": [
+"Gear",
+"Steel Bolts",
+"Spring"
+],
+"src": ""
+},
+"barbed-spring": {
+"slug": "barbed-spring",
+"pool": "Tink",
+"name": "Barbed Spring",
+"rar": "Epic",
+"types": [
+"Part"
+],
+"tyraw": "Epic · Part · Accessory",
+"gold": 6,
+"stats": {},
+"eff": "Start of [Dawn]:\n[Star] [Melee][Type Tool] gains +3 [Damage]\nGain 2 [Thorns] per [Star] [Type Accessory]",
+"lvl": "When time of day changes:\n5% → 100% chance to gain 2 [Empower] and 4 [Thorns]",
+"lvladd": "",
+"cells": [
+[
+2,
+2
+]
+],
+"stars": [
+[
+1,
+2
+],
+[
+2,
+1
+],
+[
+2,
+3
+],
+[
+3,
+2
+]
+],
+"other": [],
+"cap": "1×1 · 4 star slots",
+"tail": "Balance history\nv7.2.0 October 30, 2026\n[Star]: 8 → 4\nStart of [Dawn]:\nGain 5 [Haste] → [Star] [Melee][Type Tool] gains +3 [Damage]\nGain 1 → 2 [Thorns] per [Star] [Type Accessory]\nLevel Bonus\nWhen time of day changes:\n% chance to gain 2 [Haste] and 1 [Thorns] → % chance to gain 2 [Empower] and 4 [Thorns]\nv4.0.2 April 7, 2026\nPrice: 7 → 6 [Gold]\nv0.35 April 28, 2025 Level bonus:\n% chance to gain 8 → 6 [Haste]\nv0.29.0 January 13, 2025 Cost: 12 → 7 [Gold]\nv0.24 October 24, 2024\nRecipe: Superior Spring + Predator Teeth → Superior Spring + Tusk\nGain 2 [Thorns] per [Star] Accessory → Gain 1 [Thorns] per [Star]\n6 [Star] → 8 [Star]\nv0.14 July 3, 2024 Added with Tink’s release.\nSuperior Spring Rare · Part · Accessory\n4[Gold] Start of [Dawn]:\n[Star] [Melee][Type Tool] gains +2 [Damage]\nLevel bonus Lv 2–15\nWhen time of day changes:\n5% → 100% chance for [Star] [Melee][Type Tool] to gain +2 [Damage]\nCraft: Spring + Spring\nSpring Common · Part · Accessory\n2[Gold] Start of [Dawn]:\n[Star] [Melee][Type Tool] gains +1 [Damage]\nLevel bonus Lv 2–15\nWhen time of day changes:\n5% → 100% chance for [Star] [Melee][Type Tool] to gain +1 [Damage]\nPredator Teeth Rare · Charm · Accessory\n4[Gold] Start of [Dawn]:\nGain 5 [Thorns]\nOn [Star] [Melee][Ranged][Pet] hit:\n50% chance to inflict 1 [Bleed]\nLevel bonus Lv 2–15\nWhen this inflicts [Bleed]:\n5% → 100% chance to inflict 1 [Bleed]\nAbsorb effect\n❖ Gain 1 [Thorns] and inflict 2 [Bleed]\nCraft: Tusk + Tusk\nTusk Common · Accessory\n2[Gold] Start of [Dawn]:\nGain 2 [Thorns]\nLevel bonus Lv 2–15\nWhen time of day changes:\n5% → 100% chance to gain 1 [Thorns]",
+"absorb": "",
+"recipe": [
+"Superior Spring",
+"Tusk"
+],
+"src": ""
+},
+"robo-rat-2-0": {
+"slug": "robo-rat-2-0",
+"pool": "Tink",
+"name": "Robo Rat 2.0",
+"rar": "Epic",
+"types": [
+"Rat"
+],
+"tyraw": "Epic · Rat · Pet",
+"gold": 6,
+"stats": {
+"Damage": "7–11",
+"Cooldown": "2.7s",
+"Accuracy": "75%"
+},
+"eff": "On hit:\nGain 7 [Armor]\nGain +1 [Damage] per [Star] [Type Rat][Type Tool]",
+"lvl": "On hit:\n20% → 60% chance to gain +2 [Damage]",
+"lvladd": "+3 [Damage] · +15% [Crit Chance] · +15% [Crit Damage] · +10% [Accuracy]",
+"cells": [
+[
+2,
+2
+],
+[
+2,
+3
+]
+],
+"stars": [
+[
+1,
+3
+],
+[
+2,
+1
+],
+[
+2,
+4
+],
+[
+3,
+2
+]
+],
+"other": [],
+"cap": "2×1 · 4 star slots",
+"tail": "Balance history\nv8.0.0 November 20, 2026 On hit:\nGain +1 [Damage] per [Star] [Type Rat] or Part → per [Star] [Type Rat][Type Tool]\nv7.2.0 October 30, 2026\nPrice: 8 → 6 [Gold]\nRecipe: Brown Rat + Spring + Scrap Metal + Steel Bolts → Brown Rat + Spring + Scrap Metal\nOn hit:\nGain 0 → 7 [Armor]\nGain 0 → +1 [Damage] per [Star] [Type Rat] or Part\nGain 1 [Haste], 1 [Regeneration] or 7 [Armor] per [Star] [Type Tool][Type Rat] → Removed\nLevel Bonus\nOn hit:\n% chance to gain 7 [Armor] → % chance to gain +2 [Damage]\nv6.1.1 August 11, 2026 mentioned in patch notes\nFixed Robo Rat 2.0 not having correct cooldown per last changelog [Cooldown] 3.3 → 2.7\nv6.1.0 August 6, 2026\n[Cooldown]: 3.3 → 2.7\nOn hit:\nGain 1 [Haste], 1 [Regeneration], or 5 → 7 [Armor] per [Star] [Type Tool][Type Rat]\nLevel Bonus\nOn hit:\n% chance to gain 6 → 7 [Armor]\nv6.0.0 July 27, 2026\nRecipe: Rat + (Clockwork → Bolts + Spring + Scrap Metal)\nv5.0 May 29, 2026\n[Accuracy]: 80 % → 75 %\nv4.0.2 April 7, 2026\nPrice: 11 → 9 [Gold]\nv4.0.2 April 7, 2026 On hit:\nGain 1 [Haste], 1 [Regeneration], or 5 [Armor] per [Star] [Type Tool] → [Type Tool][Type Rat]\nv1.0.2 September 24, 2025\n[Star]s: 4 (was: 1)\nv0.36 May 21, 2025 New item — added to the game in this update.\nBrown Rat Common · Pet · Rat\n3[Gold] [Damage]Damage 3–5\n[Cooldown]Cooldown 4.1s\n[Accuracy]Accuracy 75%\nStart of [Dawn]:\nGain +1 [Damage] per [Star] [Type Rat]\nLevel bonus Lv 5–15\nOn hit:\n10% → 30% chance to inflict 1 [Poison]\nSpring Common · Part · Accessory\n2[Gold] Start of [Dawn]:\n[Star] [Melee][Type Tool] gains +1 [Damage]\nLevel bonus Lv 2–15\nWhen time of day changes:\n5% → 100% chance for [Star] [Melee][Type Tool] to gain +1 [Damage]\nScrap Metal Common · Part · Accessory\n1[Gold] Start of [Dawn]:\nGain 7 [Armor]\nLevel bonus Lv 2–15\nStart of [Dawn]:\n5% → 100% chance to gain 7 [Armor]\nSteel Bolts Common · Part · Accessory\n2[Gold] Start of [Dawn]:\nGain 1 [Regeneration]\nLevel bonus Lv 2–15\nWhen time of day changes:\n5% → 100% chance to heal for 4 [Health]\nSteel Bolts Common · Part · Accessory\n2[Gold] Start of [Dawn]:\nGain 1 [Regeneration]\nLevel bonus Lv 2–15\nWhen time of day changes:\n5% → 100% chance to heal for 4 [Health]\nRobo Rat 2.0 Epic · Rat · Pet\n6[Gold] [Damage]Damage 7–11\n[Cooldown]Cooldown 2.7s\n[Accuracy]Accuracy 75%\nOn hit:\nGain 7 [Armor]\nGain +1 [Damage] per [Star] [Type Rat][Type Tool]\nLevel bonus Lv 5–15\nOn hit:\n20% → 60% chance to gain +2 [Damage]\nCraft: Brown Rat + Spring + Scrap Metal\nClockwork Rare · Part · Accessory\n6[Gold] Start of [Dawn][Day][Dusk][Night]:\n[Star] items gain +60% faster activations for 1 second\nLevel bonus Lv 2–15\nWhen time of day changes:\n5% → 100% chance [Star] items gain +60% faster activations for 1 second",
+"absorb": "",
+"recipe": [
+"Brown Rat",
+"Spring",
+"Scrap Metal"
+],
+"src": ""
+},
+"infernal-cog": {
+"slug": "infernal-cog",
+"pool": "Tink",
+"name": "Infernal Cog",
+"rar": "Epic",
+"types": [
+"Part"
+],
+"tyraw": "Epic · Part · Accessory",
+"gold": 8,
+"stats": {},
+"eff": "Start of [Dawn]:\n[Star] items gain +10% faster activations\nOn [Star] [Melee][Ranged][Pet] hit:\n50% chance to use 1 [Mana] to inflict 2 [Burn]",
+"lvl": "When using [Mana]:\n5% → 100% chance to inflict 1 [Burn]",
+"lvladd": "",
+"cells": [
+[
+2,
+2
+]
+],
+"stars": [
+[
+1,
+2
+],
+[
+2,
+1
+],
+[
+2,
+3
+],
+[
+3,
+2
+]
+],
+"other": [],
+"cap": "1×1 · 4 star slots",
+"tail": "Balance history\nv5.1.2 June 22, 2026 Level Bonus\nWhen using [Mana]: (new)\n% chance to inflict 1 [Burn]\nv4.0.0 March 26, 2026 On [Star] [Melee][Ranged][Pet] hit:\n60% → 50% chance to use 1 [Mana] to inflict 2 [Burn]\nv0.38 July 15, 2025 On [Star] [Melee][Ranged][Pet] hit:\n100% → 60% chance to use 1 [Mana] to inflict 2 [Burn]\nv0.37 June 18, 2025 On [Star] [Melee][Ranged][Pet] hit:\n33% chance to inflict 1 [Burn] → to use 1 [Mana] to inflict 2 [Burn]\nv0.35 April 28, 2025 mentioned in patch notes\nInfernal Cog now activates correctly on [Star] hits.\nv0.30.0 January 23, 2025 Added: On [Star] [Melee][Ranged][Pet] hit:\n33% chance to inflict 1 [Burn]\nv0.15 July 10, 2024\n[Star] Items are 15% → 12% faster\nv0.14 July 3, 2024 Added with Tink’s release.\nInfernal Cog Epic · Part · Accessory\n8[Gold] Start of [Dawn]:\n[Star] items gain +10% faster activations\nOn [Star] [Melee][Ranged][Pet] hit:\n50% chance to use 1 [Mana] to inflict 2 [Burn]\nLevel bonus Lv 2–15\nWhen using [Mana]:\n5% → 100% chance to inflict 1 [Burn]\nCraft: Superior Gear + Torch",
+"absorb": "",
+"recipe": [
+"Superior Gear",
+"Torch"
+],
+"src": ""
+},
+"boomer": {
+"slug": "boomer",
+"pool": "Tink",
+"name": "Boomer",
+"rar": "Epic",
+"types": [
+"Bomb"
+],
+"tyraw": "Epic · Bomb · Accessory",
+"gold": 9,
+"stats": {},
+"eff": "After 12 seconds:\nDeal 31 [Damage]\nInflict 17 [Burn]",
+"lvl": "After 12 seconds:\n5% → 100% chance to explode a second time",
+"lvladd": "",
+"cells": [
+[
+1,
+1
+],
+[
+2,
+1
+]
+],
+"stars": [],
+"other": [],
+"cap": "1×2",
+"tail": "Balance history\nv6.2.0 August 28, 2026 After 12 seconds:\nInflict 13 → 17 [Burn]\nv6.0.0 July 27, 2026\nRecipe: Clockwork + (Superior Bolts → Spring + Scrap Metal)\nAfter 12 seconds:\nDeal 30 → 31 [Damage]\nInflict 12 → 13 [Burn]\nLevel Bonus\nEvery 12 seconds → After 12 seconds:\n% chance to explode a second time\nv4.0.2 April 7, 2026\nPrice: 12 → 10 [Gold]\nv0.30.0 January 23, 2025 After 12 seconds:\nDeal 36 → 30 [Damage]\nInflict 6 → 12 [Burn]\nv0.15 July 10, 2024 mentioned in patch notes\nFixed issue with Big Clockwork Bomb, Boomer, and Ice Age Boomer ignoring armor\nv0.14 July 3, 2024 Added with Tink’s release.\nClockwork Rare · Part · Accessory\n6[Gold] Start of [Dawn][Day][Dusk][Night]:\n[Star] items gain +60% faster activations for 1 second\nLevel bonus Lv 2–15\nWhen time of day changes:\n5% → 100% chance [Star] items gain +60% faster activations for 1 second\nSuperior Bolts Rare · Part · Accessory\n4[Gold] Start of [Dawn]:\nGain 2 [Regeneration]\nLevel bonus Lv 2–15\nWhen time of day changes:\n5% → 100% chance to gain 2 [Regeneration]\nCraft: Steel Bolts + Steel Bolts\nSteel Bolts Common · Part · Accessory\n2[Gold] Start of [Dawn]:\nGain 1 [Regeneration]\nLevel bonus Lv 2–15\nWhen time of day changes:\n5% → 100% chance to heal for 4 [Health]\nSpring Common · Part · Accessory\n2[Gold] Start of [Dawn]:\n[Star] [Melee][Type Tool] gains +1 [Damage]\nLevel bonus Lv 2–15\nWhen time of day changes:\n5% → 100% chance for [Star] [Melee][Type Tool] to gain +1 [Damage]\nScrap Metal Common · Part · Accessory\n1[Gold] Start of [Dawn]:\nGain 7 [Armor]\nLevel bonus Lv 2–15\nStart of [Dawn]:\n5% → 100% chance to gain 7 [Armor]\nBig Clockwork Bomb Unique · Bomb · Accessory\n10[Gold] [Cooldown]Cooldown 12s\nStart of [Dawn]:\nReduce [Cooldown] by 0.5 seconds per [Star] Bomb\nEvery 12 seconds:\nInflict 10 [Burn]\nUse 2 [Mana] to inflict 8 [Burn]\nUse 3 [Mana] to inflict 6 [Burn]\nUse 4 [Mana] to inflict [Stun] for 1 second\nLevel bonus Lv 2–15\nWhen this explodes:\n5% → 100% chance to explode a second time\nBoomer Epic · Bomb · Accessory\n9[Gold] After 12 seconds:\nDeal 31 [Damage]\nInflict 17 [Burn]\nLevel bonus Lv 2–15\nAfter 12 seconds:\n5% → 100% chance to explode a second time\nCraft: Clockwork + Spring + Scrap Metal\nIce Age Boomer Mythic · Bomb · Accessory\n18[Gold] After 12 seconds:\nDeal 51 [Damage]\nInflict 25 [Slow] and 19 [Burn]\nLevel bonus Lv 2–15\nAfter 12 seconds:\n5% → 100% chance to explode a second time\nCraft: Boomer + Frost Bolts",
+"absorb": "",
+"recipe": [
+"Clockwork",
+"Spring",
+"Scrap Metal"
+],
+"src": ""
+},
+"carnage-saw": {
+"slug": "carnage-saw",
+"pool": "Tink",
+"name": "Carnage Saw",
+"rar": "Epic",
+"types": [
+"Tool"
+],
+"tyraw": "Epic · Tool · Melee Weapon",
+"gold": 10,
+"stats": {
+"Damage": "7–15",
+"Cooldown": "2.4s",
+"Accuracy": "75%",
+"Stamina cost": "1.4"
+},
+"eff": "Start of [Dawn]:\nGain +10% faster attacks per [Star] Part\nOn hit:\nRemove 2 [Buff]\nInflict 3 [Bleed]\nOn shop entered:\n60% chance to get 1 Part",
+"lvl": "On hit:\n20% → 60% chance to remove 1 [Buff]",
+"lvladd": "+3 [Damage] · +15% [Crit Chance] · +15% [Crit Damage] · +10% [Accuracy]",
+"cells": [
+[
+1,
+1
+],
+[
+1,
+2
+],
+[
+1,
+3
+]
+],
+"stars": [
+[
+2,
+2
+],
+[
+2,
+3
+]
+],
+"other": [],
+"cap": "3×1 · 2 star slots",
+"tail": "Balance history\nv7.2.0 October 30, 2026\n[Damage]: 7-12 → 7-15\nv7.0.0 September 28, 2026\nRecipe: Pliers + Screwsmacker (+ Scrap Metal → Removed)\nv5.1.2 June 22, 2026 On hit:\n60% → 100% chance to inflict 4 → 3 [Bleed]\nv5.0 May 29, 2026\n[Accuracy]: 80 % → 75 %\nv0.38 July 15, 2025 On hit:\n50 → 60% chance to inflict 3 → 4 [Bleed]\nOn shop entered:\n50 → 60% chance to get 1 Part\nv0.26.0 November 28, 2024\nOn hit: 50% chance to: Inflict 2 → 3 [Bleed]\nv0.25.0 November 11, 2024\nNew recipe: Pliers + Screwsmacker + Scrap Metal = Carnage Saw\nAdded: [Star] pattern\nAdded: Start of combat: Gain +10% speed per [Star] Part\nReduce [Max Health] by 8 → On hit: Remove 2 buffs from opponent\n50% chance to inflict 1 → 2 Bleed\nv0.24 October 24, 2024\nCooldown 2.8 → 2.5 [Cooldown]\nv0.14 July 3, 2024 Added with Tink’s release.\nPliers Rare · Tool · Melee Weapon\n5[Gold] [Damage]Damage 4–7\n[Cooldown]Cooldown 2.2s\n[Accuracy]Accuracy 75%\n[Stamina]Stamina cost 1.2\nOn hit:\nRemove 1 [Thorns]\nInflict 1 [Bleed] per [Star] Part\nOn shop entered:\n20% chance to get 1 Part\nLevel bonus Lv 5–15\nOn hit:\n15% → 45% chance to remove 1 [Buff]\nCraft: Wooden Sword + Spring\nScrewsmacker Rare · Tool · Melee Weapon\n5[Gold] [Damage]Damage 2–6\n[Cooldown]Cooldown 2.1s\n[Accuracy]Accuracy 75%\n[Stamina]Stamina cost 1.05\nOn hit:\nRemove 1 [Buff]\nOn shop entered:\n20% chance to get 1 Part\nLevel bonus Lv 5–15\nOn hit:\n15% → 45% chance to remove 1 [Buff]\nScrap Metal Common · Part · Accessory\n1[Gold] Start of [Dawn]:\nGain 7 [Armor]\nLevel bonus Lv 2–15\nStart of [Dawn]:\n5% → 100% chance to gain 7 [Armor]\nCarnage Saw Epic · Tool · Melee Weapon\n10[Gold] [Damage]Damage 7–15\n[Cooldown]Cooldown 2.4s\n[Accuracy]Accuracy 75%\n[Stamina]Stamina cost 1.4\nStart of [Dawn]:\nGain +10% faster attacks per [Star] Part\nOn hit:\nRemove 2 [Buff]\nInflict 3 [Bleed]\nOn shop entered:\n60% chance to get 1 Part\nLevel bonus Lv 5–15\nOn hit:\n20% → 60% chance to remove 1 [Buff]\nCraft: Pliers + Screwsmacker",
+"absorb": "",
+"recipe": [
+"Pliers",
+"Screwsmacker"
+],
+"src": ""
+},
+"cleansomatic": {
+"slug": "cleansomatic",
+"pool": "Tink",
+"name": "Cleansomatic",
+"rar": "Epic",
+"types": [
+"Accessory"
+],
+"tyraw": "Epic · Accessory · Plant",
+"gold": 10,
+"stats": {
+"Cooldown": "4s"
+},
+"eff": "Every 4 seconds:\nCleanse 4 [Debuff] and gain 1-3 [Mana]\nIf you have 40+ [Debuff]:\nUse 2 [Mana] to cleanse another 4 [Debuff]",
+"lvl": "Every 4 seconds:\n5% → 100% chance to cleanse 4 [Debuff] and gain 2 [Mana]",
+"lvladd": "",
+"cells": [
+[
+1,
+1
+],
+[
+2,
+1
+]
+],
+"stars": [],
+"other": [],
+"cap": "1×2",
+"tail": "Balance history\nv4.0.0 March 26, 2026 Every 4 seconds:\nCleanse 4 [Debuff] and (gain 1 [Buff] → gain 1-3 [Mana])\nIf you have 40+ [Debuff]:\nUse 2 [Mana] to double this effect → to cleanse another 4 [Debuff]\nLevel Bonus\nEvery 4 seconds:\n% chance to cleanse 2 → 4 [Debuff] and gain 2 [Mana]\nv2.2.0 January 11, 2026\nAdded type: [Type Plant]\nv0.37 June 18, 2025 Every 4 seconds:\nCleanse 4 [Debuff] and gain 1 [Buff]\nIf you have 40+ [Debuff]\n(Remove) Cleanse 8 [Debuff] and gain 2 [Buff] instead\n(Add) Use 2 [Mana] to double this effect\nv0.37 June 18, 2025 mentioned in patch notes\nCleansomatic’s tooltip now reflects its ability\nv0.26.0 November 28, 2024\nCooldown: 3.3 → 4.0\nCleanse 2 → 4 debuffs and gain 1 random buff.\nIf you have 30 → 40+ debuffs: Cleanse 8 debuffs and gain 4 → 2 buffs instead\nv0.25.0 November 11, 2024\nRarity: Rare → Epic\nNew recipe: Succulent + Goblin Gizmo\nEvery 3.6 → 3.3 seconds: Cleanse 2 Debuffs → Cleanse 2 Debuffs and gain 1 random Buff\nIf you have at least 30 Debuffs: Cleanse 8 Debuffs instead → Cleanse 8 Debuffs and gain 4 random Buffs instead\nv0.14 July 3, 2024 Added with Tink’s release.\nCleansomatic Epic · Accessory · Plant\n10[Gold] [Cooldown]Cooldown 4s\nEvery 4 seconds:\nCleanse 4 [Debuff] and gain 1-3 [Mana]\nIf you have 40+ [Debuff]:\nUse 2 [Mana] to cleanse another 4 [Debuff]\nLevel bonus Lv 2–15\nEvery 4 seconds:\n5% → 100% chance to cleanse 4 [Debuff] and gain 2 [Mana]\nCraft: Succulent + Goblin Gizmo\nSucculent Rare · Plant\n4[Gold] [Cooldown]Cooldown 4s\nEvery 4 seconds:\nCleanse 2 [Debuff]\nLevel bonus Lv 2–15\nEvery 4 seconds:\n5% → 100% chance to cleanse 2 [Debuff]\nGoblin Gizmo Rare · Part · Charm · Accessory\n6[Gold] Start of [Dawn]:\nGain 6 [Mana]\nWhile equipped:\n+5% chance to get items on sale\nLevel bonus Lv 2–15\nWhen time of day changes:\n5% → 100% chance to gain 2 [Haste] and 1 [Regeneration]\nAbsorb effect\n❖ Gain 1 [Haste] and 1 [Regeneration]\nCraft: Gear + Steel Bolts + Spring",
+"absorb": "",
+"recipe": [
+"Succulent",
+"Goblin Gizmo"
+],
+"src": ""
+},
+"runesmith-goniometer": {
+"slug": "runesmith-goniometer",
+"pool": "Tink",
+"name": "Runesmith Goniometer",
+"rar": "Epic",
+"types": [
+"Tool"
+],
+"tyraw": "Epic · Tool · Melee Weapon",
+"gold": 10,
+"stats": {
+"Damage": "18–28",
+"Cooldown": "3.2s",
+"Accuracy": "75%",
+"Stamina cost": "1.7"
+},
+"eff": "On hit:\nGain 3 [Armor] per [Star] Part\nUse 3 [Mana] to gain 1 [Empower], 1 [Regeneration], 1 [Luck]\nOn shop entered:\n75% chance to get 1 Part",
+"lvl": "On hit:\n20% → 60% chance to gain 10 [Armor]",
+"lvladd": "+3 [Damage] · +15% [Crit Chance] · +15% [Crit Damage] · +10% [Accuracy]",
+"cells": [
+[
+1,
+1
+],
+[
+1,
+2
+],
+[
+1,
+3
+],
+[
+2,
+3
+],
+[
+3,
+3
+]
+],
+"stars": [
+[
+2,
+1
+],
+[
+2,
+2
+],
+[
+3,
+1
+],
+[
+3,
+2
+]
+],
+"other": [],
+"cap": "3×3 · 4 star slots",
+"tail": "Balance history\nv5.0 May 29, 2026\n[Accuracy]: 80 % → 75 %\n[Damage]: 9-14 → 18-28\n[Stamina]: 1.6 → 1.7\nv4.0.2 April 7, 2026\nPrice: 9 → 10 [Gold]\nv1.0.0 September 11, 2025\nUses 3 [Mana] to gain 1 [Empower], 1 [Regeneration], 1 [Luck] (was: 1, 2, 2)\nv0.38 July 15, 2025 On shop entered:\n50 → 75% chance to get 2 → 1 Part\nv0.37 June 18, 2025 On hit:\n60 → 100% chance to gain 4 → 3 [Armor] per [Star] Part\n(Remove) 45% chance to gain 1 [Empower], 1 [Regeneration] and 1 [Luck]\n(Remove) 30% chance to gain 2 [Haste]\n(Add) Use 3 [Mana] to gain 1 [Empower], 2 [Regeneration] and 2 [Luck]\nv0.28.0 December 18, 2024\nOn hit:\n45% → 30% chance to gain 2 [Haste]\n30% → 45% chance to gain 1 [Empower], 2 → 1 [Regeneration] and 3 → 1 [Luck]\nv0.25.0 November 11, 2024\nChanged [Star] pattern\nDamage [Damage] 6-11 → 9-14\nStart of combat: Gain +2 Damage per [Star] Part → On hit: 60% chance to gain 4 [Armor] per [Star] Part\nAdded: On hit: 45% chance to: Gain 2 [Haste]\nOn hit: 25% chance to: Stun for 1 seconds → On hit: 30% chance to: Gain 1 [Empower], 2 [Regeneration], or 3 [Luck]\nv0.16 July 17, 2024\nCooldown 2.8 → 3.2s [Cooldown]\nDamage 7-13 → 6-11 [Damage]\nv0.15 July 10, 2024 mentioned in patch notes\nFixed tooltips for Crowbar and Runesmith Goniometer which showed the wrong % chance to stun.\nv0.14 July 3, 2024 Added with Tink’s release.\nCrowbar Rare · Tool · Melee Weapon\n6[Gold] [Damage]Damage 8–11\n[Cooldown]Cooldown 2.7s\n[Accuracy]Accuracy 75%\n[Stamina]Stamina cost 1.5\nOn hit:\nGain 3 [Armor] per [Star] Part\n30% chance to inflict [Stun] for 0.6 seconds\nOn shop entered:\n45% chance to get 1 Part\nLevel bonus Lv 5–15\nOn hit:\n15% → 45% chance to gain 3 [Armor] per [Star] Part\nCraft: Spanner + Spanner\nRunesmith Goniometer Epic · Tool · Melee Weapon\n10[Gold] [Damage]Damage 18–28\n[Cooldown]Cooldown 3.2s\n[Accuracy]Accuracy 75%\n[Stamina]Stamina cost 1.7\nOn hit:\nGain 3 [Armor] per [Star] Part\nUse 3 [Mana] to gain 1 [Empower], 1 [Regeneration], 1 [Luck]\nOn shop entered:\n75% chance to get 1 Part\nLevel bonus Lv 5–15\nOn hit:\n20% → 60% chance to gain 10 [Armor]\nCraft: Crowbar + Superior Bolts",
+"absorb": "",
+"recipe": [
+"Crowbar",
+"Superior Bolts"
+],
+"src": ""
+},
+"drillbot": {
+"slug": "drillbot",
+"pool": "Tink",
+"name": "Drillbot",
+"rar": "Epic",
+"types": [
+"Tool"
+],
+"tyraw": "Epic · Tool · Pet",
+"gold": 12,
+"stats": {
+"Damage": "6–9",
+"Cooldown": "3.2s",
+"Accuracy": "70%"
+},
+"eff": "Start of [Dawn]:\nGain 3 [Mana] per [Star] Part\nOn hit:\nUse 2 [Mana] to gain 5 [Haste] for 5 seconds\nOn shop entered:\nGet 1 Rock or 1 Part\n20% chance to find a Treasure",
+"lvl": "On hit:\n20% → 60% chance to gain 1 [Haste]",
+"lvladd": "+3 [Damage] · +15% [Crit Chance] · +15% [Crit Damage] · +10% [Accuracy]",
+"cells": [
+[
+1,
+2
+],
+[
+2,
+2
+],
+[
+3,
+2
+]
+],
+"stars": [
+[
+1,
+1
+],
+[
+1,
+3
+],
+[
+2,
+1
+],
+[
+2,
+3
+],
+[
+3,
+1
+],
+[
+3,
+3
+],
+[
+4,
+2
+]
+],
+"other": [],
+"cap": "1×3 · 7 star slots",
+"tail": "What it makes\nCreates\nRock\nBalance history\nv4.0.0 March 26, 2026 Start of [Dawn]:\nGain +1 [Damage] → 3 [Mana] per [Star] Part\nOn hit:\nUse 0 → 2 [Mana] to gain 0 → 5 [Haste] for 5 seconds\nLevel Bonus\nOn hit:\n% chance to gain 2 → 1 [Haste]\nv2.0 November 13, 2025\n[Cooldown]: 3.2 seconds (was: 4.8)\nStart of [Dawn]:\nGain +5% [Crit Chance] per [Star] [Type Tool] (remove)\nv0.33.0 March 20, 2025\nTreasure chances updated to match Treasure Chest\nv0.21 September 17, 2024\nAdded: Tool tag\nv0.15 July 10, 2024\nCooldown 4.4s → 4.8s\nDamage 8-11 → 6-9\nAccuracy 75% → 70%\nRemoved 2 [Star]\n25% → 20% chance to get a treasure\nv0.14 July 3, 2024 Added with Tink’s release.\nTreasure Chest Legendary · Accessory\n10[Gold] On shop entered:\nGain 2 [Gold]\n50% chance to get 1 Treasure\nLevel bonus Lv 2–15\nWhen time of day changes:\n5% → 100% chance to gain 2 [Luck]",
+"absorb": "",
+"recipe": [
+"Shovel",
+"Goblin Gizmo"
+],
+"src": ""
+},
+"elixir-express-3000": {
+"slug": "elixir-express-3000",
+"pool": "Tink",
+"name": "Elixir Express 3000",
+"rar": "Epic",
+"types": [
+"Armor"
+],
+"tyraw": "Epic · Armor",
+"gold": 14,
+"stats": {
+"Cooldown": "6s"
+},
+"eff": "Start of [Dawn]:\nThis goes +25% faster per [Star] [Type Potion]\nEvery 6 seconds:\nRestore 1 use to 1 empty [Star] [Type Potion]\nGain 1 [Regeneration] and 1 [Luck]",
+"lvl": "Every 6 seconds:\n5% → 100% chance to gain 1 [Regeneration] and 1 [Luck]",
+"lvladd": "",
+"cells": [
+[
+2,
+2
+],
+[
+2,
+3
+]
+],
+"stars": [
+[
+1,
+2
+],
+[
+1,
+3
+],
+[
+2,
+1
+],
+[
+2,
+4
+]
+],
+"other": [],
+"cap": "2×1 · 4 star slots",
+"tail": "Balance history\nv6.1.0 August 6, 2026 Every 6 seconds:\nGain 0 → 1 [Regeneration] and 0 → 1 [Luck]\nLevel Bonus\nWhen time of day changes → Every 6 seconds:\n% chance to gain 2 → 1 [Regeneration] and 2 → 1 [Luck]\nv3.0.0 January 30, 2026\n[Cooldown]: 3 → 6\nStart of [Dawn]:\n[Star] [Type Potion] gains +1 uses → This goes +25% faster per [Star] [Type Potion] (new)\nWhen this restore a [Type Potion] use:\nIncrease [Cooldown] by 2 → 0 second\nv0.36 May 21, 2025 Every 3 seconds:\n(Current) Restore a use to each empty [Star] [Type Potion]\n(New) Restore a use to one [Star] [Type Potion]\nWhenever this restores a [Type Potion]:\nIncrease this item’s [Cooldown] by 0.5 → 1.5 seconds\nv0.35 April 28, 2025 Every 3 seconds:\nRestore a use to each empty [Star] potion\nWhenever this restores a potion:\nIncrease this item’s cooldown by 0.5s\nv0.14 July 3, 2024 Added with Tink’s release.",
+"absorb": "",
+"recipe": [
+"Leather Belt",
+"Clockwork"
+],
+"src": ""
+},
+"frost-bolts": {
+"slug": "frost-bolts",
+"pool": "Tink",
+"name": "Frost Bolts",
+"rar": "Legendary",
+"types": [
+"Part"
+],
+"tyraw": "Legendary · Part · Accessory",
+"gold": 9,
+"stats": {},
+"eff": "Start of [Dawn]:\nGain 4 [Regeneration]\nOn [Star] [Melee][Ranged] hit:\n60% chance to inflict 2 [Slow]",
+"lvl": "When time of day changes:\n5% → 100% chance to inflict 2 [Slow] per [Star] [Melee][Ranged]",
+"lvladd": "",
+"cells": [
+[
+2,
+2
+]
+],
+"stars": [
+[
+1,
+2
+],
+[
+1,
+3
+],
+[
+2,
+1
+],
+[
+2,
+3
+],
+[
+3,
+1
+],
+[
+3,
+2
+]
+],
+"other": [],
+"cap": "1×1 · 6 star slots",
+"tail": "Balance history\nv0.38 July 15, 2025 On [Star] [Melee][Ranged] hit:\n(Removed) Gain 1 [Mana]\n100% → 60% chance to inflict 1 → 2 [Chill]\nv0.37 June 18, 2025 On [Star] [Melee][Ranged] hit:\n(Add) Gain 1 [Mana]\nInflict 1 [Chill]\nv0.36 May 21, 2025\nCost: 14 [Gold] → 9 [Gold]\nv0.26.0 November 28, 2024 On [Star] Weapon Hit: Inflict 2 → 1 [Chill]\nv0.25.0 November 11, 2024\nStart of combat: Inflict 4 [Chill] per [Star] Weapon → On [Star] Weapon hit: Inflict 2 [Chill]\nv0.24 October 24, 2024\nInflict 2 → 4 [Chill] per [Star] Weapon\nv0.14 July 3, 2024 Added with Tink’s release.",
+"absorb": "",
+"recipe": [
+"Superior Bolts",
+"Frost Emblem"
+],
+"src": ""
+},
+"power-vacuum": {
+"slug": "power-vacuum",
+"pool": "Tink",
+"name": "Power Vacuum",
+"rar": "Legendary",
+"types": [
+"Tool"
+],
+"tyraw": "Legendary · Tool · Accessory",
+"gold": 15,
+"stats": {
+"Cooldown": "3.5s"
+},
+"eff": "Every 3.5 seconds:\nGain 4 [Mana] and 1 [Haste]\nUse 16 [Mana] to steal 10 [Buff]",
+"lvl": "Every 3.5 seconds:\n5% → 100% chance to gain 2 [Mana] and 2 [Haste]",
+"lvladd": "",
+"cells": [
+[
+1,
+1
+],
+[
+2,
+1
+],
+[
+3,
+1
+],
+[
+3,
+2
+]
+],
+"stars": [],
+"other": [],
+"cap": "2×3",
+"tail": "Balance history\nv8.1.0 December 14, 2026 Every 3.5 seconds:\nGain 4 [Mana] and 2 → 1 [Haste]\nLevel Bonus\nEvery 3.5 seconds:\n% chance to gain 2 [Mana] and 4 → 2 [Haste]\nv7.2.0 October 30, 2026 Every 3.5 seconds:\nUse 16 [Mana] to steal 7 → 10 [Buff]\nThis has a 1% → 0% chance per [Luck] to steal another 7 → 0 [Buff]\nLevel Bonus\nEvery 3.5 seconds:\n% chance to gain 4 → 2 [Mana] and 2 → 4 [Haste]\nv5.1.2 June 22, 2026 Every 3.5 seconds:\nUse 16 [Mana] to steal 8 → 7 [Buff]\nCrit: steal another 8 → 7 [Buff]\nv5.0 May 29, 2026 Every 2.9 → 3.5 seconds:\nGain 4 [Mana], 2 → 0 [Luck], 1 → 2 [Haste]\nLevel Bonus\nEvery 2.9 → 3.5 seconds:\nGain 4 [Mana], 2 → 0 [Luck], 1 → 2 [Haste]\nv4.1.0 April 17, 2026 Every 2.9 seconds:\nUse 20 → 16 [Mana] to steal 10 → 8 [Buff]\nThis has 1% chance per [Luck] to steal another 10 → 8 [Buff]\n*(Sorry, I missed copying out the Tink section when originally posting)*\nv4.0.2 April 7, 2026\nPrice: 19 → 15 [Gold]\nv3.0.0 January 30, 2026 Every 2.9 seconds:\nGain 4 [Mana], 2 [Luck], or → and 1 [Haste]\nUse 40 → 20 [Mana] to steal 40 → 10 [Buff]\nThis gets +1% chance to steal double per [Luck] (new)\nUse 30 → 0 [Luck] to steal 40 → 0 [Buff]\nUse 20 → 0 [Haste] to steal 40 → 0 [Buff]\nLevel Bonus\nEvery 2.9 seconds:\nGain 4 [Mana], 2 [Luck], or → and 1 [Haste]\nv1.0.0 September 11, 2025\nOnly uses [Mana], [Luck], or [Haste] to steal [Buff] if the opponent has [Buff] to steal\nv0.15 July 10, 2024\nReworked\nv0.14 July 3, 2024 Added with Tink’s release.",
+"absorb": "",
+"recipe": [
+"Broom",
+"Arcane Core",
+"Superior Gear"
+],
+"src": ""
+},
+"mana-recycler": {
+"slug": "mana-recycler",
+"pool": "Tink",
+"name": "Mana Recycler",
+"rar": "Legendary",
+"types": [
+"Pet"
+],
+"tyraw": "Legendary · Pet",
+"gold": 18,
+"stats": {
+"Damage": "22–30",
+"Cooldown": "3.1s",
+"Accuracy": "75%"
+},
+"eff": "On hit:\nCleanse 4 [Debuff]\nGain 6 [Mana]\nEvery 8 [Mana] used or lost:\nCleanse 1 of each [Debuff]\nGain 1 [Empower], 2 [Regeneration], 2 [Luck]\nNext activation requires 1 more [Mana]",
+"lvl": "On hit:\n25% → 75% chance to cleanse 2 [Debuff] and gain 2 [Mana]",
+"lvladd": "+3 [Damage] · +15% [Crit Chance] · +15% [Crit Damage] · +10% [Accuracy]",
+"cells": [
+[
+1,
+1
+],
+[
+1,
+2
+],
+[
+2,
+1
+],
+[
+2,
+2
+]
+],
+"stars": [],
+"other": [],
+"cap": "2×2",
+"tail": "Balance history\nv7.0.0 September 28, 2026\nTooltip clarified: [Mana] lost also counts toward activating this, not just [Mana] used (no gameplay change)\nv6.0.0 July 27, 2026\nRecipe: Arcane Core + (Clockwork + Superior Spring → Cleansomatic)\n[Damage]: 14-18 → 22-30\nOn hit:\nCleanse 0 → 4 [Debuff]\nGain 6 [Mana]\nEvery 3.1 seconds → Every 8 [Mana] used:\nUse 3 → 0 [Mana] to cleanse 2 → 1 of each [Debuff]\nUse 3 → 0 [Mana] to gain 0 → 1 [Empower], 2 [Regeneration], 2 → 0 [Haste], 2 [Luck]\nIncrease the [Mana] required by 1\nLevel Bonus\nOn hit:\n% chance to cleanse 0 → 2 [Debuff] and gain 2 [Mana]\nv5.0 May 29, 2026\n[Accuracy]: 80 % → 75 %\nv4.0.2 April 7, 2026\nPrice: 23 → 18 [Gold]\nv4.0.0 March 26, 2026 On hit:\nGain 6 [Mana]\nEvery 3.1 seconds:\nUse 3 [Mana] to cleanse 2 of each [Debuff]\nUse 3 [Mana] to gain 2 [Regeneration], 2 [Haste], 2 [Luck]\nReturn to top: https://discord.com/channels/1212323336466604042/1486808448594219108/1486808649765748877\nv3.0.0 January 30, 2026\n[Cooldown]: 4.2 → 3.1\nOn hit:\nGain 3 → 6 [Mana]\nIf you have 10+ → 15+ [Mana]:\n(Use 5 [Mana] to gain 8 [Buff]) → Gain 4 [Regeneration] and 4 [Buff]\nIf you have 10+ → 30+ [Mana] left:\n(Use 5 [Mana] to gain +10% faster attacks) → Gain +4 [Damage]\nv1.0.0 September 11, 2025\nGives +6 [Buff] for 5 [Mana] if you have 10+ Mana (was: +8 for 10 [Mana] if you have 20+)\nGives +10% faster attacks for 5 [Mana] if you still have 10+ Mana (was: for 10 [Mana] if you had 20+ remaining)\nv0.38 July 15, 2025 Accuracy: 70 → 80%\nMain ability reworked to convert excess Mana into random buffs and attack speed\nv0.18 August 13, 2024 mentioned in patch notes\nFixed items consuming mana when they wouldn’t have an effect (Amethyst Dancer, Sapphire Morpho, Holy Libram, Holy Essence, Cleansing Crown, Mana Recycler)\nv0.14 July 3, 2024 Added with Tink’s release.\nArcane Core Epic · Part · Accessory\n8[Gold] [Cooldown]Cooldown 4.2s\nEvery 4.2 seconds:\nGain 2 [Mana] per [Star] [Melee][Ranged][Pet]\n[Star] [Melee][Ranged][Pet] gains +5% faster attacks\nLevel bonus Lv 2–15\nEvery 4.2 seconds:\n5% → 100% chance to gain 2 [Mana] per [Star] [Melee][Ranged][Pet]\nClockwork Rare · Part · Accessory\n6[Gold] Start of [Dawn][Day][Dusk][Night]:\n[Star] items gain +60% faster activations for 1 second\nLevel bonus Lv 2–15\nWhen time of day changes:\n5% → 100% chance [Star] items gain +60% faster activations for 1 second\nSuperior Spring Rare · Part · Accessory\n4[Gold] Start of [Dawn]:\n[Star] [Melee][Type Tool] gains +2 [Damage]\nLevel bonus Lv 2–15\nWhen time of day changes:\n5% → 100% chance for [Star] [Melee][Type Tool] to gain +2 [Damage]\nCraft: Spring + Spring\nSpring Common · Part · Accessory\n2[Gold] Start of [Dawn]:\n[Star] [Melee][Type Tool] gains +1 [Damage]\nLevel bonus Lv 2–15\nWhen time of day changes:\n5% → 100% chance for [Star] [Melee][Type Tool] to gain +1 [Damage]\nCleansomatic Epic · Accessory · Plant\n10[Gold] [Cooldown]Cooldown 4s\nEvery 4 seconds:\nCleanse 4 [Debuff] and gain 1-3 [Mana]\nIf you have 40+ [Debuff]:\nUse 2 [Mana] to cleanse another 4 [Debuff]\nLevel bonus Lv 2–15\nEvery 4 seconds:\n5% → 100% chance to cleanse 4 [Debuff] and gain 2 [Mana]\nCraft: Succulent + Goblin Gizmo\nAmethyst Dancer Epic · Butterfly · Pet\n8[Gold] [Damage]Damage 6–8\n[Cooldown]Cooldown 3.8s\n[Accuracy]Accuracy 75%\nOn hit:\nUse 4 [Mana] to cleanse 8 [Debuff]\nLevel bonus Lv 5–15\nOn hit:\n20% → 60% chance to cleanse 2 [Debuff]\nCraft: Cocoonling + Night Dahlia\nAmethyst Rare · Accessory\n4[Gold] [Cooldown]Cooldown 4s\nEvery 4 seconds:\nGain 1 [Regeneration]\nLevel bonus Lv 2–15\nEvery 4 seconds:\n5% → 100% chance to gain 1 [Regeneration]\nSapphire Morpho Epic · Butterfly · Pet\n8[Gold] [Damage]Damage 5–7\n[Cooldown]Cooldown 3.6s\n[Accuracy]Accuracy 75%\nOn hit:\nUse 4 [Mana] to heal for 40 [Health]\nLevel bonus Lv 5–15\nOn hit:\n20% → 60% chance to heal for 16 [Health]\nCraft: Cocoonling + Tulip\nHoly Libram Legendary · Accessory\n13[Gold] [Cooldown]Cooldown 5s\nStart of [Dawn]:\nGain 24 [Mana]\nEvery 5 seconds:\nUse 6 [Mana] to:\nCleanse 12 [Debuff]\nHeal for 48 [Health]\nOn shop entered:\nGain 1 free reroll\n33% chance to get 1 Essence\nLevel bonus Lv 2–15\nWhen this uses [Mana]:\n5% → 100% chance to cleanse 12 [Debuff] and heal for 48 [Health]\nCraft: Dusty Book + Holy Essence\nHoly Essence Epic · Accessory\n8[Gold] [Cooldown]Cooldown 3s\nWhen [Star] item activates:\n20% chance to cleanse 1 [Debuff]\nEvery 3 seconds:\nUse 2 [Mana] to gain 3 [Resist]\nLevel bonus Lv 2–15\nEvery 3 seconds:\n5% → 100% chance to cleanse 2 [Debuff]\nCleansing Crown Mythic · Armor\n13[Gold] [Cooldown]Cooldown 3.9s\n[Potion]Uses 1\nEvery 3.9 seconds:\nCleanse 8 [Debuff]\nUse 5 [Mana] to cleanse 75 [Debuff] (once)\nHeal for 5 [Health]\nLevel bonus Lv 2–15\nEvery 3.9 seconds:\n5% → 100% chance to gain 8 [Resist] and heal for 20 [Health]\nMana Recycler Legendary · Pet\n18[Gold] [Damage]Damage 22–30\n[Cooldown]Cooldown 3.1s\n[Accuracy]Accuracy 75%\nOn hit:\nCleanse 4 [Debuff]\nGain 6 [Mana]\nEvery 8 [Mana] used or lost:\nCleanse 1 of each [Debuff]\nGain 1 [Empower], 2 [Regeneration], 2 [Luck]\nNext activation requires 1 more [Mana]\nLevel bonus Lv 5–15\nOn hit:\n25% → 75% chance to cleanse 2 [Debuff] and gain 2 [Mana]\nCraft: Cleansomatic + Arcane Core",
+"absorb": "",
+"recipe": [
+"Cleansomatic",
+"Arcane Core"
+],
+"src": ""
+},
+"welding-torch": {
+"slug": "welding-torch",
+"pool": "Tink",
+"name": "Welding Torch",
+"rar": "Legendary",
+"types": [
+"Tool"
+],
+"tyraw": "Legendary · Tool · Melee Weapon",
+"gold": 18,
+"stats": {
+"Damage": "16–22",
+"Cooldown": "2.8s",
+"Accuracy": "75%",
+"Stamina cost": "1.6"
+},
+"eff": "On hit:\nInflict 5 [Burn]\nGain 4 [Armor] per [Star] Part\nUse 3 [Mana] to:\nInflict 2 [Burn]\nInflict 2 [Blind]\nOn shop entered:\n80% chance to get 1 Part",
+"lvl": "On hit:\n25% → 75% chance to inflict 2 [Burn] and 1 [Blind]",
+"lvladd": "+3 [Damage] · +15% [Crit Chance] · +15% [Crit Damage] · +10% [Accuracy]",
+"cells": [
+[
+1,
+1
+],
+[
+1,
+2
+],
+[
+2,
+2
+],
+[
+3,
+2
+]
+],
+"stars": [
+[
+1,
+3
+],
+[
+2,
+3
+],
+[
+3,
+3
+]
+],
+"other": [],
+"cap": "2×3 · 3 star slots",
+"tail": "Balance history\nv6.0.0 July 27, 2026 Level Bonus\nOn hit:\n% chance to inflict 1 → 2 [Burn] and 1 [Blind]\nv5.1.0 June 15, 2026 Level Bonus\nOn hit:\n% chance to inflict 0 → 1 [Burn] and 1 [Blind]\nv5.0 May 29, 2026\n[Accuracy]: 85 % → 75 %\n[Damage]: 9-12 → 16-22\nv4.0.2 April 7, 2026\nPrice: 16 → 18 [Gold]\nv1.0.0 September 11, 2025\nInflicts 5 [Burn] (was: 7)\nUses 3 [Mana] to inflict 2 [Burn] and 2 [Blind] (was: gain 2 [Haste] and inflict 1 [Blind])\nv0.38 July 15, 2025 On hit:\nInflict 6 → 7 [Burn]\nUse 4 → 3 [Mana] to:\nGain 2 [Haste]\nInflict 1 [Blind]\nOn shop entered:\n50 → 80% chance to get 2 → 1 Part\nv0.37.1 June 19, 2025 On hit:\nUse 6 → 4 [Mana] to:\nGain 3 → 2 [Haste]\nInflict 3 → 1 [Blind]\nv0.37 June 18, 2025 On hit:\nInflict 6 [Burn]\n75 → 100% chance to gain 5 → 4 [Armor] per [Star] Part\n(Remove) 50% chance to gain 3 [Haste]\n(Remove) 25% chance to inflict 2 [Blind]\n(Add) Use 5 [Mana] to gain 3 [Haste] and inflict 3 [Blind]\nv0.30.0 January 23, 2025 Stamina cost: 1.8 → 1.6\nOn hit: Inflict 4 → 6 [Burn]\nv0.28.0 December 18, 2024\nRemoved: Per [Burn] on opponent: Gain +5% [Crit Damage]\nLevel Bonus: On hit: 10/20% chance to inflict 4 → 3 [Burn]\nv0.27 December 11, 2024\nOn hit:\nInflict 5→4 [Burn]\nPer [Burn] on opponent: Gain +10→5% [Crit Damage]\nv0.25.0 November 11, 2024\nOn hit:\nInflict 3 [Burn] → On hit: Inflict 5 [Burn]\nGain 1% [Crit Chance] per [Star] Tool → 75% chance to gain 5 [Armor] per [Star] Part\n50% chance to gain 3 [Haste]\n25% chance to inflict 2 [Blind]\nv0.16 July 17, 2024\nGain 1% → 2% Crit Chance per [Star] Tool\nv0.14 July 3, 2024 Added with Tink’s release.",
+"absorb": "",
+"recipe": [
+"Runesmith Goniometer",
+"Infernal Cog"
+],
+"src": ""
+},
+"enhanced-drillbot": {
+"slug": "enhanced-drillbot",
+"pool": "Tink",
+"name": "Enhanced Drillbot",
+"rar": "Legendary",
+"types": [
+"Tool"
+],
+"tyraw": "Legendary · Tool · Pet",
+"gold": 20,
+"stats": {
+"Damage": "9–12",
+"Cooldown": "3.1s",
+"Accuracy": "75%"
+},
+"eff": "Start of [Dawn]:\nGain 6 [Mana] per [Star] Part\nOn hit:\nUse 3 [Mana] to gain 10 [Haste] for 5 seconds\nOn shop entered:\nGet 1 Rock and 1 Part\n40% chance to find a Treasure",
+"lvl": "On hit:\n25% → 75% chance to gain 2 [Haste]",
+"lvladd": "+3 [Damage] · +15% [Crit Chance] · +15% [Crit Damage] · +10% [Accuracy]",
+"cells": [
+[
+1,
+2
+],
+[
+2,
+2
+],
+[
+3,
+2
+]
+],
+"stars": [
+[
+1,
+1
+],
+[
+1,
+3
+],
+[
+2,
+1
+],
+[
+2,
+3
+],
+[
+3,
+1
+],
+[
+3,
+3
+],
+[
+4,
+2
+]
+],
+"other": [],
+"cap": "1×3 · 7 star slots",
+"tail": "What it makes\nCreates\nRock\nBalance history\nv4.0.0 March 26, 2026 Start of [Dawn]:\nGain +2 [Damage] → 6 [Mana] per [Star] Part\nGain +15% → 0% [Crit Chance] per [Star] [Type Tool]\nOn hit:\nUse 0 → 3 [Mana] to gain 0 → 10 [Haste] for 5 seconds\nOn critical hit:\nGain 1 → 0 [Haste] per [Star] Part\nv2.1 December 4, 2025\n[Cooldown]: 3.1 seconds (was: 3.7)\nStart of [Dawn]:\nGain +15% [Crit Chance] per [Star] [Type Tool] (was: 10%)\nv2.0 November 13, 2025\n[Cooldown]: 3.7 seconds (was: 4.6)\nOn critical hit: (was: on hit)\nGain 1 [Haste] per [Star] Part (was: per [Star] Part or [Type Tool])\nv0.21 September 17, 2024\nAdded: Tool tag\nv0.15 July 10, 2024\nCooldown 4.2s → 4.6s\nDamage 11-14 → 9-12\nAccuracy 80% → 75%\nRemoved 2 [Star]\n50% → 40% chance to get a treasure\nv0.14 July 3, 2024 Added with Tink’s release.",
+"absorb": "",
+"recipe": [
+"Drillbot",
+"Arcane Core"
+],
+"src": ""
+},
+"ice-age-boomer": {
+"slug": "ice-age-boomer",
+"pool": "Tink",
+"name": "Ice Age Boomer",
+"rar": "Mythic",
+"types": [
+"Bomb"
+],
+"tyraw": "Mythic · Bomb · Accessory",
+"gold": 18,
+"stats": {},
+"eff": "After 12 seconds:\nDeal 51 [Damage]\nInflict 25 [Slow] and 19 [Burn]",
+"lvl": "After 12 seconds:\n5% → 100% chance to explode a second time",
+"lvladd": "",
+"cells": [
+[
+1,
+1
+],
+[
+2,
+1
+]
+],
+"stars": [],
+"other": [],
+"cap": "1×2",
+"tail": "Balance history\nv7.2.0 October 30, 2026 After 12 seconds:\nDeal 83 → 51 [Damage]\nv7.0.0 September 28, 2026 After 12 seconds:\nDeal 61 → 83 [Damage]\nInflict 31 → 25 [Chill] and 19 [Burn]\nv6.2.0 August 28, 2026 After 12 seconds:\nInflict 37 → 31 [Chill] and 19 [Burn]\nv6.0.0 July 27, 2026 After 12 seconds:\nDeal 64 → 61 [Damage]\nInflict 46 → 37 [Chill] and 19 [Burn]\nLevel Bonus\nEvery 12 seconds → After 12 seconds:\n% chance to explode a second time\nv4.0.2 April 7, 2026\nPrice: 20 → 19 [Gold]\nv0.30.0 January 23, 2025 After 12 seconds:\nInflict 12 → 19 [Burn]\nv0.25.0 November 11, 2024\nAfter 12 seconds: Deal 58 → 64 Damage\nAfter 12 seconds: Inflict 36 → 46 [Chill]\nAdded: After 12 seconds: Inflict 12 [Burn]\nv0.24 October 24, 2024\nInflict 18 [Chill] → 36 [Chill]\nv0.15 July 10, 2024 mentioned in patch notes\nFixed issue with Big Clockwork Bomb, Boomer, and Ice Age Boomer ignoring armor\nv0.14 July 3, 2024 Added with Tink’s release.\nBig Clockwork Bomb Unique · Bomb · Accessory\n10[Gold] [Cooldown]Cooldown 12s\nStart of [Dawn]:\nReduce [Cooldown] by 0.5 seconds per [Star] Bomb\nEvery 12 seconds:\nInflict 10 [Burn]\nUse 2 [Mana] to inflict 8 [Burn]\nUse 3 [Mana] to inflict 6 [Burn]\nUse 4 [Mana] to inflict [Stun] for 1 second\nLevel bonus Lv 2–15\nWhen this explodes:\n5% → 100% chance to explode a second time\nClockwork Rare · Part · Accessory\n6[Gold] Start of [Dawn][Day][Dusk][Night]:\n[Star] items gain +60% faster activations for 1 second\nLevel bonus Lv 2–15\nWhen time of day changes:\n5% → 100% chance [Star] items gain +60% faster activations for 1 second\nBoomer Epic · Bomb · Accessory\n9[Gold] After 12 seconds:\nDeal 31 [Damage]\nInflict 17 [Burn]\nLevel bonus Lv 2–15\nAfter 12 seconds:\n5% → 100% chance to explode a second time\nCraft: Clockwork + Spring + Scrap Metal\nIce Age Boomer Mythic · Bomb · Accessory\n18[Gold] After 12 seconds:\nDeal 51 [Damage]\nInflict 25 [Slow] and 19 [Burn]\nLevel bonus Lv 2–15\nAfter 12 seconds:\n5% → 100% chance to explode a second time\nCraft: Boomer + Frost Bolts",
+"absorb": "",
+"recipe": [
+"Boomer",
+"Frost Bolts"
+],
+"src": ""
+},
+"deathdart-dispenser": {
+"slug": "deathdart-dispenser",
+"pool": "Tink",
+"name": "Deathdart Dispenser",
+"rar": "Mythic",
+"types": [
+"Pet"
+],
+"tyraw": "Mythic · Pet",
+"gold": 20,
+"stats": {
+"Damage": "11–14",
+"Cooldown": "2.9s",
+"Accuracy": "75%"
+},
+"eff": "Start of [Dawn]:\nGain 40 [Armor]\nOn hit:\nInflict 1 [Burn], 1 [Slow], and 1 [Poison]\nWhen hit ([Melee][Ranged][Pet]):\n35% chance to use 1 [Mana] to:\nInflict 1 [Burn], 1 [Slow], and 1 [Poison] per [Star] Part",
+"lvl": "On hit:\n30% → 90% chance to inflict 1 [Burn], 1 [Slow], and 1 [Poison]",
+"lvladd": "+4 [Damage] · +15% [Crit Chance] · +15% [Crit Damage] · +10% [Accuracy]",
+"cells": [
+[
+1,
+2
+],
+[
+2,
+1
+],
+[
+2,
+2
+],
+[
+2,
+3
+]
+],
+"stars": [
+[
+1,
+1
+],
+[
+1,
+3
+]
+],
+"other": [],
+"cap": "3×2 · 2 star slots",
+"tail": "Balance history\nv7.0.0 September 28, 2026\n[Star]: 4 → 2\nWhen hit ([Melee][Ranged][Pet]):\n25% → 35% chance to use 1 [Mana]\nv0.37 June 18, 2025 When hit ([Melee][Ranged][Pet]):\n(Remove) 40% chance to inflict 1 [Burn], 1 [Chill], or 1 [Poison] per [Star] Part\n(Add) 25% chance to use 1 [Mana] to inflict 1 [Burn], 1 [Chill], and 1 [Poison] per [Star] Part\nv0.30.0 January 23, 2025 Added: Start of combat: Gain 40 [Armor]\nAdded: On hit: Inflict 1 [Burn], 1 [Chill], and 1 [Poison]\nWhen hit ([Melee][Ranged][Pet]):\n30 → 40% chance to:\nInflict 2 [Burn], 2 [Chill], or 2 [Poison] per [Star] [Melee][Ranged] →\nInflict 1 [Burn], 1 [Chill], or 1 [Poison] per [Star] Part\nLevel Bonus\nOn hit:\n10% chance to inflict 2 [Burn], 2 [Chill], or 2 [Poison] per [Star] [Melee][Ranged] →\n25% chance to inflict 1 [Burn], 1 [Chill], and 1 [Poison]\nv0.15 July 10, 2024\nWhen hit (any) 25% → 30% chance.\nv0.14 July 3, 2024 Added with Tink’s release.",
+"absorb": "",
+"recipe": [
+"Elemental Core",
+"Clockwork",
+"Superior Spring"
+],
+"src": ""
+},
+"forest-mower": {
+"slug": "forest-mower",
+"pool": "Tink",
+"name": "Forest Mower",
+"rar": "Mythic",
+"types": [
+"Tool"
+],
+"tyraw": "Mythic · Tool · Melee Weapon",
+"gold": 26,
+"stats": {
+"Damage": "15–20",
+"Cooldown": "2s",
+"Accuracy": "75%",
+"Stamina cost": "1.1",
+"Crit chance": "10%"
+},
+"eff": "On hit:\nInflict 3 [Bleed]\nRemove 3 [Buff]\nGain +3% [Crit Chance]\nOn critical hit:\nInflict 3 [Bleed]\nGain +40% faster attacks for 3 seconds\nOn shop entered:\n80% chance to get 1 Part",
+"lvl": "On hit:\n30% → 90% chance to remove 2 [Buff]",
+"lvladd": "+4 [Damage] · +15% [Crit Chance] · +15% [Crit Damage] · +10% [Accuracy]",
+"cells": [
+[
+1,
+1
+],
+[
+1,
+2
+],
+[
+1,
+3
+],
+[
+1,
+4
+],
+[
+2,
+1
+],
+[
+2,
+2
+]
+],
+"stars": [],
+"other": [],
+"cap": "4×2",
+"tail": "Balance history\nv7.0.0 September 28, 2026\n[Damage]: 13-18 → 15-20\nOn critical hit:\nGain +40% faster attacks for 2 → 3 seconds\nv6.2.0 August 28, 2026 On shop entered:\n0 → 80% chance to get 1 Part\nv6.0.0 July 27, 2026 On critical hit:\nGain 40% faster attacks for 0 → 2 seconds\nPer [Bleed] on opponent:\nGain +1% → 0% faster attacks\nv5.0 May 29, 2026\n[Accuracy]: 90 % → 75 %\n[Damage]: 10-16 → 13-18\nv3.0.0 January 30, 2026 Level Bonus\nOn hit:\n% chance to remove 1 → 2 [Buff]\nv0.38 July 15, 2025 [Damage]: 9-16 → 10-16\n[Crit Chance] 0 → 10%\nOn critical hit:\n(Removed) Use 3 [Mana] to inflict 3 [Burn]\nPer [Burn] → [Bleed] on opponent:\nGain 1% faster attacks\nv0.37 June 18, 2025 On critical hit:\nInflict 3 [Bleed] and 3 → 0 [Burn]\n(Add) Use 3 [Mana] to inflict 3 [Burn]\nv0.35 April 28, 2025\nDamage: 12-18 → 9-16\nv0.30.0 January 23, 2025 Stamina cost: 1.2 → 1.1\nOn hit:\nRemoved: Inflict 3 [Debuff]\nOn critical hit:\nAdded: Inflict 3 [Burn]\nAdded: Per [Burn] on opponent:\nGain +1% faster attacks\nv0.29.0 January 13, 2025 Cost: 36 → 27 [Gold]\nv0.25.0 November 11, 2024\nCooldown [Cooldown] 2.6 → 2.0s\nStamina [Stamina] 1.6 → 1.2\nDamage [Damage] 16-22 → 12-18\nOn hit: Inflict 5 random debuffs → On hit: Inflict 3 random debuffs\nAdded: On hit: Remove 3 buffs from opponent\nOn hit: Gain 4% [Crit Chance] → On hit: Gain 3% [Crit Chance]\nAdded: On hit: Inflict 3 [Bleed]\nOn Critical Hit: Inflict 4 [Bleed] → On Critical Hit: Inflict 3 [Bleed]\nv0.14 July 3, 2024 Added with Tink’s release.",
+"absorb": "",
+"recipe": [
+"Carnage Saw",
+"Barbed Spring",
+"Elemental Core"
+],
+"src": ""
 }
 }

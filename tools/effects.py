@@ -5,13 +5,14 @@ RES=['HP','MHP','ARMOR','STAM','MANA','EMP','HASTE','LS','LUCK','REGEN','THORN',
 R={n:i for i,n in enumerate(RES)}
 NM={'Health':'HP','Max Health':'MHP','Armor':'ARMOR','Stamina':'STAM','Mana':'MANA','Empower':'EMP','Haste':'HASTE','Lifesteal':'LS','Luck':'LUCK','Regeneration':'REGEN','Thorns':'THORN','Dodge':'DODGE','Resist':'RESIST','Poison':'POISON','Bleed':'BLEED','Burn':'BURN','Slow':'SLOW','Chill':'SLOW','Blind':'BLIND','Curse':'CURSE','Insanity':'INSAN','Buff':'BUFF','Debuff':'DEBUFF','Soul':'SOUL','Stun':'STUN','Disable':'DISABLE'}
 T=['M','R','P','Armor','Food','Ingredient','Plant','Potion','Accessory','Charm','Skull','Fungus','Fish','Mineral','Tool','Rat','Dragonleaf','Cactus','Starbloom','Rock','Bag','Golem','Scroll','Cheese','Bolt','Katana']
-B={n:1<<i for i,n in enumerate(T)}; ANY=1<<30; EMPTY=1<<29; DIFF=1<<28; HERO=1<<27; OTHER=1<<26
+B={n:1<<i for i,n in enumerate(T)}; B['Part']=-(1<<31); B['Bomb']=B['Cheese']   # the last free bit; Bomb shares a bit with Cheese (rats and Tink never ask about both)
+ANY=1<<30; EMPTY=1<<29; DIFF=1<<28; HERO=1<<27; OTHER=1<<26
 def typemask(s):
     m=0
     for t in re.findall(r'\[(Melee|Ranged|Pet|Type [A-Za-z]+)\]',s):
         m|=B.get({'Melee':'M','Ranged':'R','Pet':'P'}.get(t,t.replace('Type ','')),0)
-    for w in ('Bolt','Katana','Dragonleaf','Cactus','Starbloom','Rock','Golem','Cheese'):
-        if re.search(r'\b'+w,re.sub(r'\[Type[^\]]*\]','',s)): m|=B[w]
+    for w in ('Bolt','Katana','Dragonleaf','Cactus','Starbloom','Rock','Golem','Cheese','Part','Bomb'):
+        if re.search(r'\b'+w+(r's?\b' if w in('Part','Bomb') else ''),re.sub(r'\[Type[^\]]*\]','',s)): m|=B[w]
     if 'Grapes' in s or 'Bag of Flour' in s: m|=B['Ingredient']
     if 'empty bag slot' in s: m|=EMPTY
     if 'different' in s: m|=DIFF
@@ -78,7 +79,7 @@ def clause(c,item):
     if re.match(r'reduce \[crit damage\] taken',low): return [act(17,0,float(re.search(r'(\d+)%',c)[1]))]
     if re.match(r'reduce \[(stun|disable)\]',low): return []
     m=re.match(r'reduce \[cooldown\] by ([\d.]+)',low)
-    if m: return [act(20,0,m[1])]
+    if m: return [act(20,0,m[1],None,sc)]
     m=re.match(r'(?:gain|become) (?:invulnerable)',low)
     if m: return [act(15,0,dur or 1)]
     m=re.match(r'block (?:another )?'+Q+r' \[Damage\]',c,re.I)
@@ -321,6 +322,17 @@ MK={'whispering-conch':'Every 3.5 seconds:\nGain 12 [Armor]\nInflict 1 [Insanity
 'merman-s-delight':'Every 5.2 seconds:\nSkip 1.5 seconds [Cooldown] on [Star] [Type Fish]',
 'fishing-rod':'On hit:\nHeal for 3 [Health] per [Star] [Type Fish]\nGain 4 [Mana]',
 'arcane-astrolabe':'Every 5 seconds:\nGain 1 [Resist] per [Star] [Type Armor][Type Accessory][Type Charm][Type Skull]\nGain 1 [Buff]'}
+TK={   # Tink
+'core-reactor':'Every 3.8 seconds:\nGain 3 [Regeneration], 2 [Empower] and 2 [Stamina]\nOn [Star] [Type Tool] activation:\nSPECIAL 61 HP 5\nThis goes +20% faster',
+'edge-calibrator':'Start of [Dawn]:\n[Star] [Melee][Type Tool] gains +20% [Crit Chance]\nOn [Star] [Type Tool] hit:\n40% chance to:\nThis gains +2 [Damage]\n[Star] [Melee][Type Tool] gains +2 [Damage]',
+'big-clockwork-bomb':'Start of [Dawn]:\nReduce [Cooldown] by 0.5 per [Star] Bomb\nEvery 12 seconds:\nInflict 10 [Burn]\nUse 2 [Mana] to inflict 8 [Burn]\nUse 3 [Mana] to inflict 6 [Burn]\nUse 4 [Mana] to inflict [Stun] for 1 second',
+'portable-siege-engine':'Every 4 seconds:\n[Star] [Type Mineral] gains +4 [Damage]\nTrigger an extra attack for a random [Star] [Type Mineral]\nInflict 2 [Bleed] per [Star] Part',
+'potion-mixer':'On [Star] [Type Potion] consumed:\nGain 2 [Buff]\n25% chance to:\nSPECIAL 63 HP 2',
+'elixir-express-3000':'Start of [Dawn]:\nThis gains +25% faster activations per [Star] [Type Potion]\nEvery 6 seconds:\nSPECIAL 63 HP 1\nGain 1 [Regeneration] and 1 [Luck]',
+'rustjaw-shredder':'Start of [Dawn]:\nGain 150 [Armor]\nThis gains +90% faster attacks\nOn hit:\nInflict 3 [Bleed]',   # ASSUMED 6 Parts absorbed
+'cleansomatic':'Every 4 seconds:\nCleanse 4 [Debuff]\nGain 1-3 [Mana]\nSPECIAL 62 HP 40\nUse 2 [Mana] to cleanse 4 [Debuff]',
+'mana-recycler':'On hit:\nCleanse 4 [Debuff]\nGain 6 [Mana]\nEvery 8 [Mana] used or lost:\nCleanse 6 [Debuff]\nGain 1 [Empower], 2 [Regeneration], 2 [Luck]',
+'deathdart-dispenser':'Start of [Dawn]:\nGain 40 [Armor]\nOn hit:\nInflict 1 [Burn], 1 [Slow], 1 [Poison]\nWhen hit ([Melee][Ranged][Pet]):\n35% chance to:\nUse 1 [Mana] to:\nInflict 1 [Burn], 1 [Slow], 1 [Poison] per [Star] Part'}
 KT='KATANA:\nSPECIAL 39 HP 1\nOn hit:\n'
 OV={
 'hand-crossbow':'On hit:\nSPECIAL 40 HP 3',
@@ -367,7 +379,7 @@ OV={
 'the-tenderizer':'Start of [Dawn]:\nGain +15% [Crit Chance] per [Star] [Type Food]\nOn critical hit:\nRemove 20% [Max Health]\nPer 70 [Max Health] you lead:\nGain +20% [Crit Damage]',
 'kitten-s-oven-mittens':'On every [Burn] activation on you:\nGain 2 [Haste]\nCleanse 1 [Burn]\nPer [Burn] on opponent:\n[Star] [Type Food] gains +1% faster activations',
 'axolotl-familiar':'Start of [Dawn][Day][Dusk][Night]:\nGain {AX} [Regeneration]\nWhen you heal:\nHeal 2 [Health]',
-'veiled-sporecap-cape':'Start of [Dawn]:\nGain 30 [Max Health] per [Star] [Type Fungus]\nGain {VC} [Max Health]\nOn [Star] [Melee][Ranged][Pet] hit:\n40% chance to inflict 3 [Slow]',
+'veiled-sporecap-cape':'Start of [Dawn]:\nGain {VC} [Max Health] per [Star] [Type Fungus]\nOn [Star] [Melee][Ranged][Pet] hit:\n40% chance to inflict 3 [Slow]',
 'fleshfeeder-slug':'Start of [Dawn]:\nGain {FM} [Max Health]\nOn hit:\nSteal {FS} [Health]',
 'temporal-stone':'Start of [Dawn]:\nSPECIAL 33 HASTE 1 60\nPer 4 [Haste] gained by opponent:\nInflict 1 [Slow]\n[Star] [Melee][Ranged][Pet] gains +3% faster attacks',
 'blood-moon-berry':'Every 3 seconds:\nInflict 1 [Bleed] per [Star] empty bag slot\nStart of [Dusk]:\nSPECIAL 34 BLEED 2\nStart of [Night]:\nSPECIAL 34 BLEED 1',
@@ -376,11 +388,11 @@ OV={
 'fermented-grape-juice':'Every 7 seconds:\nSPECIAL 31 HP 1\nWhen consumed:\nGain 2 [Buff] per second for 4 seconds\nCleanse 2 [Debuff] per second for 4 seconds\nReduce [Cooldown] by 1 second',
 'aged-grape-juice':'Every 6 seconds:\nSPECIAL 31 HP 1\nWhen consumed:\nGain 2 [Buff] per second for 5 seconds\nCleanse 2 [Debuff] per second for 5 seconds\nReduce [Cooldown] by 1 second',
 }
-OV.update(HK); OV.update(MK)
+OV.update(HK); OV.update(MK); OV.update(TK)
 STAGE=1
 def compile_item(k,eff=None):
     d=D[k]; txt=eff if eff is not None else OV.get(k,d['eff'])
-    st=STAGE; txt=txt.replace('{AX}',str([4,4,14][st])).replace('{VC}',str([0,0,96][st])).replace('{FM}',str([30,30,150][st])).replace('{FS}',str([7,7,35][st]))
+    st=STAGE; txt=txt.replace('{AX}',str([4,4,14][st])).replace('{VC}',str([30,30,126][st])).replace('{FM}',str([30,30,150][st])).replace('{FS}',str([7,7,35][st]))
     txt=txt.replace('Every\n','Every ')
     lines=[re.sub(r'\s+',' ',x).strip() for x in txt.split('\n') if x.strip()]
     trigs=[];cur=None

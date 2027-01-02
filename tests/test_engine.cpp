@@ -134,4 +134,16 @@ int main(){
   ck("two bars that star each other loop: 1.25 / (1 - 1/16) of one bar",(two-one)/(one-20),.333,.08);
   double ring=G((bags+"leather-boots@2,0,0 adamantite-bar@3,2,0 fortress-ring@3,4,0").c_str(),ARMOR);ck("Fortress Ring fires per 30 armor and sets the bar off again",ring>one*1.1,1,0);
   ck("no activation, no loop",G((bags+"adamantite-bar@3,2,0 adamantite-bar@3,4,0").c_str(),ARMOR),0,0);}
+ // --- cleansing takes a random stack: with 90 burn-like and 10 others, 9 in 10 cleanses hit the tall pile
+ {Board e0=C(parseBuild("6 medium-bag@0,0,0"));f.go(e0,e0,1e6,5);f.over=false;double a=0,n=4000;for(int i=0;i<n;i++){f.s[0].r[SLOW]=90;f.s[0].r[POISON]=10;for(int r=POISON;r<=INSAN;r++)if(r!=SLOW&&r!=POISON)f.s[0].r[r]=0;f.removeRand(0,POISON,INSAN,1);a+=f.s[0].r[SLOW]<90;}ck("cleanse 1 debuff takes from the tall pile 90% of the time",a/n,.9,.02);}
+ // --- Tink
+ {auto G=[&](const char*x,int res,float hp,bool dealt=false,int n=400){Board b=C(parseBuild(x)),e=C(parseBuild("6 medium-bag@0,0,0"));double v=0;for(int i=0;i<n;i++){f.go(b,e,hp,i+1);v+=dealt?f.s[0].infl[res]:f.s[0].gained[res];}return v/n;};
+  const string m="10 medium-bag@0,0,0 medium-bag@0,2,0 medium-bag@2,0,0 medium-bag@2,2,0 ";
+  ck("a Boomer burns 17 after 12 seconds, once",G((m+"boomer@0,0,0").c_str(),BURN,1e6,true),17,0);ck("an Ice Age Boomer burns 19",G((m+"ice-age-boomer@0,0,0").c_str(),BURN,1e6,true),19,0);ck("  and chills 25",G((m+"ice-age-boomer@0,0,0").c_str(),SLOW,1e6,true),25,0);
+  ck("Barbed Spring: 2 thorns per starred accessory",G((m+"barbed-spring@1,1,0 scrap-metal@0,1,0 scrap-metal@1,0,0").c_str(),THORN,1e6),4,0);
+  {Item z=blank();z.k="mana9";Trig e{};e.t=TEVERY;e.p[0]=1;e.a={A(2,MANA,8),A(1,MANA,8)};z.cd=1;z.tr={e};int k=add(z);mkShapes();Build b=parseBuild(m+"mana-recycler@2,2,0");b.v[0].it=itemFor("mana-recycler","");Item r=IT[b.v[0].it];r.atk=0;r.cd=0;r.k="still-recycler";b.v[0].it=add(r);mkShapes();b.v.push_back({k,0,0,0});Board q=C(b),e0=C(parseBuild("6 medium-bag@0,0,0"));Item h=blank();f.go(q,e0,1e6,3);
+   int t=(int)f.T,s=0,need=8,acc=0;for(int i=1;i<=t;i++){acc+=8;while(acc>=need){acc-=need;need++;s++;}}ck("Mana Recycler: every 8 mana used, one more each time",f.s[0].gained[EMP],s,1);}
+  // Veiled Sporecap Cape: 30 a starred Fungus, and 16 more for every shop it has been worn. Real fight: 4 starred, 11 shops, 2278 max health
+  ck("Cape after 11 shops: 206 per starred Fungus",G((m+"veiled-sporecap-cape*11@1,1,0 spore@1,0,0").c_str(),MHP,1e6)-G((m+"veiled-sporecap-cape*11@1,1,0").c_str(),MHP,1e6),[&]{Board b=C(parseBuild(m+"veiled-sporecap-cape*11@1,1,0 spore@1,0,0"));return 206.*b.c[0].nl;}(),0);
+  {Build b=parseBuild(m+"veiled-sporecap-cape*11@1,1,0 level:8/3");ck("  the number survives a change of level",baseName(IT[b.v[0].it].k)=="veiled-sporecap-cape*11",1,0);}}
  printf("%d checks, %d FAILED\n",cnt,bad);return bad>0;}

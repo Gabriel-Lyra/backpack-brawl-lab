@@ -3,9 +3,9 @@
 #include "engine.hpp"
 #include <sstream>
 #include <unordered_map>
-enum{BNONE,BMED,BSTAM,BARMOR,BBOLST,BFANNY,BCRIT,BCAST,BDRIFT,BTRAWL,BHERO,BRAD,BSHAD};
+enum{BNONE,BMED,BSTAM,BARMOR,BBOLST,BFANNY,BCRIT,BCAST,BDRIFT,BTRAWL,BHERO,BRAD,BSHAD,BTOOL};
 inline int idOf(const string&k){static unordered_map<string,int>m;static size_t n=0;if(n!=IT.size()){m.clear();for(size_t i=0;i<IT.size();i++)m.emplace(IT[i].k,i);n=IT.size();}auto it=m.find(k);return it==m.end()?-1:it->second;}
-inline string baseName(const string&k){size_t a=k.find('#');if(a==string::npos)return k;size_t e=k.find('+',a);return k.substr(0,a)+(e==string::npos?"":k.substr(e));}
+inline string baseName(const string&k){size_t a=k.find('#');if(a==string::npos)return k;size_t e=k.find_first_of("+*",a);return k.substr(0,a)+(e==string::npos?"":k.substr(e));}
 // "head-chef-s-skewer+coconut+spice": that item, having absorbed exactly those. Made on first use.
 // Item levels 1 to 20 (suffix "#1".."#19"): level abilities and stats grow evenly, so any level lies on the line through mid and max.
 // At max level "100% chance" has no roll, so a roll in `a` with no partner in `b` counts as heading for 100%.
@@ -22,7 +22,11 @@ inline string lvlName(float l){if(l<=0)return "1";if(l>=1)return "max";if(l==.5f
 inline string lvlSfx(float l){return l<=0?"":"#"+lvlName(l);}
 // one level for the board, and optionally a second one for Legendary cards and rarer
 inline float lvlOf(const Build&b,int it){return b.lvl2>=0&&IT[it].rar>=3&&!IT[it].bag?b.lvl2:b.lvl;}
-inline int itemFor(const string&tok,const string&sfx){size_t a=tok.find('+');string base=tok.substr(0,a),rest=a==string::npos?"":tok.substr(a);ensureLevel(base,sfx);int i=idOf(base+sfx+rest);if(i>=0)return i;i=idOf(base+sfx);if(i<0)i=idOf(base+rest);if(i<0)i=idOf(base);if(i<0||rest.empty())return i;if(IT[i].ab.empty())return i;
+// "veiled-sporecap-cape*11": as it is after 11 shops. Without a number the items that grow are taken at 6 shops. Checked on a real
+// fight: 4 starred Fungus after 11 shops gave 4 x (30 + 11 x 16) max health, to the point.
+inline int grown(int i,int n){if(i<0)return i;string k=IT[i].k+"*"+to_string(n);int j=idOf(k);if(j>=0)return j;Item x=IT[i];x.k=k;const bool cape=k.rfind("veiled-sporecap-cape",0)==0,slug=k.rfind("fleshfeeder-slug",0)==0;if(!cape&&!slug)return i;
+ for(auto&t:x.tr)for(auto&a:t.a){if(a.op==2&&a.res==MHP)a.lo=a.hi=cape?30+16*n:30*n;if(slug&&a.op==5)a.lo=a.hi=7*n;}IT.push_back(x);mkShapes(IT.size()-1);return IT.size()-1;}
+inline int itemFor(const string&tok0,const string&sfx){size_t w=tok0.find('*');if(w!=string::npos)return grown(itemFor(tok0.substr(0,w),sfx),atoi(tok0.c_str()+w+1));const string&tok=tok0;size_t a=tok.find('+');string base=tok.substr(0,a),rest=a==string::npos?"":tok.substr(a);ensureLevel(base,sfx);int i=idOf(base+sfx+rest);if(i>=0)return i;i=idOf(base+sfx);if(i<0)i=idOf(base+rest);if(i<0)i=idOf(base);if(i<0||rest.empty())return i;if(IT[i].ab.empty())return i;
  Item x=IT[i];x.k=base+sfx+rest;x.ab.clear();istringstream q(rest.substr(1));string g;while(getline(q,g,'+')){int j=idOf(g);if(j>=0)x.ab.insert(x.ab.end(),IT[j].ing.begin(),IT[j].ing.end());}if(x.ab.empty())return i;IT.push_back(x);mkShapes(IT.size()-1);return IT.size()-1;}
 inline bool readToken(Build&b,const string&t){ // board text: item[+absorbed...]@row,col[,degrees], boon:name=value, level:1..20|mid|max, level:8/3 (3 for Legendary and rarer), hero-level:N, health:N
  if(t.rfind("level:",0)==0){string l=t.substr(6);size_t z=l.find('/');b.lvl=lvlFrac(l.substr(0,z));b.lvl2=z==string::npos?-1:lvlFrac(l.substr(z+1));for(auto*q:{&b.bags,&b.v})for(auto&p:*q)p.it=itemFor(baseName(IT[p.it].k),lvlSfx(lvlOf(b,p.it)));return true;}
@@ -48,18 +52,18 @@ inline bool compileBoard(const Build&b,Board&o){
   for(auto&z:q.c){int w=bg[p.y+z.first][p.x+z.second];bool d=false;for(int j=0;j<ns;j++)d|=seen[j]==w;if(d||ns>=24)continue;seen[ns++]=w;   // an item counts as inside a bag once, if any of its cells is
    switch(IT[b.bags[w].it].bag){case BFANNY:c.sp+=10;break;case BCRIT:c.cc+=10;break;case BBOLST:c.bol=true;break;
     case BCAST:if(fish){c.sp+=5;o.dLuck+=1;if(L)o.lvLuck+=1*L;}break;case BDRIFT:if(sea)c.sp+=20;if(fish){o.dMhp+=5;if(L)o.lvMhp+=8*L;}break;case BTRAWL:if(sea){c.sp+=60;c.trawl=true;}break;
-    case BHERO:c.inside|=1;if(L){int h=o.hero;if(h==1)o.lvHaste+=1*L;else if(h==2)o.lvMana+=1*L;else if(h==4||h==8)o.lvMhp+=4*L;else if(h==5)o.lvArmor+=4*L;else if(h==6)o.lvMhp+=5*L;}if(o.hero==1&&(t.tm&65536))o.dBlind+=t.mult;break;case BSHAD:c.inside|=1;break;case BRAD:c.inside|=2;break;}}
+    case BHERO:c.inside|=1;if(L){int h=o.hero;if(h==1)o.lvHaste+=1*L;else if(h==2)o.lvMana+=1*L;else if(h==4||h==8)o.lvMhp+=4*L;else if(h==5)o.lvArmor+=4*L;else if(h==6)o.lvMhp+=5*L;else if(h==10)o.lvArmor+=4*L;}if(o.hero==1&&(t.tm&65536))o.dBlind+=t.mult;break;case BSHAD:c.inside|=1;break;case BRAD:c.inside|=2;break;}}
   for(auto&z:q.s){int y=p.y+z.first,x=p.x+z.second;if(y<0||x<0||y>=GH||x>=GW)continue;int k=g[y][x];if(k<0){c.empt+=bg[y][x]>=0;continue;}if(k==i)continue;bool d=false;for(int j=0;j<c.nl;j++)d|=c.l[j]==k;if(!d&&c.nl<24)c.l[c.nl++]=k;}}
  for(int i=0;i<o.n;i++)if(IT[o.c[i].it].k.rfind("fur-boots",0)==0)for(int j=0;j<o.c[i].nl;j++)o.c[o.c[i].l[j]].warm=true;
  return true;}
-const char*const HERO[]={"","Nymphedora","Chana","Mycella","Pepper","Ronan","Morrow","Sage","Harkon","Dorf"};
-inline int heroId(const string&h){for(int i=1;i<10;i++)if(h==HERO[i])return i;return 0;}
+const char*const HERO[]={"","Nymphedora","Chana","Mycella","Pepper","Ronan","Morrow","Sage","Harkon","Dorf","Tink"};
+inline int heroId(const string&h){for(int i=1;i<11;i++)if(h==HERO[i])return i;return 0;}
 inline string norm(const string&s){string o;for(char c:s)if(isalnum((unsigned char)c))o+=tolower(c);return o;}
 struct Named{string name,kind,patch;Build b;};
 #ifndef __wasm__
 // "@name id Hero patch kind [transposed]" then "item@row,col[,degrees clockwise]"
 inline vector<Named> loadBoards(const char*fn){vector<Named>R;ifstream f(fn);string l;unordered_map<string,int>N;for(size_t i=0;i<IT.size();i++)if(IT[i].k.find_first_of("#+")==string::npos)N.emplace(norm(IT[i].k),i);bool tr=false;
  while(getline(f,l)){if(l.empty()||l[0]=='#')continue;istringstream q(l);string t;if(l[0]=='@'){Named n;string h,id;q>>n.name>>id>>h>>n.patch>>n.kind;n.name=n.name.substr(1);tr=!!(q>>t);n.b.hero=heroId(h);R.push_back(n);continue;}
-  while(q>>t){Build&B=R.back().b;size_t a=t.find('@');if(a==string::npos){readToken(B,t);continue;}size_t pl=min(t.find('+'),a);auto it=N.find(norm(t.substr(0,pl)));if(it==N.end())continue;int r=0,c=0,d=0;sscanf(t.c_str()+a+1,"%d,%d,%d",&r,&c,&d);if(tr)swap(r,c);readToken(B,IT[it->second].k+t.substr(pl,a-pl)+"@"+to_string(r)+","+to_string(c)+","+to_string(d));}}
+  while(q>>t){Build&B=R.back().b;size_t a=t.find('@');if(a==string::npos){readToken(B,t);continue;}size_t pl=min(t.find_first_of("+*"),a);auto it=N.find(norm(t.substr(0,pl)));if(it==N.end())continue;int r=0,c=0,d=0;sscanf(t.c_str()+a+1,"%d,%d,%d",&r,&c,&d);if(tr)swap(r,c);readToken(B,IT[it->second].k+t.substr(pl,a-pl)+"@"+to_string(r)+","+to_string(c)+","+to_string(d));}}
  return R;}
 #endif

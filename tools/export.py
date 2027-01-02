@@ -3,8 +3,8 @@ sys.path.insert(0,os.path.dirname(__file__))
 import effects as C
 from effects import *
 stage=2; C.STAGE=2
-BAG={'medium-bag':1,'stamina-sack':2,'armor-pack':3,'bolstering-bag':4,'fanny-pack':5,'critical-sack':6,'cast-net':7,'drift-net':8,'bottom-trawl':9,'radiance-satchel':11,'shadow-satchel':12}
-HEROES=['Nymphedora','Chana','Mycella','Pepper','Ronan','Morrow','Sage','Harkon','Dorf']
+BAG={'medium-bag':1,'stamina-sack':2,'armor-pack':3,'bolstering-bag':4,'fanny-pack':5,'critical-sack':6,'cast-net':7,'drift-net':8,'bottom-trawl':9,'radiance-satchel':11,'shadow-satchel':12,'toolbox':13}
+HEROES=['Nymphedora','Chana','Mycella','Pepper','Ronan','Morrow','Sage','Harkon','Dorf','Tink']
 FILL={'Mycella':['mindcap','fleshcap','mindcap','rotcap'],'Pepper':['butter','spicy-sausage','butter','loaf-of-bread'],'x':['butter-like']}
 CH=['stinkbug','frost-emblem','stinkbug','frost-emblem','stinkbug']
 SLOTS={'walkermelon':2,'fleshcap-cluster':1,'armed-walkermelon':3,'fleshcap-colony':2,'apple-fritter-critter':2,'inkblood-infestor':3,'sentient-walkermelon':4,'blind-bake-pie':2,'perpetual-stew':[1,2,4][stage],'charcuterie-shield':2,'head-chef-s-skewer':3,'mystery-stew':3,'foul-brew':3,'hag-s-cauldron':5}
@@ -23,7 +23,8 @@ def leveled(k,tr):
     def mid(m):
         a,b=float(m[1]),float(m[3]); v=a+(b-a)*LV_FRAC; return f'{round(v)}%' if m[2] else f'{round(v,1):g}'
     t=re.sub(r'\+?([\d.]+)(%?) → \+?([\d.]+)%?',mid,t)
-    t=re.sub(r'100% chance (?:to:? ?|for )?','',t).replace('to skip','skip').replace('be invulnerable for 1.5 seconds instead','Become invulnerable for 1.5 seconds').replace('cleanse 1 of each [Debuff]','cleanse 6 [Debuff]')
+    t=re.sub(r'(\[Star\][^\n]*?) to gain ',r'\1 gains ',t)
+    t=re.sub(r'100% chance (?:to:? ?|for )?','',t).replace('to skip','skip').replace('explode a second time','activate again').replace('be invulnerable for 1.5 seconds instead','Become invulnerable for 1.5 seconds').replace('cleanse 1 of each [Debuff]','cleanse 6 [Debuff]')
     L=[x.strip() for x in t.split('\n') if x.strip()]; H=L[0].lower(); body=[x for x in L[1:]]
     import copy
     main=[x for x in tr if x['t'] not in(0,22,27)] or tr
