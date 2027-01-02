@@ -28537,5 +28537,232 @@
 "Writhing Tentacle"
 ],
 "src": ""
+},
+"caged-songbird": {
+"slug": "caged-songbird",
+"pool": "Dorf",
+"name": "Caged Songbird",
+"rar": "Unique",
+"types": [
+"Accessory"
+],
+"tyraw": "Unique · Accessory · Pet",
+"gold": 10,
+"stats": {
+"Damage": "1–2",
+"Cooldown": "2s",
+"Accuracy": "75%"
+},
+"eff": "On attack:\nGain 1 [Luck] and cleanse 1 [Debuff]\nHealth below 50%:\nCleanse 1 [Debuff] per [Luck]\nGain 8 [Max Health] per [Luck]",
+"lvl": "On attack:\n5% → 100% chance to gain 1 [Luck] and cleanse 1 [Debuff]",
+"lvladd": "",
+"cells": [
+[
+1,
+1
+],
+[
+1,
+2
+]
+],
+"stars": [],
+"other": [],
+"cap": "",
+"tail": "",
+"absorb": "",
+"recipe": [],
+"src": ""
+},
+"steel-forge-hammer": {
+"slug": "steel-forge-hammer",
+"pool": "Dorf",
+"name": "Steel Forge Hammer",
+"rar": "Epic",
+"types": [
+"Tool"
+],
+"tyraw": "Epic · Tool · Melee Weapon",
+"gold": 11,
+"stats": {
+"Damage": "5–7",
+"Cooldown": "2.6s",
+"Accuracy": "75%",
+"Stamina cost": "1.2",
+"Crit chance": "10%"
+},
+"eff": "On hit:\nGain 6 [Armor]\nOn critical hit:\n[Star] [Melee] gains +2 [Damage]\nInflict 1 [Burn]",
+"lvl": "On hit:\n20% → 60% chance to gain 5 [Armor]",
+"lvladd": "+3 [Damage] · +15% [Crit Chance] · +15% [Crit Damage] · +10% [Accuracy]",
+"cells": [
+[
+1,
+1
+],
+[
+2,
+1
+]
+],
+"stars": [],
+"other": [],
+"cap": "",
+"tail": "",
+"absorb": "",
+"recipe": [],
+"src": ""
+},
+"steel-pickaxe": {
+"slug": "steel-pickaxe",
+"pool": "Dorf",
+"name": "Steel Pickaxe",
+"rar": "Epic",
+"types": [
+"Tool"
+],
+"tyraw": "Epic · Tool · Melee Weapon",
+"gold": 10,
+"stats": {
+"Damage": "14–20",
+"Cooldown": "2.7s",
+"Accuracy": "75%",
+"Stamina cost": "1.5"
+},
+"eff": "On hit:\nRemove 8 [Armor] and 2 [Buff]\nOn critical hit:\nInflict 1 [Bleed]",
+"lvl": "On hit:\n20% → 60% chance to inflict 1 [Bleed]",
+"lvladd": "+3 [Damage] · +15% [Crit Chance] · +15% [Crit Damage] · +10% [Accuracy]",
+"cells": [
+[
+1,
+2
+],
+[
+2,
+2
+],
+[
+2,
+1
+]
+],
+"stars": [],
+"other": [],
+"cap": "",
+"tail": "",
+"absorb": "",
+"recipe": [],
+"src": ""
+},
+"danger-candle": {
+"slug": "danger-candle",
+"pool": "Dorf",
+"name": "Danger Candle",
+"rar": "Rare",
+"types": [
+"Bomb"
+],
+"tyraw": "Rare · Bomb · Accessory",
+"gold": 5,
+"stats": {},
+"eff": "After 12 seconds:\nInflict [Stun] for 1 second\nInflict 4 [Burn] and 1 [Blind]",
+"lvl": "",
+"lvladd": "",
+"cells": [
+[
+1,
+1
+],
+[
+2,
+1
+]
+],
+"stars": [],
+"other": [],
+"cap": "",
+"tail": "",
+"absorb": "",
+"recipe": [],
+"src": ""
+},
+"gemfused-workboots": {
+"slug": "gemfused-workboots",
+"pool": "Dorf",
+"name": "Gemfused Workboots",
+"rar": "Epic",
+"types": [
+"Armor"
+],
+"tyraw": "Epic · Armor",
+"gold": 9,
+"stats": {
+"Cooldown": "4.2s"
+},
+"eff": "Start of [Dawn]:\nGain 50 [Armor] and 2 [Haste]\nEvery 4.2 seconds:\nGain 1 [Haste] per [Star] [Melee][Ranged]\nGain 1 [Stamina]",
+"lvl": "Every 4.2 seconds:\n5% → 100% chance to gain 1 [Stamina]",
+"lvladd": "",
+"cells": [
+[
+1,
+2
+],
+[
+2,
+2
+],
+[
+2,
+3
+]
+],
+"stars": [
+[
+2,
+1
+],
+[
+2,
+4
+]
+],
+"other": [],
+"cap": "",
+"tail": "",
+"absorb": "",
+"recipe": [],
+"src": ""
+},
+"lumps-of-coal": {
+"slug": "lumps-of-coal",
+"pool": "Dorf",
+"name": "Lumps of Coal",
+"rar": "Common",
+"types": [
+"Mineral"
+],
+"tyraw": "Common · Mineral · Ranged Weapon",
+"gold": 2,
+"stats": {
+"Damage": "3–6",
+"Cooldown": "4s",
+"Accuracy": "60%",
+"Uses": "1"
+},
+"eff": "On hit:\n50% chance to inflict 2 [Blind]\nCan only be thrown once per battle",
+"lvl": "On hit:\n10% → 30% chance to inflict 1 [Blind]",
+"lvladd": "+2 [Damage] · +15% [Crit Chance] · +15% [Crit Damage] · +10% [Accuracy]",
+"cells": [
+[
+1,
+1
+]
+],
+"stars": [],
+"other": [],
+"cap": "",
+"tail": "",
+"absorb": "",
+"recipe": [],
+"src": ""
 }
 }

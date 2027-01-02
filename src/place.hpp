@@ -3,8 +3,10 @@
 // Step 1 packs on "useful star links" (fast); step 2 refines by fighting (exact but slow).
 #include "board.hpp"
 // how many effects of item a actually use a neighbour b in a star slot
+// can this item activate at all? By its own clock, or because something else sets it off (trigger loops)
+inline bool activates(const Item&B){if(B.cd>0)return true;for(auto&t:B.tr)if(t.t==TSTARACT||t.t==TSTARHIT||t.t==TSTARCRIT||t.t==TWHENHIT||t.t==TWHENCRIT||t.t==TCOUNTER)return true;return false;}
 inline float usefulRaw(int a,int b){const Item&A=IT[a],&B=IT[b];float s=0;auto hit=[&](int m){if(m&(1<<29))return false;if(m&(1<<27))return B.pool>0;if(m&(1<<26))return false;return Fight::match(m,B.tm);};
- for(auto&t:A.tr){float w=t.t==TPHASE?1.f:1.2f;bool onStar=(t.t==TSTARHIT||t.t==TSTARCRIT)?(B.atk&&hit((int)t.p[0])):t.t==TSTARACT?((B.cd>0)&&hit((int)t.p[0])):t.t==TSTARCONS?(hit((int)t.p[0])&&B.uses>0):false;if(onStar)s+=w;
+ for(auto&t:A.tr){float w=t.t==TPHASE?1.f:1.2f;bool onStar=(t.t==TSTARHIT||t.t==TSTARCRIT)?(B.atk&&hit((int)t.p[0])):t.t==TSTARACT?(activates(B)&&hit((int)t.p[0])):t.t==TSTARCONS?(hit((int)t.p[0])&&B.uses>0):false;if(onStar)s+=w;
   if(t.t==TCOUNTER&&(int)t.p[3]>=2)s+=B.cd>0?.5f:0;
   for(auto&x:t.a){if(x.sk==1&&hit(x.sm))s+=w*((x.sm&((1<<16)|(1<<17)|(1<<18)))?B.mult:1);
    int tg=((int)x.a)%10;if((x.op==9||x.op==12)&&(tg==1||tg==3||tg==4)&&hit(x.b)){bool sp=x.op==12||x.res==4;if(sp?B.cd>0:B.atk)s+=w;}

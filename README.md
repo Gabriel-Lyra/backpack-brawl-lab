@@ -56,6 +56,12 @@ The game's "Items value" is every item and bag at full price, plus what items ab
 - The game's Health statistic counts healing plus maximum health gained.
 - Open: rekatha's armor (206, simulated 180) and regeneration run a little high; the level of the bags is not visible, and two of the boons were not identified.
 
+## Trigger loops
+Taught by the user with Gaebel's Dorf board (`data/fights.txt`, fight7: 8163 armor left after 49.8 s). An effect set off by something else is itself an activation and sets off whatever stars that item (patch v0.6.0 on Iron Bar). Before this, the simulator gave that board about 1,700 armor and no wins; now 7,400 armor, 50 s and 94%.
+- ASSUMED: one link takes 0.1 s, and an item passes on at most one activation a step.
+- OPEN: does the Fortress Ring's "5% less damage for 3 seconds" add up? Both fit. The real board ended on full health, the simulated one on 30 to 60%, so it is still underrated.
+- Plans and evolved opponents were searched before this rule existed.
+
 ## Assumptions (not published anywhere I found)
 - Fatigue: 2 damage at 30s, growing 27% a tick, fits three real fights up to 36.7s. Growth after that, and the share of max health it uses for very large health pools, are guesses (`Par.fatG`, `Par.fatPct`).
 - Luck/Blind curve: starts at 2% a stack and levels off at 50% (`luckK`, `luckCap`).

@@ -126,4 +126,12 @@ int main(){
   // health stolen every second, with and without 50% less damage taken: the victim falls just as fast. A plain hit is halved
   auto tick=[&](int op,int res){Item z=blank();z.k="z"+to_string(op);z.cd=1;Trig e{};e.t=1;e.p[0]=1;e.a={A(op,res,20)};z.tr={e};return add(z);};int st=tick(5,HP),pl=tick(8,HP);mkShapes();f.go(one(hi),one(st),300,3,&l1);f.go(E,one(st),300,3,&l2);ck("reduced damage taken does not weaken stolen health",l1,l2,.01);f.go(one(hi),one(pl),300,3,&l1);f.go(E,one(pl),300,3,&l2);ck("  but it does weaken plain damage",l1>l2*1.5,1,0);
   double b0=0;for(int i=0;i<30;i++){f.go(one(hi),da,1e5,i+1);b0+=f.st[0].blocked;}ck("damage taken off by armor pieces counts as blocked",b0>0,1,0);}
+ // --- trigger loops (Gaebel's Dorf board: 8163 armor left after 49.8 s)
+ {loadAllLevels("data/");mkShapes();auto G=[&](const char*x,int res,int n=200){Board b=C(parseBuild(x)),e=C(parseBuild("6 medium-bag@0,0,0"));double v=0;for(int i=0;i<n;i++){f.go(b,e,1e6,i+1);v+=f.s[0].gained[res];}return v/n;};
+  const string bags="6 medium-bag@0,0,0 medium-bag@0,2,0 medium-bag@0,4,0 medium-bag@2,0,0 medium-bag@2,2,0 medium-bag@2,4,0 ";
+  // boots at the left end of bar 1, bar 2 at its right end: the bars star each other. Bar 2 can only ever gain armor if bar 1's trigger is an activation
+  double one=G((bags+"leather-boots@2,0,0 adamantite-bar@3,2,0").c_str(),ARMOR),two=G((bags+"leather-boots@2,0,0 adamantite-bar@3,2,0 adamantite-bar@3,4,0").c_str(),ARMOR);
+  ck("two bars that star each other loop: 1.25 / (1 - 1/16) of one bar",(two-one)/(one-20),.333,.08);
+  double ring=G((bags+"leather-boots@2,0,0 adamantite-bar@3,2,0 fortress-ring@3,4,0").c_str(),ARMOR);ck("Fortress Ring fires per 30 armor and sets the bar off again",ring>one*1.1,1,0);
+  ck("no activation, no loop",G((bags+"adamantite-bar@3,2,0 adamantite-bar@3,4,0").c_str(),ARMOR),0,0);}
  printf("%d checks, %d FAILED\n",cnt,bad);return bad>0;}
